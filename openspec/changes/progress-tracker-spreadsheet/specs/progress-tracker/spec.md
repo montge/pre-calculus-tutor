@@ -7,7 +7,7 @@ Gives students a downloadable workbook and a printable checklist to record progr
 ## ADDED Requirements
 
 ### Requirement: By-section sheet lists one row per trackable item
-The By section sheet SHALL contain one row per textbook section (item type "Read section") and one row per mapped Duolingo unit under that section (item type "Duolingo unit"), in book order, with chapter, section id, section title, page, item type, Duolingo grade and topic, unit name, coverage rating, status, date done, and notes columns.
+The By section sheet SHALL contain one row per textbook section (item type "Read section") and one row per mapped Duolingo unit under that section (item type "Duolingo unit"), in book order, with chapter, section id, section title, page, item type, Duolingo grade or topic, group, unit number, unit name, coverage rating, status, date done, and notes columns.
 
 #### Scenario: Section with two units
 - **WHEN** section 4.3 maps to two Duolingo units
@@ -18,7 +18,7 @@ The By section sheet SHALL contain one row per textbook section (item type "Read
 - **THEN** the By section sheet has exactly one row for it, of type "Read section", with the unit columns empty
 
 ### Requirement: By-lane sheet lists units in app order
-The By lane sheet SHALL list, for each chapter that has mapped units, one block per contributing Duolingo grade or topic (grades ascending, then topics in app order), each block listing that lane's recommended units once, in the order the app presents them, with the unit's position in the app, its coverage rating, the textbook sections it serves, and the same status, date done, and notes columns as the By section sheet.
+The By lane sheet SHALL list, for each chapter that has mapped units, one block per contributing Duolingo grade or topic (grades ascending, then topics in app order), each block listing that lane's recommended units once, in the order the app presents them, with the unit's group and unit number in the app, its coverage rating, the textbook sections it serves, and the same status, date done, and notes columns as the By section sheet.
 
 #### Scenario: Unit serving two sections appears once
 - **WHEN** one grade 11 unit is recommended for sections 3.1 and 3.5

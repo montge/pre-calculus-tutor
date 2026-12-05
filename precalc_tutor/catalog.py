@@ -103,9 +103,21 @@ def load_textbook(path: Path = TEXTBOOK_PATH) -> Textbook:
 class Unit:
   id: str
   name: str
-  order: int
+  order: int  # position in its grade or topic path, from 1
   lane: str  # lane id: "g9" for grade 9, or the topic id
+  number: int | None = None  # the course's unit number; None while the grade is pending
+  group: str = ""  # the named group inside a grade ("" for topics and ungrouped grades)
   description: str = ""
+
+  @property
+  def label(self) -> str:
+    """How outputs cite the unit: "unit 670", or "unit no. pending" when the number is not yet known."""
+    return f"unit {self.number}" if self.number is not None else "unit no. pending"
+
+  @property
+  def cite(self) -> str:
+    """Group and number, which is how to find the unit in the app: "Trig functions, unit 670"."""
+    return f"{self.group}, {self.label}" if self.group else self.label
 
 
 @dataclass(frozen=True)
@@ -117,6 +129,16 @@ class Lane:
   rank: int  # sort key: grades by number, then topics in app order
   unit_count: int
   units: tuple[Unit, ...]
+  pending: str = ""  # why this lane's units are not yet confirmed against the current course
+
+
+@dataclass(frozen=True)
+class RetiredUnit:
+  """A unit the app no longer shows; its id stays reserved."""
+  id: str
+  name: str
+  lane_name: str
+  last_seen: str
 
 
 @dataclass(frozen=True)
@@ -127,6 +149,8 @@ class Duolingo:
   platform: str
   complete: bool
   lanes: tuple[Lane, ...]
+  source: str = ""
+  retired: tuple[RetiredUnit, ...] = ()
   _units: dict[str, Unit] = field(default_factory=dict, compare=False, repr=False)
 
   def units(self) -> list[Unit]:
@@ -135,6 +159,13 @@ class Duolingo:
   def unit(self, unit_id: str) -> Unit | None:
     return self._units.get(unit_id)
 
+  def pending_note(self) -> str:
+    """One sentence naming the lanes whose units are not yet confirmed, or "" when none are."""
+    names = [lane.name for lane in self.lanes if lane.pending]
+    if not names:
+      return ""
+    return f"{' and '.join(names)} {'is' if len(names) == 1 else 'are'} not yet re-checked against the current course, so {'its' if len(names) == 1 else 'their'} unit numbers are pending."
+
   def lane(self, lane_id: str) -> Lane | None:
     for lane in self.lanes:
       if lane.id == lane_id:
@@ -142,23 +173,35 @@ class Duolingo:
     return None
 
 
+def _load_units(raw_lane: dict, lane_id: str) -> tuple[Unit, ...]:
+  """A lane's units in path order: from its groups when it has them, else from its plain unit list."""
+  listed: list[tuple[str, dict]] = []
+  for grp in raw_lane.get("groups") or []:
+    listed.extend((str(grp.get("name") or ""), u) for u in (grp.get("units") or []))
+  listed.extend(("", u) for u in (raw_lane.get("units") or []))
+  return tuple(
+    Unit(id=str(u["id"]), name=str(u.get("name") or ""), order=i, lane=lane_id,
+         number=int(u["number"]) if u.get("number") is not None else None, group=group,
+         description=str(u.get("description") or ""))
+    for i, (group, u) in enumerate(listed, start=1))
+
+
 def load_duolingo(path: Path = DUOLINGO_PATH) -> Duolingo:
   raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
   lanes: list[Lane] = []
   for g in raw.get("grades", []):
     lid = f"g{g['grade']}"
-    units = tuple(Unit(id=str(u["id"]), name=str(u.get("name") or ""), order=int(u["order"]), lane=lid,
-                       description=str(u.get("description") or "")) for u in (g.get("units") or []))
     lanes.append(Lane(id=lid, name=f"Grade {g['grade']}", kind="grade", rank=int(g["grade"]),
-                      unit_count=int(g["unit_count"]), units=units))
+                      unit_count=int(g["unit_count"]), units=_load_units(g, lid), pending=str(g.get("pending") or "")))
   for i, t in enumerate(raw.get("topics", [])):
     lid = str(t["id"])
-    units = tuple(Unit(id=str(u["id"]), name=str(u.get("name") or ""), order=int(u["order"]), lane=lid,
-                       description=str(u.get("description") or "")) for u in (t.get("units") or []))
     lanes.append(Lane(id=lid, name=str(t["name"]), kind="topic", rank=1000 + i,
-                      unit_count=int(t["unit_count"]), units=units))
+                      unit_count=int(t["unit_count"]), units=_load_units(t, lid), pending=str(t.get("pending") or "")))
+  retired = tuple(RetiredUnit(id=str(r["id"]), name=str(r.get("name") or ""), lane_name=str(r.get("from") or ""),
+                              last_seen=str(r.get("last_seen") or "")) for r in (raw.get("retired") or []))
   index = {u.id: u for lane in lanes for u in lane.units}
   return Duolingo(
     id=raw["id"], title=raw["title"], last_verified=str(raw["last_verified"]), platform=str(raw["platform"]),
-    complete=bool(raw.get("complete", False)), lanes=tuple(lanes), _units=index,
+    complete=bool(raw.get("complete", False)), lanes=tuple(lanes), source=str(raw.get("source") or ""),
+    retired=retired, _units=index,
   )

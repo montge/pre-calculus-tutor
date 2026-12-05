@@ -13,10 +13,15 @@
 # limitations under the License.
 import unittest
 
-from precalc_tutor import DUOLINGO_PATH
-from precalc_tutor.catalog import load_duolingo
-from precalc_tutor.validate import validate_duolingo
+from precalc_tutor import DUOLINGO_PATH, MAPPING_PATH
+from precalc_tutor.catalog import load_duolingo, load_textbook
+from precalc_tutor.mapping import load_mapping
+from precalc_tutor.validate import validate_duolingo, validate_mapping
 from tests.helpers import modified, write_temp_data
+
+
+def _grade(doc, n):
+  return next(g for g in doc["grades"] if g["grade"] == n)
 
 
 class DuolingoCatalogTest(unittest.TestCase):
@@ -29,6 +34,8 @@ class DuolingoCatalogTest(unittest.TestCase):
     self.assertTrue(self.course.platform)
     for u in self.course.units():
       self.assertTrue(u.id and u.name and u.order >= 1 and u.lane, u)
+      if not self.course.lane(u.lane).pending:
+        self.assertIsNotNone(u.number, u)
 
   def test_ids_unique_across_grades_and_topics(self):
     ids = [u.id for u in self.course.units()]
@@ -36,12 +43,43 @@ class DuolingoCatalogTest(unittest.TestCase):
 
   def test_counts_match_app_totals(self):
     for lane in self.course.lanes:
-      self.assertEqual(len(lane.units), lane.unit_count, lane.name)
+      if not lane.pending:
+        self.assertEqual(len(lane.units), lane.unit_count, lane.name)
     grades = [l for l in self.course.lanes if l.kind == "grade"]
     topics = [l for l in self.course.lanes if l.kind == "topic"]
     self.assertEqual([l.rank for l in grades], list(range(2, 13)))
-    self.assertEqual(len(topics), 8)
-    self.assertEqual(len(self.course.units()), 820)
+    self.assertEqual(sum(l.unit_count for l in grades), 721)
+    self.assertEqual([l.name for l in topics],
+                     ["Arithmetic 1", "Arithmetic 2", "Geometry", "Algebra", "Algebraic Graphing", "Statistics", "Calculus"])
+
+  def test_grade_numbers_run_straight_through(self):
+    g12 = self.course.lane("g12")
+    self.assertEqual((g12.units[0].number, g12.units[-1].number), (646, 721))
+    amp = next(u for u in g12.units if u.name == "Amplitude of sinusoidal functions")
+    self.assertEqual((amp.id, amp.number, amp.group, amp.cite), ("u-g12-21", 670, "Trig functions", "Trig functions, unit 670"))
+    self.assertEqual(self.course.lane("g8").units[0].number, 280)  # grade 7 holds 220-279 while pending
+
+  def test_grade_7_is_pending_and_catalog_incomplete(self):
+    g7 = self.course.lane("g7")
+    self.assertTrue(g7.pending)
+    self.assertEqual(g7.unit_count, 60)
+    self.assertTrue(all(u.number is None and u.label == "unit no. pending" for u in g7.units))
+    self.assertFalse(self.course.complete)
+    self.assertIn("Grade 7", self.course.pending_note())
+
+  def test_groups_open_in_app_order(self):
+    g8 = self.course.lane("g8")
+    groups = list(dict.fromkeys(u.group for u in g8.units))
+    self.assertEqual(len(groups), 11)
+    self.assertEqual(groups[-2:], ["Volume", "Angles and parallel lines"])
+    self.assertEqual(self.course.lane("g2").units[0].group, "")
+
+  def test_renamed_unit_keeps_its_id_and_removed_units_are_retired(self):
+    self.assertEqual(self.course.unit("u-g9-11").name, "Solve one-variable inequalities")
+    retired = {r.id for r in self.course.retired}
+    self.assertIn("u-g4-46", retired)
+    self.assertIsNone(self.course.unit("u-g4-46"))
+    self.assertIsNone(self.course.lane("measurement"))
 
   def test_same_name_in_several_grades_is_distinct(self):
     hits = [u for u in self.course.units() if u.name == "Equivalent fractions"]
@@ -65,7 +103,31 @@ class DuolingoCatalogTest(unittest.TestCase):
     data = write_temp_data(duolingo=modified(DUOLINGO_PATH, mutate))
     errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
     self.assertTrue(any("not an ISO date" in e for e in errors), errors)
-    self.assertTrue(any("Grade 2 lists 6 units but unit_count is 7" in e for e in errors), errors)
+    self.assertTrue(any("Grade 2 lists 4 units but unit_count is 5" in e for e in errors), errors)
+
+  def test_validator_reports_number_gap_and_pending_in_complete_catalog(self):
+    def mutate(doc):
+      doc["complete"] = True
+      _grade(doc, 12)["groups"][0]["units"][0]["number"] = 999
+    data = write_temp_data(duolingo=modified(DUOLINGO_PATH, mutate))
+    errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
+    self.assertIn("duolingo: Grade 7 is pending but the catalog is marked complete", errors)
+    self.assertIn("duolingo: Grade 12 unit numbers are not 646..721 in sequence", errors)
+
+  def test_validator_rejects_reused_retired_id(self):
+    def mutate(doc):
+      doc["grades"][0]["units"][0]["id"] = "u-g2-05"
+    data = write_temp_data(duolingo=modified(DUOLINGO_PATH, mutate))
+    errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
+    self.assertIn("duolingo: retired id 'u-g2-05' is reused by a current unit", errors)
+
+  def test_mapping_to_a_retired_unit_names_it(self):
+    def mutate(doc):
+      e = next(e for e in doc["sections"] if e["section"] == "4.1")
+      e["units"][0]["unit"] = "u-g4-51"
+    data = write_temp_data(mapping=modified(MAPPING_PATH, mutate))
+    errors = validate_mapping(load_mapping(data / "mappings" / MAPPING_PATH.name), load_textbook(), self.course)
+    self.assertIn("mapping: section 4.1 references retired unit 'u-g4-51' (Angle measures, Grade 4)", errors)
 
 
 if __name__ == "__main__":

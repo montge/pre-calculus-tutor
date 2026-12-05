@@ -98,11 +98,12 @@ def build_pdf(book: Textbook, course: Duolingo, mapping: Mapping) -> bytes:
       block.append(Paragraph("Book only, not on Duolingo: " + " ".join(f"<b>{escape(sid)}</b> {escape('; '.join(g))}." for sid, g in gaps), st["small"]))
     story.append(KeepTogether(block))
     for lr in chapter_lanes(ch, mapping, course):
-      rows = [(f"{lu.unit.order}. {lu.unit.name}", RATING_LABEL[lu.rating], ", ".join(lu.sections)) for lu in lr.units]
+      rows = [(f"{lu.unit.name} ({lu.unit.cite})", RATING_LABEL[lu.rating], ", ".join(lu.sections)) for lu in lr.units]
       story.append(KeepTogether([Paragraph(escape(lr.lane.name), st["h2"]), _check_table(rows, st, widths)]))
   story.append(Spacer(1, 10))
   story.append(Paragraph(f"Textbook: {escape(book.citation())} Duolingo inventory: {len(course.units())} units, last verified "
-                         f"{escape(course.last_verified)} on {escape(course.platform)}. Only titles and unit names are reproduced, for "
+                         f"{escape(course.last_verified)} on {escape(course.platform)}. {escape(course.pending_note())} "
+                         "Only titles and unit names are reproduced, for "
                          "reference; no textbook or Duolingo content is included. This checklist is licensed CC BY 4.0; see the "
                          "repository NOTICE for third-party material.", st["small"]))
 

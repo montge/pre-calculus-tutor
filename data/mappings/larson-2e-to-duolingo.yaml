@@ -718,8 +718,9 @@ sections:
   note: Duolingo has no unit on standard position, coterminal angles, radians, arc length, angular speed
     or sectors, so most of this section is book only. The grade 7 complementary and supplementary units
     practise that skill in degrees, with the Geometry topic's Angle relationships as the Topics-tab alternative.
-    The angle, rotation, quadrant, fraction, factor, circle, conversion, time and rate units are warm-ups
-    for the section's definitions and formulas.
+    The angle, rotation, quadrant, fraction, factor, circle, conversion and rate units are warm-ups for
+    the section's definitions and formulas. The app dropped its time and clock units in November 2026, so
+    degrees-minutes-seconds has no warm-up.
   gaps:
   - 'Angles in standard position: vertex, initial side, terminal side'
   - Positive (counterclockwise) and negative (clockwise) angles
@@ -737,9 +738,9 @@ sections:
   - Converting revolutions per minute to radians per minute
   - Area of a circular sector
   units:
-  - unit: u-g4-51
+  - unit: u-g4-53
     rating: prerequisite
-    note: Degrees as parts of a full 360-degree turn, the basis of degree measure.
+    note: Angle measures in degrees, the measure the section starts from before radians.
   - unit: u-g10-06
     rating: prerequisite
     note: Defines rotations of figures about a point, including direction, which previews counterclockwise
@@ -779,9 +780,6 @@ sections:
     rating: prerequisite
     note: Customary-unit conversions with conversion factors, the method behind degree-radian, DMS and
       revolutions-to-radians conversions.
-  - unit: u-g4-46
-    rating: prerequisite
-    note: Hours, minutes and seconds, which use the same 60-to-1 steps as degrees, minutes and seconds.
   - unit: u-g6-10
     rating: prerequisite
     note: Amounts per unit of time, the idea behind linear and angular speed.

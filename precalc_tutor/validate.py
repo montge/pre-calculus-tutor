@@ -52,15 +52,29 @@ def validate_duolingo(course: Duolingo) -> list[str]:
   for uid, n in Counter(ids).items():
     if n > 1:
       errors.append(f"duolingo: unit id {uid!r} appears {n} times")
+  next_grade_number = 1  # grade units are numbered straight through the grades
   for lane in course.lanes:
-    if len(lane.units) != lane.unit_count:
+    if lane.pending and course.complete:
+      errors.append(f"duolingo: {lane.name} is pending but the catalog is marked complete")
+    if len(lane.units) != lane.unit_count and not lane.pending:
       errors.append(f"duolingo: {lane.name} lists {len(lane.units)} units but unit_count is {lane.unit_count}")
-    orders = [u.order for u in lane.units]
-    if orders != list(range(1, len(orders) + 1)):
-      errors.append(f"duolingo: {lane.name} unit order values are not 1..{len(orders)} in sequence")
     for u in lane.units:
       if not u.name:
         errors.append(f"duolingo: unit {u.id} in {lane.name} has no name")
+      if u.number is None and not lane.pending:
+        errors.append(f"duolingo: unit {u.id} in {lane.name} has no number")
+    numbers = [u.number for u in lane.units if u.number is not None]
+    first = next_grade_number if lane.kind == "grade" else 1
+    if numbers and numbers != list(range(first, first + len(numbers))):
+      errors.append(f"duolingo: {lane.name} unit numbers are not {first}..{first + len(numbers) - 1} in sequence")
+    if lane.kind == "grade":
+      next_grade_number = first + lane.unit_count
+  retired_ids = [r.id for r in course.retired]
+  for rid, n in Counter(retired_ids).items():
+    if n > 1:
+      errors.append(f"duolingo: retired id {rid!r} is listed {n} times")
+  for rid in set(retired_ids) & set(ids):
+    errors.append(f"duolingo: retired id {rid!r} is reused by a current unit")
   return errors
 
 
@@ -85,7 +99,11 @@ def validate_mapping(mapping: Mapping, book: Textbook, course: Duolingo) -> list
     seen: set[str] = set()
     for u in e.units:
       if course.unit(u.unit) is None:
-        errors.append(f"mapping: section {e.section} references unknown unit {u.unit!r}")
+        gone = next((r for r in course.retired if r.id == u.unit), None)
+        if gone is not None:
+          errors.append(f"mapping: section {e.section} references retired unit {u.unit!r} ({gone.name}, {gone.lane_name})")
+        else:
+          errors.append(f"mapping: section {e.section} references unknown unit {u.unit!r}")
       if u.rating not in RATINGS:
         errors.append(f"mapping: section {e.section} unit {u.unit} has invalid rating {u.rating!r}")
       if not u.note.strip():

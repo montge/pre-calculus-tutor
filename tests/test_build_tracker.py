@@ -69,7 +69,7 @@ class BuildTrackerTest(unittest.TestCase):
   def test_lane_rows_in_app_order_and_once_per_chapter(self):
     rows = lane_rows(self.book, self.course, self.mapping)
     ch3_g11 = [r for r in rows if r.chapter == "3" and r.lane == "Grade 11"]
-    orders = [r.unit_order for r in ch3_g11]
+    orders = [r.unit_number for r in ch3_g11]
     self.assertEqual(orders, sorted(orders))
     growth = [r for r in ch3_g11 if r.unit == "Exponential growth"]
     self.assertEqual(len(growth), 1)
@@ -86,7 +86,7 @@ class BuildTrackerTest(unittest.TestCase):
 
   def test_sheets_and_status_validation(self):
     self.assertEqual(self.wb.sheetnames, ["By section", "By lane", "Chapters", "About"])
-    for name, col in (("By section", "J"), ("By lane", "G")):
+    for name, col in (("By section", "K"), ("By lane", "H")):
       ws = self.wb[name]
       dvs = ws.data_validations.dataValidation
       self.assertEqual(len(dvs), 1, name)
@@ -100,7 +100,7 @@ class BuildTrackerTest(unittest.TestCase):
   def test_chapters_formulas(self):
     ws = self.wb["Chapters"]
     self.assertEqual(ws["C2"].value, "=COUNTIF('By section'!$A:$A,A2)")
-    self.assertEqual(ws["D2"].value, "=COUNTIFS('By section'!$A:$A,A2,'By section'!$J:$J,\"Done\")")
+    self.assertEqual(ws["D2"].value, "=COUNTIFS('By section'!$A:$A,A2,'By section'!$K:$K,\"Done\")")
     self.assertEqual(ws["E2"].value, "=IF(C2=0,0,D2/C2)")
     self.assertEqual(ws.max_row, 1 + len(self.book.chapters))
 

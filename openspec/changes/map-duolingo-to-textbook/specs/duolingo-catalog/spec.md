@@ -7,29 +7,33 @@ Holds the inventory of Duolingo Math units as two hierarchies, grades and topics
 ## ADDED Requirements
 
 ### Requirement: Inventory mirrors the app's two views in app order
-The Duolingo catalog SHALL record every grade from the app's Grades view and every topic from its Topics view, each containing its units in the order the app's path presents them, with the unit total the app displays for that grade or topic. Units are the finest named grain the app exposes: the nodes inside a unit are unnamed practice steps and are not recorded.
+The Duolingo catalog SHALL record every grade from the app's Grades view and every topic from its Topics view, each containing its units in the order the app's path presents them, with the unit total the app displays for that grade or topic. Where a grade divides its path into named groups, the catalog SHALL record the groups in order with their units under them. Units are the finest named grain the app exposes: the nodes inside a unit are unnamed practice steps and are not recorded.
 
 #### Scenario: Order is preserved
 - **WHEN** grade 10's path shows "Intro to the sine ratio" before "Sine of 30"
-- **THEN** the catalog lists them in that order under grade 10 and each carries its position in the path
+- **THEN** the catalog lists them in that order under grade 10's "Trig ratios" group and each carries its unit number
+
+#### Scenario: Groups are recorded
+- **WHEN** grade 12's path shows a "Trig functions" group holding units 667 to 672
+- **THEN** the catalog lists that group, in path order among grade 12's groups, with those six units under it
 
 #### Scenario: Count matches the app
 - **WHEN** the app shows a grade or topic with N units
 - **THEN** the catalog records N as that grade's or topic's unit total, and validation fails if the number of unit entries differs from it
 
 ### Requirement: Unit entries record name and grouping
-Each unit SHALL have a unique identifier, the unit name exactly as shown in the app (including the app's own spellings), the grade or topic it appears under, its position in that path, and MAY have a one-sentence description of what the unit practices.
+Each unit SHALL have a unique identifier, the unit name exactly as shown in the app (including the app's own spellings), the grade or topic it appears under, the group it sits in when its grade has groups, and its unit number in the course (grade units are numbered straight through the grades; each topic numbers its own units from 1), and MAY have a one-sentence description of what the unit practices. Outputs SHALL cite a unit by its group and unit number.
 
 #### Scenario: Unit entry is complete
 - **WHEN** a unit entry is loaded
-- **THEN** it has a non-empty identifier, name, parent grade or topic, and position, and validation reports any unit missing one of these
+- **THEN** it has a non-empty identifier, name, parent grade or topic, and unit number, and validation reports any unit missing one of these or any break in the numbering
 
 #### Scenario: Same name in two grades
 - **WHEN** "Equivalent fractions" appears in grades 3, 4, and 5
 - **THEN** each is a distinct unit with its own identifier and a mapping can reference any one of them unambiguously
 
 ### Requirement: Inventory is transcribed, never scraped or stored as images
-Unit names SHALL be transcribed as text from the app as a person observes it (including from screenshots the person shares while working), and the repository MUST NOT contain Duolingo screenshots, exercises, or other app content beyond the names, grouping, and order.
+Unit names SHALL be transcribed as text, either from the app as a person observes it (including from screenshots the person shares while working) or from a published unit listing the person points to, and the repository MUST NOT contain Duolingo screenshots, exercises, or other app content beyond the names, grouping, numbers, and order. The catalog SHALL name a listing it was taken from.
 
 #### Scenario: Screenshot is rejected
 - **WHEN** a contributor attempts to add an app screenshot under `data/`
@@ -43,8 +47,23 @@ The Duolingo catalog SHALL record the date it was last checked against the app a
 - **THEN** it states the date the inventory was last verified
 
 ### Requirement: Inventory may be partial
-The catalog SHALL allow a `complete: false` flag so that a partial inventory can be used while grades or topics are still being collected, and every generated output SHALL warn readers when the inventory is incomplete.
+The catalog SHALL allow a `complete: false` flag so that a partial inventory can be used while grades or topics are still being collected, and every generated output SHALL warn readers when the inventory is incomplete. A grade or topic whose units are not yet confirmed against the current course SHALL be marked pending with the reason; its units keep their identifiers, carry no number, and are cited as "unit no. pending", and a pending grade or topic is allowed only while the catalog is marked incomplete.
 
 #### Scenario: Partial inventory
 - **WHEN** the catalog is marked incomplete
 - **THEN** validation passes and the mapping index shows an incomplete-inventory notice at the top
+
+#### Scenario: Pending grade
+- **WHEN** a listing omits grade 7 but gives its unit total
+- **THEN** grade 7 keeps its previously transcribed units marked pending, its unit total is the listing's, the numbering of later grades still checks out, and every output names grade 7 as pending
+
+### Requirement: Identifiers survive course changes
+When the app renames, adds, or removes units, a renamed unit SHALL keep its identifier, a new unit SHALL take the next unused identifier in its grade or topic, and a removed unit's identifier SHALL move to a retired list and never be reused. A mapping that references a retired unit SHALL fail validation with the unit's name.
+
+#### Scenario: Renamed unit
+- **WHEN** the app corrects "Solve one-variable inequaltiies" to "Solve one-variable inequalities"
+- **THEN** the unit keeps id `u-g9-11` and mappings that reference it need no change
+
+#### Scenario: Removed unit still mapped
+- **WHEN** the app drops grade 4 "Angle measures" and section 4.1 still references it
+- **THEN** validation reports that section 4.1 references retired unit `u-g4-51` (Angle measures, Grade 4)

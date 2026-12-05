@@ -53,7 +53,8 @@ def render_index(book: Textbook, course: Duolingo, mapping: Mapping) -> str:
                "app presents them. Sections marked *draft* have not yet been reviewed.")
   lines.append("")
   if not course.complete:
-    lines.append("> **Notice:** the Duolingo inventory is incomplete. Recommendations may be missing units.")
+    lines.append("> **Notice:** the Duolingo inventory is incomplete. Recommendations may be missing units."
+                 + (f" {_md(course.pending_note())}" if course.pending_note() else ""))
     lines.append("")
 
   no_coverage: list[str] = []
@@ -96,7 +97,7 @@ def render_index(book: Textbook, course: Duolingo, mapping: Mapping) -> str:
       for ref in ordered:
         u = course.unit(ref.unit)
         lane = course.lane(u.lane)
-        lines.append(f"- **{_md(u.name)}** ({_md(lane.name)}, unit {u.order}) · {RATING_LABEL[ref.rating]} · {_md(ref.note)}")
+        lines.append(f"- **{_md(u.name)}** ({_md(lane.name)}, {_md(u.cite)}) · {RATING_LABEL[ref.rating]} · {_md(ref.note)}")
       lines.append("")
 
   lines.append("## Book-only topics by chapter")
@@ -128,7 +129,8 @@ def render_index(book: Textbook, course: Duolingo, mapping: Mapping) -> str:
   lines.append("")
   lines.append(f"Duolingo inventory: *{_md(course.title)}*, {len(course.units())} units across "
                f"{sum(1 for l in course.lanes if l.kind == 'grade')} grades and "
-               f"{sum(1 for l in course.lanes if l.kind == 'topic')} topics, last verified {course.last_verified} on {course.platform}.")
+               f"{sum(1 for l in course.lanes if l.kind == 'topic')} topics, last verified {course.last_verified} on {course.platform}"
+               + (f" (source: {_md(course.source)})" if course.source else "") + "." + (f" {_md(course.pending_note())}" if course.pending_note() else ""))
   lines.append("")
   lines.append("Only chapter and section titles, page numbers, and Duolingo unit names are reproduced here, for the "
                "purpose of reference. No textbook or Duolingo content is included. Data and this index are licensed "

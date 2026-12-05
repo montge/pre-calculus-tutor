@@ -41,6 +41,14 @@
 
 - [x] 6.1 Run the full build from a clean checkout and read `docs/mapping-index.md` end to end; verify every chapter appears with its grade-lane table, every section has either units with lanes or a no-coverage line, and the citation is present.
 
+## 7. November 2026 course restructure
+
+- [x] 7.1 Re-transcribe the catalog from the 2026-11-27 course listing: groups, unit numbers, renamed units keeping their ids, new units on new ids, dropped units retired, the Measurement topic removed; verify every grade and topic count against the listing's headers.
+- [x] 7.2 Load groups and numbers, derive the per-lane order, and cite units by group and number in the index, tracker, checklist PDF, and chapter checklists; verify the regenerated outputs keep their page counts.
+- [x] 7.3 Validate numbering straight through the grades, pending lanes only in an incomplete catalog, and no reuse of or mapping to retired ids; verify with broken copies in `tests/test_duolingo_catalog.py`.
+- [x] 7.4 Replace the two retired units the mapping used (grade 4 Time and Angle measures, section 4.1).
+- [ ] 7.5 Re-check grade 7 in the app (8 groups, 60 units, numbers 220 to 279), record its groups and numbers, clear `pending`, and set `complete: true`.
+
 ## Workflow follow-up
 
 - Archive the change after the mapping index has been reviewed by the user.

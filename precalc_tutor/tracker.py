@@ -24,7 +24,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from .catalog import Duolingo, Textbook
+from .catalog import Duolingo, Textbook, Unit
 from .lanes import chapter_lanes
 from .mapping import RATING_ORDER, Mapping
 
@@ -32,8 +32,8 @@ STATUSES = ("Not started", "In progress", "Done")
 STATUS_FILL = {"Not started": "F2F2F2", "In progress": "FFF2CC", "Done": "C6EFCE"}
 FIXED_TIME = _dt.datetime(2026, 1, 1, 0, 0, 0)
 
-SECTION_COLUMNS = ("Chapter", "Section", "Section title", "Page", "Item", "Lane", "Unit #", "Unit", "Rating", "Status", "Date done", "Notes")
-LANE_COLUMNS = ("Chapter", "Lane", "Unit #", "Unit", "Rating", "Sections", "Status", "Date done", "Notes")
+SECTION_COLUMNS = ("Chapter", "Section", "Section title", "Page", "Item", "Lane", "Group", "Unit #", "Unit", "Rating", "Status", "Date done", "Notes")
+LANE_COLUMNS = ("Chapter", "Lane", "Group", "Unit #", "Unit", "Rating", "Sections", "Status", "Date done", "Notes")
 SECTION_STATUS_COL = SECTION_COLUMNS.index("Status") + 1  # 1-based
 LANE_STATUS_COL = LANE_COLUMNS.index("Status") + 1
 
@@ -46,7 +46,8 @@ class SectionRow:
   page: str
   item: str  # "Read section" or "Duolingo unit"
   lane: str
-  unit_order: int | None
+  group: str
+  unit_number: int | str | None  # the course's unit number, "pending" while unknown, None on a "Read section" row
   unit: str
   rating: str
 
@@ -55,10 +56,15 @@ class SectionRow:
 class LaneRow:
   chapter: str
   lane: str
-  unit_order: int
+  group: str
+  unit_number: int | str
   unit: str
   rating: str
   sections: str
+
+
+def _number(unit: Unit) -> int | str:
+  return unit.number if unit.number is not None else "pending"
 
 
 def _chapter_cell(chapter_id: str):
@@ -69,14 +75,14 @@ def section_rows(book: Textbook, course: Duolingo, mapping: Mapping) -> list[Sec
   rows: list[SectionRow] = []
   for ch in book.chapters:
     for s in ch.sections:
-      rows.append(SectionRow(ch.id, s.id, s.title, s.page, "Read section", "", None, "", ""))
+      rows.append(SectionRow(ch.id, s.id, s.title, s.page, "Read section", "", "", None, "", ""))
       entry = mapping.entry(s.id)
       if not entry:
         continue
       refs = sorted(entry.units, key=lambda r: (RATING_ORDER[r.rating], course.unit(r.unit).lane, course.unit(r.unit).order))
       for ref in refs:
         u = course.unit(ref.unit)
-        rows.append(SectionRow(ch.id, s.id, s.title, s.page, "Duolingo unit", course.lane(u.lane).name, u.order, u.name, ref.rating))
+        rows.append(SectionRow(ch.id, s.id, s.title, s.page, "Duolingo unit", course.lane(u.lane).name, u.group, _number(u), u.name, ref.rating))
   return rows
 
 
@@ -85,7 +91,7 @@ def lane_rows(book: Textbook, course: Duolingo, mapping: Mapping) -> list[LaneRo
   for ch in book.chapters:
     for lr in chapter_lanes(ch, mapping, course):
       for lu in lr.units:
-        rows.append(LaneRow(ch.id, lr.lane.name, lu.unit.order, lu.unit.name, lu.rating, ", ".join(lu.sections)))
+        rows.append(LaneRow(ch.id, lr.lane.name, lu.unit.group, _number(lu.unit), lu.unit.name, lu.rating, ", ".join(lu.sections)))
   return rows
 
 
@@ -124,16 +130,16 @@ def build_workbook(book: Textbook, course: Duolingo, mapping: Mapping, mapping_v
 
   ws = wb.active
   ws.title = "By section"
-  srows = [(_chapter_cell(r.chapter), r.section, r.title, r.page, r.item, r.lane, r.unit_order, r.unit, r.rating, STATUSES[0], None, None)
+  srows = [(_chapter_cell(r.chapter), r.section, r.title, r.page, r.item, r.lane, r.group, r.unit_number, r.unit, r.rating, STATUSES[0], None, None)
            for r in section_rows(book, course, mapping)]
   _write_sheet(ws, SECTION_COLUMNS, srows, SECTION_STATUS_COL,
-               {"Chapter": 9, "Section": 9, "Section title": 40, "Page": 7, "Item": 14, "Lane": 18, "Unit #": 7, "Unit": 46, "Rating": 12, "Status": 13, "Date done": 12, "Notes": 30})
+               {"Chapter": 9, "Section": 9, "Section title": 40, "Page": 7, "Item": 14, "Lane": 18, "Group": 24, "Unit #": 8, "Unit": 46, "Rating": 12, "Status": 13, "Date done": 12, "Notes": 30})
 
   wl = wb.create_sheet("By lane")
-  lrows = [(_chapter_cell(r.chapter), r.lane, r.unit_order, r.unit, r.rating, r.sections, STATUSES[0], None, None)
+  lrows = [(_chapter_cell(r.chapter), r.lane, r.group, r.unit_number, r.unit, r.rating, r.sections, STATUSES[0], None, None)
            for r in lane_rows(book, course, mapping)]
   _write_sheet(wl, LANE_COLUMNS, lrows, LANE_STATUS_COL,
-               {"Chapter": 9, "Lane": 18, "Unit #": 7, "Unit": 46, "Rating": 12, "Sections": 14, "Status": 13, "Date done": 12, "Notes": 30})
+               {"Chapter": 9, "Lane": 18, "Group": 24, "Unit #": 8, "Unit": 46, "Rating": 12, "Sections": 14, "Status": 13, "Date done": 12, "Notes": 30})
 
   wc = wb.create_sheet("Chapters")
   wc.append(["Chapter", "Title", "Items", "Done", "Percent"])
@@ -153,12 +159,12 @@ def build_workbook(book: Textbook, course: Duolingo, mapping: Mapping, mapping_v
   about = [
     ["Progress tracker", f"{book.title}, {book.edition}e, with Duolingo Math"],
     ["", ""],
-    ["How to use", "Mark each row's Status as you go. 'By section' follows the book; 'By lane' lists the same units in the order Duolingo presents them, one block per grade or topic. The Chapters sheet totals the 'By section' sheet."],
+    ["How to use", "Mark each row's Status as you go. 'By section' follows the book; 'By lane' lists the same units in the order Duolingo presents them, one block per grade or topic. Group and Unit # find the unit in the app: the named group inside the grade, and the course's unit number. The Chapters sheet totals the 'By section' sheet."],
     ["Status values", " / ".join(STATUSES)],
     ["Rating", "full: the unit covers the section's main skill. partial: covers part of it. prerequisite: a warm-up from an earlier grade."],
     ["", ""],
     ["Textbook", book.citation()],
-    ["Duolingo inventory", f"{course.title}, {len(course.units())} units, last verified {course.last_verified} on {course.platform}" + ("" if course.complete else " (INCOMPLETE: some units may be missing)")],
+    ["Duolingo inventory", f"{course.title}, {len(course.units())} units, last verified {course.last_verified} on {course.platform}" + ("" if course.complete else " (INCOMPLETE: some units may be missing)") + (f". {course.pending_note()}" if course.pending_note() else "")],
     ["Mapping version", mapping_version],
     ["Mapped chapters", ", ".join(c.id for c in book.chapters if any(mapping.entry(s.id) and mapping.entry(s.id).units for s in c.sections)) or "none"],
     ["", ""],
