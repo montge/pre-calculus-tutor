@@ -46,7 +46,7 @@ class BuildIndexTest(unittest.TestCase):
     self.assertIn("- 2.7: Polynomial inequalities", summary)
     self.assertNotIn("- 1.7:", summary)
     self.assertIn("Larson", text)
-    self.assertIn("last verified", text)
+    self.assertIn(load_duolingo().provenance(), text)
 
   def test_no_coverage_count_matches_mapping(self):
     book, course, mapping = load_textbook(), load_duolingo(), load_mapping()

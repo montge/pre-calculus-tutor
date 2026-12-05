@@ -69,8 +69,7 @@ class BuildTrackerTest(unittest.TestCase):
   def test_lane_rows_in_app_order_and_once_per_chapter(self):
     rows = lane_rows(self.book, self.course, self.mapping)
     ch3_g11 = [r for r in rows if r.chapter == "3" and r.lane == "Grade 11"]
-    g11 = {u.name: u.order for u in self.course.lane("g11").units}
-    orders = [g11[r.unit] for r in ch3_g11]
+    orders = [self.course.unit(r.unit_id).order for r in ch3_g11]  # by id: grade 11 repeats some names within a group
     self.assertEqual(orders, sorted(orders))
     self.assertTrue(all(r.group and " of " in r.place for r in ch3_g11))
     growth = [r for r in ch3_g11 if r.unit == "Exponential growth"]
@@ -111,6 +110,8 @@ class BuildTrackerTest(unittest.TestCase):
     self.assertIn("Precalculus with Limits", text)
     self.assertIn("Larson", text)
     self.assertIn(self.course.last_verified, text)
+    self.assertIn(self.course.provenance(), text)
+    self.assertIn(self.course.incomplete_note(), text)
     self.assertIn("Mapped chapters 1, 2, 3", text)
 
   def test_workbook_reproducible(self):
@@ -135,6 +136,9 @@ class BuildTrackerTest(unittest.TestCase):
     self.assertIn("Book only, not on Duolingo", text)
     self.assertIn("Right Triangle Trigonometry", text)
     self.assertNotIn("Analytic Trigonometry", text)  # chapter 5 is not mapped yet
+    flat = " ".join(text.split())
+    self.assertIn("The Duolingo inventory is incomplete", flat)
+    self.assertIn("Trig functions, unit 4 of 6", flat)  # an example in the intro
 
   def test_script_refuses_invalid_data(self):
     def mutate(d):

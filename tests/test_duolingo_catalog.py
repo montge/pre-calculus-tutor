@@ -37,6 +37,22 @@ class DuolingoCatalogTest(unittest.TestCase):
       if not self.course.lane(u.lane).pending:
         self.assertIsNotNone(u.number, u)
 
+  def test_listing_date_is_kept_apart_from_the_app_check(self):
+    self.assertTrue(self.course.source and self.course.listed)
+    self.assertNotEqual(self.course.listed, self.course.last_verified)
+    self.assertIn(f"last checked in the app on {self.course.last_verified} ({self.course.platform})", self.course.provenance())
+    self.assertIn(f"course listing of {self.course.listed}", self.course.provenance())
+    self.assertIn("incomplete", self.course.incomplete_note())
+
+  def test_layout_as_written(self):
+    for lane in self.course.lanes:
+      if lane.kind == "topic" or lane.pending or lane.id in ("g2", "g3"):
+        self.assertEqual((lane.groups, lane.direct_units), ((), len(lane.units)), lane.name)
+      else:
+        self.assertEqual(lane.direct_units, 0, lane.name)
+        self.assertEqual(sum(n for _, n in lane.groups), len(lane.units), lane.name)
+    self.assertEqual(len(self.course.lane("g8").groups), 11)
+
   def test_ids_unique_across_grades_and_topics(self):
     ids = [u.id for u in self.course.units()]
     self.assertEqual(len(ids), len(set(ids)))
@@ -114,6 +130,50 @@ class DuolingoCatalogTest(unittest.TestCase):
     errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
     self.assertIn("duolingo: Grade 7 is pending but the catalog is marked complete", errors)
     self.assertIn("duolingo: Grade 12 unit numbers are not 646..721 in sequence", errors)
+
+  def test_validator_reports_malformed_layout(self):
+    def mutate(doc):
+      g4 = _grade(doc, 4)
+      g4["units"] = g4["groups"].pop()["units"]  # a grade with groups and direct units
+      del _grade(doc, 12)["groups"][4]["name"]  # Trig functions, unnamed
+      g11 = _grade(doc, 11)
+      g11["groups"][2]["name"] = g11["groups"][1]["name"]  # two groups with one name
+      _grade(doc, 10)["groups"].append({"name": "Empty", "units": []})
+      geo = next(t for t in doc["topics"] if t["name"] == "Geometry")
+      geo["groups"] = [{"name": "Shapes", "units": geo.pop("units")}]  # topics have no groups
+      g7 = _grade(doc, 7)
+      g7["groups"] = [{"name": "Ratios", "units": g7.pop("units")}]  # pending grades have no groups
+    data = write_temp_data(duolingo=modified(DUOLINGO_PATH, mutate))
+    errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
+    g11 = load_duolingo().lane("g11").groups
+    for expected in ("duolingo: Grade 4 lists units both in groups and directly",
+                     "duolingo: group 5 of Grade 12 has no name",
+                     f"duolingo: Grade 11 has 2 groups named {g11[1][0]!r}",
+                     "duolingo: group Empty of Grade 10 has no units",
+                     "duolingo: topic Geometry has groups, but topics list their units directly",
+                     "duolingo: Grade 7 is pending but has groups; its units are listed without one until re-checked"):
+      self.assertIn(expected, errors)
+
+  def test_validator_reports_empty_id_and_numbered_pending_unit(self):
+    def mutate(doc):
+      doc["grades"][0]["units"][1]["id"] = ""
+      _grade(doc, 7)["units"][0]["number"] = 220
+    data = write_temp_data(duolingo=modified(DUOLINGO_PATH, mutate))
+    errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
+    self.assertTrue(any(e.startswith("duolingo: unit 2 of Grade 2 (") and e.endswith(") has no id") for e in errors), errors)
+    g7_first = load_duolingo().lane("g7").units[0].id
+    self.assertIn(f"duolingo: unit {g7_first} in Grade 7 has a number, but Grade 7 is pending", errors)
+
+  def test_pending_lane_may_be_short_but_not_long(self):
+    self.assertEqual(validate_duolingo(self.course), [])  # grade 7 keeps 53 of its 60 units
+    def mutate(doc):
+      g7 = _grade(doc, 7)
+      g7["units"] += [{"id": f"u-g7-x{i}", "name": f"Extra {i}"} for i in range(8)]
+      doc["listed"] = "soon"
+    data = write_temp_data(duolingo=modified(DUOLINGO_PATH, mutate))
+    errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
+    self.assertIn("duolingo: Grade 7 lists 61 units, more than its unit_count of 60", errors)
+    self.assertIn("duolingo: listed 'soon' is not an ISO date", errors)
 
   def test_validator_rejects_reused_retired_id(self):
     def mutate(doc):

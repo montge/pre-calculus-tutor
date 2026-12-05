@@ -37,12 +37,20 @@
 #     group, named after their opening unit "Intro to angles and parallel lines".
 # "Daily Refresh" appears at the end of both tabs but is a review mode, not
 # content, and is not recorded.
+#
+# Provenance: `last_verified` is the date of the last check in the app, never
+# a listing's date. On 2026-12-05 the account owner confirmed in the app that
+# the course is laid out as grade -> group -> unit, as recorded here. The unit
+# names, groups, and order themselves come from the listing in `source`, dated
+# `listed`; they have not been compared with the app one by one since, and
+# Grade 7 stays pending until it is.
 
 id: duolingo-math
 title: Duolingo Math
-last_verified: 2026-11-27
+last_verified: 2026-12-05
 platform: iOS
-source: "duolingodata.com Math from English listing, 2026-11-27 (721 units)"
+source: "duolingodata.com Math from English listing, 721 units"
+listed: 2026-11-27
 complete: false  # Grade 7 is pending
 
 grades:

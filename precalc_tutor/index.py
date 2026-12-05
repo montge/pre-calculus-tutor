@@ -129,7 +129,7 @@ def render_index(book: Textbook, course: Duolingo, mapping: Mapping) -> str:
   lines.append("")
   lines.append(f"Duolingo inventory: *{_md(course.title)}*, {len(course.units())} units across "
                f"{sum(1 for l in course.lanes if l.kind == 'grade')} grades and "
-               f"{sum(1 for l in course.lanes if l.kind == 'topic')} topics, last verified {course.last_verified} on {course.platform}"
+               f"{sum(1 for l in course.lanes if l.kind == 'topic')} topics, {course.provenance()}"
                + (f" (source: {_md(course.source)})" if course.source else "") + "." + (f" {_md(course.pending_note())}" if course.pending_note() else ""))
   lines.append("")
   lines.append("Only chapter and section titles, page numbers, and Duolingo unit names are reproduced here, for the "

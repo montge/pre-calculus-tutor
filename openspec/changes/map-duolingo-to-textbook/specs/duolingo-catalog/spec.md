@@ -7,19 +7,27 @@ Holds the inventory of Duolingo Math units as two hierarchies, grades and topics
 ## ADDED Requirements
 
 ### Requirement: Inventory mirrors the app's two views in app order
-The Duolingo catalog SHALL record every grade from the app's Grades view and every topic from its Topics view, each containing its units in the order the app's path presents them, with the unit total the app displays for that grade or topic. Where a grade divides its path into named groups, the catalog SHALL record the groups in order with their units under them. Units are the finest named grain the app exposes: the nodes inside a unit are unnamed practice steps and are not recorded.
+The Duolingo catalog SHALL record every grade from the app's Grades view and every topic from its Topics view, each containing its units in the order the app's path presents them, with the unit total the app displays for that grade or topic. Where a grade divides its path into named groups, the catalog SHALL record the groups in order with their units under them. A grade SHALL list its units either in groups or directly, never both; every group SHALL have a name unique within its grade and at least one unit; topics, and grades whose units are pending, SHALL list their units directly. Units are the finest named grain the app exposes: the nodes inside a unit are unnamed practice steps and are not recorded.
 
 #### Scenario: Order is preserved
 - **WHEN** grade 10's path shows "Intro to the sine ratio" before "Sine of 30"
 - **THEN** the catalog lists them in that order under grade 10's "Trig ratios" group and each carries its unit number
 
 #### Scenario: Groups are recorded
-- **WHEN** grade 12's path shows a "Trig functions" group holding units 667 to 672
-- **THEN** the catalog lists that group, in path order among grade 12's groups, with those six units under it
+- **WHEN** grade 12's path shows a "Trig functions" group of six units, from "Intro to trig functions" to "Relate sine and cosine"
+- **THEN** the catalog lists that group, in path order among grade 12's groups, with those six units under it in the same order
+
+#### Scenario: Malformed layout is rejected
+- **WHEN** a grade lists units both in groups and directly, a group has no name or no units, two groups in one grade share a name, or a topic or pending grade has groups
+- **THEN** validation fails and names the grade or topic
 
 #### Scenario: Count matches the app
-- **WHEN** the app shows a grade or topic with N units
-- **THEN** the catalog records N as that grade's or topic's unit total, and validation fails if the number of unit entries differs from it
+- **WHEN** the app shows a confirmed grade or topic with N units
+- **THEN** the catalog records N as that grade's or topic's unit total, and validation fails if the number of unit entries differs from it: a confirmed grade 2 with four entries against a total of five fails
+
+#### Scenario: Pending lane may be short
+- **WHEN** a pending grade in an incomplete catalog keeps 53 entries against a total of 60
+- **THEN** validation passes; it fails if a pending grade has more entries than its total
 
 ### Requirement: Unit entries record name and grouping
 Each unit SHALL have a unique identifier, the unit name exactly as shown in the app (including the app's own spellings), the grade or topic it appears under, the group it sits in when its grade has groups, and its unit number in the course listing (grade units are numbered straight through the grades; each topic numbers its own units from 1), and MAY have a one-sentence description of what the unit practices. The app shows a grade, group, and unit hierarchy rather than these numbers, so outputs SHALL cite a unit the way the app shows it: its grade or topic, its group, and its place in the group (or in the whole grade or topic when it has no groups).
@@ -30,7 +38,7 @@ Each unit SHALL have a unique identifier, the unit name exactly as shown in the 
 
 #### Scenario: Unit entry is complete
 - **WHEN** a unit entry is loaded
-- **THEN** it has a non-empty identifier, name, parent grade or topic, and unit number, and validation reports any unit missing one of these or any break in the numbering
+- **THEN** it has a non-empty identifier, name, and parent grade or topic, and a unit number unless its grade or topic is pending; validation reports any unit missing one of these, any number on a pending unit, and any break in the numbering
 
 #### Scenario: Same name in two grades
 - **WHEN** "Equivalent fractions" appears in grades 3, 4, and 5
@@ -44,11 +52,15 @@ Unit names SHALL be transcribed as text, either from the app as a person observe
 - **THEN** validation fails and the file is not accepted
 
 ### Requirement: Inventory records its provenance
-The Duolingo catalog SHALL record the date it was last checked against the app and the platform it was observed on, because unit names and groupings change between app releases.
+The Duolingo catalog SHALL record the date it was last checked against the app and the platform it was observed on, because unit names and groupings change between app releases. When units are transcribed from a published listing, the catalog SHALL name the listing and record its date separately; a listing's date does not count as a check against the app and MUST NOT be recorded as the last-verified date.
 
 #### Scenario: Provenance appears in output
 - **WHEN** any output (mapping index, spreadsheet, study guide) is generated
-- **THEN** it states the date the inventory was last verified
+- **THEN** it states the date the inventory was last verified in the app and, when the units came from a listing, the listing's date
+
+#### Scenario: Listing date is not an app check
+- **WHEN** the units are taken from a listing dated 2026-11-27 and the owner checks the course in the app on 2026-12-05
+- **THEN** the catalog records 2026-12-05 as the last-verified date and 2026-11-27 as the listing's date
 
 ### Requirement: Inventory may be partial
 The catalog SHALL allow a `complete: false` flag so that a partial inventory can be used while grades or topics are still being collected, and every generated output SHALL warn readers when the inventory is incomplete. A grade or topic whose units are not yet confirmed against the current course SHALL be marked pending with the reason; its units keep their identifiers, carry no number or group, and are cited as "group pending", and a pending grade or topic is allowed only while the catalog is marked incomplete.

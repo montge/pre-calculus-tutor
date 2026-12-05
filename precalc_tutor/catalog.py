@@ -132,6 +132,8 @@ class Lane:
   unit_count: int
   units: tuple[Unit, ...]
   pending: str = ""  # why this lane's units are not yet confirmed against the current course
+  groups: tuple[tuple[str, int], ...] = ()  # each group as written in the catalog: (name, number of units)
+  direct_units: int = 0  # units listed directly under the lane rather than in a group
 
 
 @dataclass(frozen=True)
@@ -147,11 +149,12 @@ class RetiredUnit:
 class Duolingo:
   id: str
   title: str
-  last_verified: str
-  platform: str
+  last_verified: str  # date the inventory was last checked in the app
+  platform: str  # the app it was checked on
   complete: bool
   lanes: tuple[Lane, ...]
-  source: str = ""
+  source: str = ""  # the published listing the unit names, groups and order were transcribed from, if any
+  listed: str = ""  # that listing's date; a listing date is not an app check
   retired: tuple[RetiredUnit, ...] = ()
   _units: dict[str, Unit] = field(default_factory=dict, compare=False, repr=False)
 
@@ -160,6 +163,19 @@ class Duolingo:
 
   def unit(self, unit_id: str) -> Unit | None:
     return self._units.get(unit_id)
+
+  def provenance(self) -> str:
+    """Where the inventory comes from: "last checked in the app on <date> (<platform>)", plus the listing date if any."""
+    text = f"last checked in the app on {self.last_verified} ({self.platform})"
+    if self.listed:
+      text += f", with unit names and order from the course listing of {self.listed}"
+    return text
+
+  def incomplete_note(self) -> str:
+    """A warning for every output when the inventory is incomplete, naming any pending lanes; "" when complete."""
+    if self.complete:
+      return ""
+    return " ".join(filter(None, ["The Duolingo inventory is incomplete, so some units may be missing.", self.pending_note()]))
 
   def pending_note(self) -> str:
     """One sentence naming the lanes whose units are not yet confirmed, or "" when none are."""
@@ -177,9 +193,10 @@ class Duolingo:
 
 
 def _load_units(raw_lane: dict, lane_id: str) -> tuple[Unit, ...]:
-  """A lane's units in path order: from its groups when it has them, else from its plain unit list.
+  """A lane's units in path order: its groups' units, then any units listed directly under the lane.
 
-  Each unit records its place in its group (or in the lane when ungrouped); a pending lane's units get none.
+  A lane should have groups or a direct unit list, not both; validation reports a lane with both. Each unit
+  records its place in its group (or in the lane when it has no group); a pending lane's units get none.
   """
   blocks = [(str(grp.get("name") or ""), list(grp.get("units") or [])) for grp in (raw_lane.get("groups") or [])]
   if raw_lane.get("units"):
@@ -189,11 +206,17 @@ def _load_units(raw_lane: dict, lane_id: str) -> tuple[Unit, ...]:
   for group, members in blocks:
     for pos, u in enumerate(members, start=1):
       units.append(Unit(
-        id=str(u["id"]), name=str(u.get("name") or ""), order=len(units) + 1, lane=lane_id,
+        id=str(u.get("id") or ""), name=str(u.get("name") or ""), order=len(units) + 1, lane=lane_id,
         number=int(u["number"]) if u.get("number") is not None else None, group=group,
         position=None if pending else pos, of=None if pending else len(members),
         description=str(u.get("description") or "")))
   return tuple(units)
+
+
+def _shape(raw_lane: dict) -> dict:
+  """The lane's layout as written, kept so validation can check it: its groups and its directly listed units."""
+  return {"groups": tuple((str(grp.get("name") or ""), len(grp.get("units") or [])) for grp in (raw_lane.get("groups") or [])),
+          "direct_units": len(raw_lane.get("units") or [])}
 
 
 def load_duolingo(path: Path = DUOLINGO_PATH) -> Duolingo:
@@ -202,16 +225,16 @@ def load_duolingo(path: Path = DUOLINGO_PATH) -> Duolingo:
   for g in raw.get("grades", []):
     lid = f"g{g['grade']}"
     lanes.append(Lane(id=lid, name=f"Grade {g['grade']}", kind="grade", rank=int(g["grade"]),
-                      unit_count=int(g["unit_count"]), units=_load_units(g, lid), pending=str(g.get("pending") or "")))
+                      unit_count=int(g["unit_count"]), units=_load_units(g, lid), pending=str(g.get("pending") or ""), **_shape(g)))
   for i, t in enumerate(raw.get("topics", [])):
     lid = str(t["id"])
     lanes.append(Lane(id=lid, name=str(t["name"]), kind="topic", rank=1000 + i,
-                      unit_count=int(t["unit_count"]), units=_load_units(t, lid), pending=str(t.get("pending") or "")))
+                      unit_count=int(t["unit_count"]), units=_load_units(t, lid), pending=str(t.get("pending") or ""), **_shape(t)))
   retired = tuple(RetiredUnit(id=str(r["id"]), name=str(r.get("name") or ""), lane_name=str(r.get("from") or ""),
                               last_seen=str(r.get("last_seen") or "")) for r in (raw.get("retired") or []))
   index = {u.id: u for lane in lanes for u in lane.units}
   return Duolingo(
     id=raw["id"], title=raw["title"], last_verified=str(raw["last_verified"]), platform=str(raw["platform"]),
     complete=bool(raw.get("complete", False)), lanes=tuple(lanes), source=str(raw.get("source") or ""),
-    retired=retired, _units=index,
+    listed=str(raw.get("listed") or ""), retired=retired, _units=index,
   )

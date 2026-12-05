@@ -915,41 +915,41 @@ sections:
     rating: prerequisite
     note: Finding the missing side so every ratio of the triangle can be formed.
   - unit: u-g10-23
-    rating: full
-    note: Sine as opposite over hypotenuse.
+    rating: partial
+    note: Sine as opposite over hypotenuse. Degrees only; radians and applications are book only.
   - unit: u-g10-24
-    rating: full
-    note: Exact sine of 30 degrees from the 30-60-90 triangle.
+    rating: partial
+    note: Exact sine of 30 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-25
-    rating: full
-    note: Exact sine of 60 degrees from the 30-60-90 triangle.
+    rating: partial
+    note: Exact sine of 60 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-26
-    rating: full
-    note: Exact sine of 45 degrees from the 45-45-90 triangle.
+    rating: partial
+    note: Exact sine of 45 degrees from the 45-45-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-27
-    rating: full
-    note: Cosine as adjacent over hypotenuse.
+    rating: partial
+    note: Cosine as adjacent over hypotenuse. Degrees only; radians and applications are book only.
   - unit: u-g10-28
-    rating: full
-    note: Exact cosine of 60 degrees from the 30-60-90 triangle.
+    rating: partial
+    note: Exact cosine of 60 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-29
-    rating: full
-    note: Exact cosine of 30 degrees from the 30-60-90 triangle.
+    rating: partial
+    note: Exact cosine of 30 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-30
-    rating: full
-    note: Exact cosine of 45 degrees from the 45-45-90 triangle.
+    rating: partial
+    note: Exact cosine of 45 degrees from the 45-45-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-31
-    rating: full
-    note: Tangent as opposite over adjacent.
+    rating: partial
+    note: Tangent as opposite over adjacent. Degrees only; radians and applications are book only.
   - unit: u-g10-32
-    rating: full
-    note: Exact tangent of 45 degrees from the 45-45-90 triangle.
+    rating: partial
+    note: Exact tangent of 45 degrees from the 45-45-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-33
-    rating: full
-    note: Exact tangent of 30 degrees from the 30-60-90 triangle.
+    rating: partial
+    note: Exact tangent of 30 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-34
-    rating: full
-    note: Exact tangent of 60 degrees from the 30-60-90 triangle.
+    rating: partial
+    note: Exact tangent of 60 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
   - unit: u-g10-35
     rating: partial
     note: Sine and cosine of complementary angles, the sine-cosine cofunction pair only.
@@ -960,14 +960,14 @@ sections:
     rating: prerequisite
     note: Topic-tab warm-up for finding the missing side before the three ratio units.
   - unit: u-tgeo-24
-    rating: full
-    note: Topic-tab version of the sine ratio.
+    rating: partial
+    note: Topic-tab version of the sine ratio. Degrees only; radians and applications are book only.
   - unit: u-tgeo-25
-    rating: full
-    note: Topic-tab version of the cosine ratio.
+    rating: partial
+    note: Topic-tab version of the cosine ratio. Degrees only; radians and applications are book only.
   - unit: u-tgeo-26
-    rating: full
-    note: Topic-tab version of the tangent ratio.
+    rating: partial
+    note: Topic-tab version of the tangent ratio. Degrees only; radians and applications are book only.
 - section: '4.4'
   reviewed: false
   note: 'Duolingo has no unit on angles in standard position, quadrant signs, or reference angles, so
@@ -1056,7 +1056,8 @@ sections:
     note: Shifts a general graph left or right, the move behind phase shift.
   - unit: u-g11-71
     rating: partial
-    note: Reflects a general graph across the x-axis, which is what a negative a does to a sinusoid.
+    note: Reflects a general graph across the x-axis, which is what a negative a does to a sinusoid before
+      any vertical shift; with the shift d in place, the flip is across the midline y = d.
   - unit: u-g11-72
     rating: partial
     note: Reflects a general graph across the y-axis, which is what a negative b does to a sinusoid.
@@ -1153,7 +1154,7 @@ sections:
   - unit: u-g11-71
     rating: partial
     note: Reflects a general graph across the x-axis, which is what a negative a does to a tangent or
-      cotangent graph.
+      cotangent graph before any vertical shift; with the shift d in place, the flip is across y = d.
   - unit: u-g11-42
     rating: prerequisite
     note: Decay curves, a common damping factor, as in e^-x sin x.
@@ -1162,7 +1163,7 @@ sections:
     note: The tangent function and its graph, the section's central curve.
   - unit: u-g11-84
     rating: full
-    note: Period pi/b of tangent graphs.
+    note: Period pi/|b| of tangent graphs.
   - unit: u-tgeo-29
     rating: full
     note: Topics-tab tangent function; prefer the grade 11 pair, which adds a period unit.

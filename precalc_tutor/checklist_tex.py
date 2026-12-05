@@ -63,7 +63,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \newlist{checks}{itemize}{1}
 \setlist[checks]{label=$\square$,leftmargin=2em,itemsep=2pt,topsep=2pt}
 \newcommand{\aside}[1]{{\small\itshape #1}}
-\newcommand{\tagright}[1]{\hfill{\small\color{gray}#1}}
+\newcommand{\tagright}[1]{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill\mbox{\small\color{gray}#1}}
 \newtcolorbox{infobox}{colback=soft,colframe=accent,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
 \newtcolorbox{draftbox}{colback=warn,colframe=orange!70!black,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
 """
@@ -157,9 +157,10 @@ def render_chapter(book: Textbook, course: Duolingo, mapping: Mapping, chapter_i
   lines += [
     "", r"\vfill",
     r"{\footnotesize\color{gray}",
-    tex(f"Duolingo units are cited the way the app shows them: grade, then group, then the unit's place in the group, "
-        f"from the Duolingo Math course as listed on {course.last_verified}; the app may reorder them. "
-        f"{course.pending_note()} Textbook: {book.citation()} "
+    tex(f"Duolingo units are cited the way the app shows them: grade, then group, then the unit's place in the group. "
+        "Topics and grades 2 and 3 have no groups, so there the place counts through the whole topic or grade. "
+        f"Duolingo inventory: {course.provenance()}; the app may reorder units. "
+        + " ".join(filter(None, [course.incomplete_note(), f"Textbook: {book.citation()}"])) + " "
         "Only titles and unit names are reproduced, for reference; no textbook or Duolingo content is included. "
         "This checklist is licensed CC BY 4.0; see the repository NOTICE for third-party material.") + r"\par}",
     "", r"\end{document}", "",

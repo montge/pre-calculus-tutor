@@ -53,6 +53,9 @@ class ChecklistTexTest(unittest.TestCase):
                    r"\subsection{Grade 11}", "Logistic growth models", "Cumulative Test for Chapters 1-3"):
       self.assertIn(needle, one)
     self.assertNotIn("Draft.", one)  # chapter 3 is reviewed
+    footer = one.split(r"\vfill")[-1]
+    for needle in ("Topics and grades 2 and 3 have no groups", tex(self.course.provenance()), tex(self.course.incomplete_note())):
+      self.assertIn(needle, footer)
 
   def test_unreviewed_chapter_shows_draft_notice(self):
     data = write_temp_data(mapping=modified(MAPPING_PATH, lambda d: [e.update(reviewed=False) for e in d["sections"]]))

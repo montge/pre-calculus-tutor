@@ -504,10 +504,10 @@ If time is short, follow grade 10 for the right-triangle ratios and special-angl
 | Grade 7 | Circumference of circles [prereq] (4.1, 4.2) · Area of circles [prereq] (4.1) · Complementary angles [partial] (4.1, 4.3, 4.8) · Supplementary angles [partial] (4.1, 4.4) |
 | Grade 8 | Alternate interior angles [prereq] (4.8) · Interior angles of a triangle [prereq] (4.8) |
 | Grade 9 | Simplify radicals [prereq] (4.3, 4.4) |
-| Grade 10 | Define rotations [prereq] (4.1) · 90-degree clockwise rotations [prereq] (4.1) · Proportional relationships in similar triangles [prereq] (4.3) · Pythagorean theorem [prereq] (4.3, 4.4, 4.7, 4.8) · Intro to the sine ratio [full] (4.3, 4.7, 4.8) · Sine of 30 [partial] (4.2, 4.3, 4.4) · Sine of 60 [partial] (4.2, 4.3, 4.4) · Sine of 45 [partial] (4.2, 4.3, 4.4) · Intro to the cosine ratio [full] (4.3, 4.7, 4.8) · Cosine of 60 [partial] (4.2, 4.3, 4.4) · Cosine of 30 [partial] (4.2, 4.3, 4.4) · Cosine of 45 [partial] (4.2, 4.3, 4.4) · Intro to the tangent ratio [full] (4.3, 4.7, 4.8) · Tangent of 45 [partial] (4.2, 4.3, 4.4) · Tangent of 30 [partial] (4.2, 4.3, 4.4) · Tangent of 60 [partial] (4.2, 4.3, 4.4) · Connect sine and cosine [partial] (4.3, 4.7) · Connect sine, cosine, and tangent [partial] (4.2, 4.3, 4.6, 4.7) · Reflections across the x-axis as functions [prereq] (4.2) · Reflections across y=x as functions [prereq] (4.7) · Circles on the plane [prereq] (4.2) · Distance formula [prereq] (4.4) |
+| Grade 10 | Define rotations [prereq] (4.1) · 90-degree clockwise rotations [prereq] (4.1) · Proportional relationships in similar triangles [prereq] (4.3) · Pythagorean theorem [prereq] (4.3, 4.4, 4.7, 4.8) · Intro to the sine ratio [partial] (4.3, 4.7, 4.8) · Sine of 30 [partial] (4.2, 4.3, 4.4) · Sine of 60 [partial] (4.2, 4.3, 4.4) · Sine of 45 [partial] (4.2, 4.3, 4.4) · Intro to the cosine ratio [partial] (4.3, 4.7, 4.8) · Cosine of 60 [partial] (4.2, 4.3, 4.4) · Cosine of 30 [partial] (4.2, 4.3, 4.4) · Cosine of 45 [partial] (4.2, 4.3, 4.4) · Intro to the tangent ratio [partial] (4.3, 4.7, 4.8) · Tangent of 45 [partial] (4.2, 4.3, 4.4) · Tangent of 30 [partial] (4.2, 4.3, 4.4) · Tangent of 60 [partial] (4.2, 4.3, 4.4) · Connect sine and cosine [partial] (4.3, 4.7) · Connect sine, cosine, and tangent [partial] (4.2, 4.3, 4.6, 4.7) · Reflections across the x-axis as functions [prereq] (4.2) · Reflections across y=x as functions [prereq] (4.7) · Circles on the plane [prereq] (4.2) · Distance formula [prereq] (4.4) |
 | Grade 11 | Exponential decay [prereq] (4.6) · Horizontal translations [prereq] (4.5) · X-axis function reflections [partial] (4.5, 4.6) · Y-axis function reflections [partial] (4.5) · Intro to the sine function [partial] (4.2, 4.5, 4.6, 4.7) · Period of sine functions [partial] (4.2, 4.5) · Intro to the cosine function [partial] (4.2, 4.5, 4.6, 4.7) · Period of cosine functions [partial] (4.2, 4.5) · Midline of sine and cosine functions [full] (4.5) · Amplitude of sine and cosine functions [full] (4.5) · Intro to the tangent function [partial] (4.2, 4.6, 4.7) · Period of tangent functions [full] (4.6) |
 | Grade 12 | Vertical asymptotes of rational functions [prereq] (4.6) · Function composition [partial] (4.7) · Inverse functions [partial] (4.7) · Domain and range [partial] (4.7) · Graphing inverses [partial] (4.7) · Period of sinusoidal functions [full] (4.5, 4.6, 4.8) · Midline of sinusoidal functions [full] (4.5) · Amplitude of sinusoidal functions [full] (4.5, 4.6, 4.8) · Phase shift of sinusoidal functions [full] (4.5, 4.6) · Relate sine and cosine [partial] (4.5, 4.8) |
-| Geometry | Circles [prereq] (4.1) · Angle relationships [partial] (4.1) · The Pythagorean theorem [prereq] (4.3, 4.8) · Sine ratio [full] (4.3, 4.8) · Cosine ratio [full] (4.3, 4.8) · Tangent ratio [full] (4.3, 4.8) · Sine function [partial] (4.2, 4.5) · Cosine function [partial] (4.2, 4.5) · Tangent function [partial] (4.2, 4.6) · Graph sine and cosine [full] (4.5, 4.6, 4.8) |
+| Geometry | Circles [prereq] (4.1) · Angle relationships [partial] (4.1) · The Pythagorean theorem [prereq] (4.3, 4.8) · Sine ratio [partial] (4.3, 4.8) · Cosine ratio [partial] (4.3, 4.8) · Tangent ratio [partial] (4.3, 4.8) · Sine function [partial] (4.2, 4.5) · Cosine function [partial] (4.2, 4.5) · Tangent function [partial] (4.2, 4.6) · Graph sine and cosine [full] (4.5, 4.6, 4.8) |
 | Algebraic Graphing | Inverse linear functions [prereq] (4.7) |
 
 ### 4.1 Radian and Degree Measure (p. 280) *(draft)*
@@ -587,31 +587,31 @@ Grade 10 covers the core in degrees: sine, cosine and tangent as right-triangle 
 | --- | --- |
 | Grade 7 | Complementary angles [prereq] |
 | Grade 9 | Simplify radicals [prereq] |
-| Grade 10 | Proportional relationships in similar triangles [prereq] · Pythagorean theorem [prereq] · Intro to the sine ratio [full] · Sine of 30 [full] · Sine of 60 [full] · Sine of 45 [full] · Intro to the cosine ratio [full] · Cosine of 60 [full] · Cosine of 30 [full] · Cosine of 45 [full] · Intro to the tangent ratio [full] · Tangent of 45 [full] · Tangent of 30 [full] · Tangent of 60 [full] · Connect sine and cosine [partial] · Connect sine, cosine, and tangent [partial] |
-| Geometry | The Pythagorean theorem [prereq] · Sine ratio [full] · Cosine ratio [full] · Tangent ratio [full] |
+| Grade 10 | Proportional relationships in similar triangles [prereq] · Pythagorean theorem [prereq] · Intro to the sine ratio [partial] · Sine of 30 [partial] · Sine of 60 [partial] · Sine of 45 [partial] · Intro to the cosine ratio [partial] · Cosine of 60 [partial] · Cosine of 30 [partial] · Cosine of 45 [partial] · Intro to the tangent ratio [partial] · Tangent of 45 [partial] · Tangent of 30 [partial] · Tangent of 60 [partial] · Connect sine and cosine [partial] · Connect sine, cosine, and tangent [partial] |
+| Geometry | The Pythagorean theorem [prereq] · Sine ratio [partial] · Cosine ratio [partial] · Tangent ratio [partial] |
 
 - **Proportional relationships in similar triangles** (Grade 10, Triangles, unit 2 of 7) · prereq · Equal side ratios in similar triangles, the reason a trig ratio depends only on the angle.
 - **Pythagorean theorem** (Grade 10, Triangles, unit 5 of 7) · prereq · Finding the missing side so every ratio of the triangle can be formed.
 - **Complementary angles** (Grade 7, group pending) · prereq · Angles that add to 90 degrees, the idea behind the cofunction identities.
 - **Simplify radicals** (Grade 9, Exponents and radicals, unit 8 of 14) · prereq · Simplifying square roots, needed for exact special-angle values such as root 3 over 2.
 - **The Pythagorean theorem** (Geometry, unit 19 of 26) · prereq · Topic-tab warm-up for finding the missing side before the three ratio units.
-- **Intro to the sine ratio** (Grade 10, Trig ratios, unit 2 of 18) · full · Sine as opposite over hypotenuse.
-- **Sine of 30** (Grade 10, Trig ratios, unit 3 of 18) · full · Exact sine of 30 degrees from the 30-60-90 triangle.
-- **Sine of 60** (Grade 10, Trig ratios, unit 4 of 18) · full · Exact sine of 60 degrees from the 30-60-90 triangle.
-- **Sine of 45** (Grade 10, Trig ratios, unit 5 of 18) · full · Exact sine of 45 degrees from the 45-45-90 triangle.
-- **Intro to the cosine ratio** (Grade 10, Trig ratios, unit 6 of 18) · full · Cosine as adjacent over hypotenuse.
-- **Cosine of 60** (Grade 10, Trig ratios, unit 7 of 18) · full · Exact cosine of 60 degrees from the 30-60-90 triangle.
-- **Cosine of 30** (Grade 10, Trig ratios, unit 8 of 18) · full · Exact cosine of 30 degrees from the 30-60-90 triangle.
-- **Cosine of 45** (Grade 10, Trig ratios, unit 9 of 18) · full · Exact cosine of 45 degrees from the 45-45-90 triangle.
-- **Intro to the tangent ratio** (Grade 10, Trig ratios, unit 10 of 18) · full · Tangent as opposite over adjacent.
-- **Tangent of 45** (Grade 10, Trig ratios, unit 11 of 18) · full · Exact tangent of 45 degrees from the 45-45-90 triangle.
-- **Tangent of 30** (Grade 10, Trig ratios, unit 12 of 18) · full · Exact tangent of 30 degrees from the 30-60-90 triangle.
-- **Tangent of 60** (Grade 10, Trig ratios, unit 13 of 18) · full · Exact tangent of 60 degrees from the 30-60-90 triangle.
-- **Sine ratio** (Geometry, unit 20 of 26) · full · Topic-tab version of the sine ratio.
-- **Cosine ratio** (Geometry, unit 21 of 26) · full · Topic-tab version of the cosine ratio.
-- **Tangent ratio** (Geometry, unit 22 of 26) · full · Topic-tab version of the tangent ratio.
+- **Intro to the sine ratio** (Grade 10, Trig ratios, unit 2 of 18) · partial · Sine as opposite over hypotenuse. Degrees only; radians and applications are book only.
+- **Sine of 30** (Grade 10, Trig ratios, unit 3 of 18) · partial · Exact sine of 30 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
+- **Sine of 60** (Grade 10, Trig ratios, unit 4 of 18) · partial · Exact sine of 60 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
+- **Sine of 45** (Grade 10, Trig ratios, unit 5 of 18) · partial · Exact sine of 45 degrees from the 45-45-90 triangle. Degrees only; radians and applications are book only.
+- **Intro to the cosine ratio** (Grade 10, Trig ratios, unit 6 of 18) · partial · Cosine as adjacent over hypotenuse. Degrees only; radians and applications are book only.
+- **Cosine of 60** (Grade 10, Trig ratios, unit 7 of 18) · partial · Exact cosine of 60 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
+- **Cosine of 30** (Grade 10, Trig ratios, unit 8 of 18) · partial · Exact cosine of 30 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
+- **Cosine of 45** (Grade 10, Trig ratios, unit 9 of 18) · partial · Exact cosine of 45 degrees from the 45-45-90 triangle. Degrees only; radians and applications are book only.
+- **Intro to the tangent ratio** (Grade 10, Trig ratios, unit 10 of 18) · partial · Tangent as opposite over adjacent. Degrees only; radians and applications are book only.
+- **Tangent of 45** (Grade 10, Trig ratios, unit 11 of 18) · partial · Exact tangent of 45 degrees from the 45-45-90 triangle. Degrees only; radians and applications are book only.
+- **Tangent of 30** (Grade 10, Trig ratios, unit 12 of 18) · partial · Exact tangent of 30 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
+- **Tangent of 60** (Grade 10, Trig ratios, unit 13 of 18) · partial · Exact tangent of 60 degrees from the 30-60-90 triangle. Degrees only; radians and applications are book only.
 - **Connect sine and cosine** (Grade 10, Trig ratios, unit 14 of 18) · partial · Sine and cosine of complementary angles, the sine-cosine cofunction pair only.
 - **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 15 of 18) · partial · Tangent as sine over cosine, the tangent quotient identity only.
+- **Sine ratio** (Geometry, unit 20 of 26) · partial · Topic-tab version of the sine ratio. Degrees only; radians and applications are book only.
+- **Cosine ratio** (Geometry, unit 21 of 26) · partial · Topic-tab version of the cosine ratio. Degrees only; radians and applications are book only.
+- **Tangent ratio** (Geometry, unit 22 of 26) · partial · Topic-tab version of the tangent ratio. Degrees only; radians and applications are book only.
 
 ### 4.4 Trigonometric Functions of Any Angle (p. 310) *(draft)*
 
@@ -667,7 +667,7 @@ Grade 11 introduces the sine and cosine graphs with period, midline, and amplitu
 - **Sine function** (Geometry, unit 23 of 26) · full · Topic-tab introduction to the sine function.
 - **Cosine function** (Geometry, unit 24 of 26) · full · Topic-tab introduction to the cosine function.
 - **Graph sine and cosine** (Geometry, unit 26 of 26) · full · Topic-tab practice graphing sine and cosine.
-- **X-axis function reflections** (Grade 11, Function transformations, unit 8 of 13) · partial · Reflects a general graph across the x-axis, which is what a negative a does to a sinusoid.
+- **X-axis function reflections** (Grade 11, Function transformations, unit 8 of 13) · partial · Reflects a general graph across the x-axis, which is what a negative a does to a sinusoid before any vertical shift; with the shift d in place, the flip is across the midline y = d.
 - **Y-axis function reflections** (Grade 11, Function transformations, unit 9 of 13) · partial · Reflects a general graph across the y-axis, which is what a negative b does to a sinusoid.
 - **Relate sine and cosine** (Grade 12, Trig functions, unit 6 of 6) · partial · How the sine and cosine curves relate; it follows the phase-shift unit, so most likely one curve as a quarter-period shift of the other.
 
@@ -694,9 +694,9 @@ Grade 11 covers the parent tangent graph and its period; prefer that pair over t
 - **Phase shift of sinusoidal functions** (Grade 12, Trig functions, unit 5 of 6) · prereq · Phase shift on sine and cosine, the same shift used for the other four graphs.
 - **Graph sine and cosine** (Geometry, unit 26 of 26) · prereq · Topics-tab review of the sine and cosine guide curves.
 - **Intro to the tangent function** (Grade 11, Trig functions, unit 8 of 9) · full · The tangent function and its graph, the section's central curve.
-- **Period of tangent functions** (Grade 11, Trig functions, unit 9 of 9) · full · Period pi/b of tangent graphs.
+- **Period of tangent functions** (Grade 11, Trig functions, unit 9 of 9) · full · Period pi/\|b\| of tangent graphs.
 - **Tangent function** (Geometry, unit 25 of 26) · full · Topics-tab tangent function; prefer the grade 11 pair, which adds a period unit.
-- **X-axis function reflections** (Grade 11, Function transformations, unit 8 of 13) · partial · Reflects a general graph across the x-axis, which is what a negative a does to a tangent or cotangent graph.
+- **X-axis function reflections** (Grade 11, Function transformations, unit 8 of 13) · partial · Reflects a general graph across the x-axis, which is what a negative a does to a tangent or cotangent graph before any vertical shift; with the shift d in place, the flip is across y = d.
 
 ### 4.7 Inverse Trigonometric Functions (p. 341) *(draft)*
 
@@ -1242,6 +1242,6 @@ Everything a section needs that Duolingo does not practise. The chapter study gu
 
 Textbook: Ron Larson and Robert P. Hostetler. *Precalculus with Limits*, 2nd ed. (Pre-AP National Student Edition) Thomson Brooks/Cole, 2009. ISBN 978-0-538-73659-6.
 
-Duolingo inventory: *Duolingo Math*, 862 units across 11 grades and 7 topics, last verified 2026-11-27 on iOS (source: duolingodata.com Math from English listing, 2026-11-27 (721 units)). Grade 7 is not yet re-checked against the current course, so its units are listed without a group.
+Duolingo inventory: *Duolingo Math*, 862 units across 11 grades and 7 topics, last checked in the app on 2026-12-05 (iOS), with unit names and order from the course listing of 2026-11-27 (source: duolingodata.com Math from English listing, 721 units). Grade 7 is not yet re-checked against the current course, so its units are listed without a group.
 
 Only chapter and section titles, page numbers, and Duolingo unit names are reproduced here, for the purpose of reference. No textbook or Duolingo content is included. Data and this index are licensed CC BY 4.0; see the repository NOTICE for third-party material.

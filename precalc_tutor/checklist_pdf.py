@@ -24,7 +24,7 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Flowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from .catalog import Duolingo, Textbook
 from .lanes import chapter_lanes
@@ -46,21 +46,27 @@ def _styles():
   }
 
 
+class _Box(Flowable):
+  """An empty square checkbox; a fixed size, so a row whose text wraps grows without stretching the box."""
+
+  def wrap(self, avail_width, avail_height):
+    return BOX, BOX
+
+  def draw(self):
+    self.canv.setLineWidth(0.8)
+    self.canv.rect(0, 0, BOX, BOX)
+
+
 def _check_table(rows: list[tuple[str, str, str]], st, widths) -> Table:
-  """rows: (main text, right text, tag). First column is an empty bordered checkbox cell."""
-  data = [["", Paragraph(escape(a), st["cell"]), Paragraph(escape(b), st["cell"]), Paragraph(escape(c), st["cell"])] for a, b, c in rows]
+  """rows: (main text, right text, tag). The first column holds a checkbox; each row is as tall as its text."""
+  data = [[_Box(), Paragraph(escape(a), st["cell"]), Paragraph(escape(b), st["cell"]), Paragraph(escape(c), st["cell"])] for a, b, c in rows]
   t = Table(data, colWidths=widths, hAlign="LEFT")
-  style = [
+  t.setStyle(TableStyle([
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3),
     ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
     ("LINEBELOW", (1, 0), (-1, -1), 0.25, colors.HexColor("#DDDDDD")),
-  ]
-  for i in range(len(rows)):
-    style.append(("BOX", (0, i), (0, i), 0.8, colors.black))
-  t.setStyle(TableStyle(style))
-  for i in range(len(rows)):
-    t._argH[i] = max(t._argH[i] or 0, BOX + 4)
+  ]))
   return t
 
 
@@ -78,8 +84,14 @@ def build_pdf(book: Textbook, course: Duolingo, mapping: Mapping) -> bytes:
            Paragraph("Tick each textbook section as you read it and each Duolingo unit as you finish it. Units are listed per "
                      "lane (a Duolingo grade or topic) in the order the app presents them, so you can follow one lane top to "
                      "bottom. Ratings: full = covers the section's main skill, partial = covers part of it, prereq = a warm-up "
-                     "from an earlier grade. The right column names the textbook sections the unit serves.", st["body"]),
-           Spacer(1, 6)]
+                     "from an earlier grade. The right column names the textbook sections the unit serves. Each unit name is "
+                     "followed by its group and its place in that group (\"Trig functions, unit 4 of 6\" is the fourth of the "
+                     "group's six units); topics and grades 2 and 3 have no groups, so there the place counts through the whole "
+                     "topic or grade.",
+                     st["body"])]
+  if course.incomplete_note():
+    story.append(Paragraph(f"<b>Note:</b> {escape(course.incomplete_note())}", st["body"]))
+  story.append(Spacer(1, 6))
   mapped = [c for c in book.chapters if chapter_lanes(c, mapping, course)]
   if not mapped:
     story.append(Paragraph("No chapters are mapped yet.", st["body"]))
@@ -101,8 +113,8 @@ def build_pdf(book: Textbook, course: Duolingo, mapping: Mapping) -> bytes:
       rows = [(f"{lu.unit.name} ({lu.unit.cite})", RATING_LABEL[lu.rating], ", ".join(lu.sections)) for lu in lr.units]
       story.append(KeepTogether([Paragraph(escape(lr.lane.name), st["h2"]), _check_table(rows, st, widths)]))
   story.append(Spacer(1, 10))
-  story.append(Paragraph(f"Textbook: {escape(book.citation())} Duolingo inventory: {len(course.units())} units, last verified "
-                         f"{escape(course.last_verified)} on {escape(course.platform)}. {escape(course.pending_note())} "
+  story.append(Paragraph(f"Textbook: {escape(book.citation())} Duolingo inventory: {len(course.units())} units, "
+                         f"{escape(course.provenance())}. "
                          "Only titles and unit names are reproduced, for "
                          "reference; no textbook or Duolingo content is included. This checklist is licensed CC BY 4.0; see the "
                          "repository NOTICE for third-party material.", st["small"]))
