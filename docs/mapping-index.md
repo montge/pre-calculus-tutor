@@ -2,7 +2,7 @@
 
 Generated from the data files in `data/`; do not edit by hand. For each textbook section, the Duolingo units to practise are listed with a coverage rating: **full** (the unit covers the section's main skill), **partial** (covers part of it), or **prereq** (a warm-up from an earlier grade). Each chapter and section also shows one lane per Duolingo grade or topic, with that lane's units in the order the app presents them. Sections marked *draft* have not yet been reviewed.
 
-> **Notice:** the Duolingo inventory is incomplete. Recommendations may be missing units. Grade 7 is not yet re-checked against the current course, so its units are listed without a group.
+> **Notice:** the Duolingo inventory is incomplete. Recommendations may be missing units. Grade 7 is pending. It is missing from the 2026-11-27 listing, which gives it 8 groups and 60 units, so these are the 53 units seen in the app on 2026-10-07, listed without a group until they are re-checked.
 
 ## Chapter 1: Functions and Their Graphs (p. 1)
 
@@ -673,7 +673,7 @@ Grade 11 introduces the sine and cosine graphs with period, midline, and amplitu
 
 ### 4.6 Graphs of Other Trigonometric Functions (p. 330) *(draft)*
 
-Grade 11 covers the parent tangent graph and its period; prefer that pair over the Topics-tab Geometry unit. The other units are warm-ups for guide curves, transformations, asymptotes and damping factors. Shifts, stretches, and asymptote locations of transformed tangent graphs, cotangent, secant, cosecant, damped graphs and the six-function summary are book only, and grade 12 "Secant lines" is calculus, not the secant function.
+Grade 11 covers the tangent graph and how b sets its period, pi/\|b\|; prefer that pair over the Topics-tab Geometry unit. The other units are warm-ups for guide curves, transformations, asymptotes and damping factors. Vertical stretches, shifts, and asymptote locations of transformed tangent graphs, cotangent, secant, cosecant, damped graphs and the six-function summary are book only, and grade 12 "Secant lines" is calculus, not the secant function.
 
 **Book only** (Duolingo does not cover): Cotangent graph, period, and asymptotes; Secant and cosecant graphs sketched from cosine and sine guide curves; Asymptotes and local maxima and minima of secant and cosecant branches; Vertical stretch of tangent and cotangent graphs, which have no amplitude; Locating two consecutive asymptotes of transformed tangent and cotangent graphs by solving bx - c = -pi/2 and pi/2, or 0 and pi; Phase shifts of tangent, cotangent, secant, and cosecant graphs; Even/odd symmetry seen in the tangent, cotangent, secant, and cosecant graphs; Domain, range, and period summary of all six trigonometric functions; Solving equations such as tan x = c or sec x = c graphically on an interval; Damped trigonometric graphs and damping factors; Bounding curves y = plus or minus f(x) for products such as x sin x; Behavior of functions such as (sin x)/x as x approaches 0.
 
@@ -1242,6 +1242,6 @@ Everything a section needs that Duolingo does not practise. The chapter study gu
 
 Textbook: Ron Larson and Robert P. Hostetler. *Precalculus with Limits*, 2nd ed. (Pre-AP National Student Edition) Thomson Brooks/Cole, 2009. ISBN 978-0-538-73659-6.
 
-Duolingo inventory: *Duolingo Math*, 862 units across 11 grades and 7 topics, last checked in the app on 2026-12-05 (iOS), with unit names and order from the course listing of 2026-11-27 (source: duolingodata.com Math from English listing, 721 units). Grade 7 is not yet re-checked against the current course, so its units are listed without a group.
+Duolingo inventory: *Duolingo Math*, 862 units across 11 grades and 7 topics. Unit names, groups, and order are from the duolingodata.com Math from English unit listing dated 2026-11-27, and the grade, group, and unit layout was last checked in the app on 2026-12-05 (iOS). Grade 7 is pending. It is missing from the 2026-11-27 listing, which gives it 8 groups and 60 units, so these are the 53 units seen in the app on 2026-10-07, listed without a group until they are re-checked.
 
 Only chapter and section titles, page numbers, and Duolingo unit names are reproduced here, for the purpose of reference. No textbook or Duolingo content is included. Data and this index are licensed CC BY 4.0; see the repository NOTICE for third-party material.

@@ -39,17 +39,20 @@
 # content, and is not recorded.
 #
 # Provenance: `last_verified` is the date of the last check in the app, never
-# a listing's date. On 2026-12-05 the account owner confirmed in the app that
-# the course is laid out as grade -> group -> unit, as recorded here. The unit
-# names, groups, and order themselves come from the listing in `source`, dated
-# `listed`; they have not been compared with the app one by one since, and
-# Grade 7 stays pending until it is.
+# a listing's date, and `last_verified_scope` says what that check covered
+# when it was not the whole inventory. On 2026-12-05 the account owner
+# confirmed in the app that the course is laid out as grade -> group -> unit,
+# as recorded here. The unit names, groups, and order themselves come from the
+# listing in `source`, dated `listed`; they have not been compared with the app
+# one by one since. Grade 7 is not in that listing, so its units are the older
+# app transcription and it stays pending until it is re-checked.
 
 id: duolingo-math
 title: Duolingo Math
 last_verified: 2026-12-05
+last_verified_scope: "the grade, group, and unit layout"
 platform: iOS
-source: "duolingodata.com Math from English listing, 721 units"
+source: "duolingodata.com Math from English unit listing"
 listed: 2026-11-27
 complete: false  # Grade 7 is pending
 
@@ -348,7 +351,7 @@ grades:
 
   - grade: 7
     unit_count: 60
-    pending: "Missing from the 2026-11-27 listing (8 groups, 60 units, numbers 220-279). These are the 53 units seen in the app on 2026-10-07; numbers and groups to be re-checked."
+    pending: "It is missing from the 2026-11-27 listing, which gives it 8 groups and 60 units, so these are the 53 units seen in the app on 2026-10-07, listed without a group until they are re-checked."
     units:
       - {id: u-g7-01, name: "Ratios and algebra"}
       - {id: u-g7-02, name: "Ratio and rate representations"}

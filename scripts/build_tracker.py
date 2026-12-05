@@ -37,11 +37,18 @@ from precalc_tutor.validate import validate  # noqa: E402
 
 
 def mapping_version(path: Path) -> str:
+  """The last commit of the mapping file, marked when the file has changed since, so a stale id never looks exact.
+
+  Commit the mapping before building the committed workbook, or its About sheet names the previous commit.
+  """
   try:
     out = subprocess.run(["git", "log", "-1", "--format=%h", "--", str(path)], capture_output=True, text=True, cwd=ROOT, check=True).stdout.strip()
-    return f"git {out}" if out else "unversioned"
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", str(path)], capture_output=True, text=True, cwd=ROOT, check=True).stdout.strip()
   except (subprocess.CalledProcessError, FileNotFoundError):
     return "unversioned"
+  if not out:
+    return "unversioned"
+  return f"git {out}" + (" with uncommitted changes" if dirty else "")
 
 
 def _atomic_write(path: Path, data: bytes) -> None:

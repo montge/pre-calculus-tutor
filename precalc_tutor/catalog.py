@@ -155,6 +155,7 @@ class Duolingo:
   lanes: tuple[Lane, ...]
   source: str = ""  # the published listing the unit names, groups and order were transcribed from, if any
   listed: str = ""  # that listing's date; a listing date is not an app check
+  last_verified_scope: str = ""  # what the last app check covered, when it was not the whole inventory
   retired: tuple[RetiredUnit, ...] = ()
   _units: dict[str, Unit] = field(default_factory=dict, compare=False, repr=False)
 
@@ -165,11 +166,12 @@ class Duolingo:
     return self._units.get(unit_id)
 
   def provenance(self) -> str:
-    """Where the inventory comes from: "last checked in the app on <date> (<platform>)", plus the listing date if any."""
-    text = f"last checked in the app on {self.last_verified} ({self.platform})"
-    if self.listed:
-      text += f", with unit names and order from the course listing of {self.listed}"
-    return text
+    """One or two sentences: where the unit names come from, and what was last checked in the app, and when."""
+    check = f"{self.last_verified_scope or 'the inventory'} was last checked in the app on {self.last_verified} ({self.platform})"
+    if self.source:
+      dated = f" dated {self.listed}" if self.listed else ""
+      return f"Unit names, groups, and order are from the {self.source}{dated}, and {check}."
+    return f"{check[0].upper()}{check[1:]}."
 
   def incomplete_note(self) -> str:
     """A warning for every output when the inventory is incomplete, naming any pending lanes; "" when complete."""
@@ -178,12 +180,8 @@ class Duolingo:
     return " ".join(filter(None, ["The Duolingo inventory is incomplete, so some units may be missing.", self.pending_note()]))
 
   def pending_note(self) -> str:
-    """One sentence naming the lanes whose units are not yet confirmed, or "" when none are."""
-    names = [lane.name for lane in self.lanes if lane.pending]
-    if not names:
-      return ""
-    return (f"{' and '.join(names)} {'is' if len(names) == 1 else 'are'} not yet re-checked against the current course, "
-            f"so {'its' if len(names) == 1 else 'their'} units are listed without a group.")
+    """For each lane whose units are not yet confirmed, its name and the catalog's reason; "" when none are."""
+    return " ".join(f"{lane.name} is pending. {lane.pending}" for lane in self.lanes if lane.pending)
 
   def lane(self, lane_id: str) -> Lane | None:
     for lane in self.lanes:
@@ -236,5 +234,6 @@ def load_duolingo(path: Path = DUOLINGO_PATH) -> Duolingo:
   return Duolingo(
     id=raw["id"], title=raw["title"], last_verified=str(raw["last_verified"]), platform=str(raw["platform"]),
     complete=bool(raw.get("complete", False)), lanes=tuple(lanes), source=str(raw.get("source") or ""),
-    listed=str(raw.get("listed") or ""), retired=retired, _units=index,
+    listed=str(raw.get("listed") or ""), last_verified_scope=str(raw.get("last_verified_scope") or ""),
+    retired=retired, _units=index,
   )

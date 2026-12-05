@@ -30,7 +30,7 @@ The Duolingo catalog SHALL record every grade from the app's Grades view and eve
 - **THEN** validation passes; it fails if a pending grade has more entries than its total
 
 ### Requirement: Unit entries record name and grouping
-Each unit SHALL have a unique identifier, the unit name exactly as shown in the app (including the app's own spellings), the grade or topic it appears under, the group it sits in when its grade has groups, and its unit number in the course listing (grade units are numbered straight through the grades; each topic numbers its own units from 1), and MAY have a one-sentence description of what the unit practices. The app shows a grade, group, and unit hierarchy rather than these numbers, so outputs SHALL cite a unit the way the app shows it: its grade or topic, its group, and its place in the group (or in the whole grade or topic when it has no groups).
+Each unit SHALL have a unique identifier, the unit name exactly as shown in the app (including the app's own spellings), the grade or topic it appears under, the group it sits in when its grade has groups, and its unit number in the course listing (grade units are numbered straight through the grades; each topic numbers its own units from 1; none while its grade or topic is pending), and MAY have a one-sentence description of what the unit practices. The app shows a grade, group, and unit hierarchy rather than these numbers, so outputs SHALL cite a unit the way the app shows it: its grade or topic, its group, and its place in the group (or in the whole grade or topic when it has no groups).
 
 #### Scenario: Unit is cited as the app shows it
 - **WHEN** an output names grade 12's "Amplitude of sinusoidal functions"
@@ -52,15 +52,15 @@ Unit names SHALL be transcribed as text, either from the app as a person observe
 - **THEN** validation fails and the file is not accepted
 
 ### Requirement: Inventory records its provenance
-The Duolingo catalog SHALL record the date it was last checked against the app and the platform it was observed on, because unit names and groupings change between app releases. When units are transcribed from a published listing, the catalog SHALL name the listing and record its date separately; a listing's date does not count as a check against the app and MUST NOT be recorded as the last-verified date.
+The Duolingo catalog SHALL record the date it was last checked against the app and the platform it was observed on, because unit names and groupings change between app releases, and SHALL say what that check covered when it was not the whole inventory. When units are transcribed from a published listing, the catalog SHALL name the listing and record its date separately, and validation SHALL fail if either is given without the other; a listing's date does not count as a check against the app and MUST NOT be recorded as the last-verified date. A pending grade or topic's reason SHALL say where its units came from.
 
 #### Scenario: Provenance appears in output
 - **WHEN** any output (mapping index, spreadsheet, study guide) is generated
-- **THEN** it states the date the inventory was last verified in the app and, when the units came from a listing, the listing's date
+- **THEN** it states the date the inventory was last verified in the app and what that check covered and, when the units came from a listing, names the listing and its date, and names each pending grade or topic with its reason
 
 #### Scenario: Listing date is not an app check
-- **WHEN** the units are taken from a listing dated 2026-11-27 and the owner checks the course in the app on 2026-12-05
-- **THEN** the catalog records 2026-12-05 as the last-verified date and 2026-11-27 as the listing's date
+- **WHEN** the units are taken from a listing dated 2026-11-27 and the owner confirms only the grade, group, and unit layout in the app on 2026-12-05
+- **THEN** the catalog records 2026-12-05 as the last-verified date, the layout as what that check covered, and 2026-11-27 as the listing's date
 
 ### Requirement: Inventory may be partial
 The catalog SHALL allow a `complete: false` flag so that a partial inventory can be used while grades or topics are still being collected, and every generated output SHALL warn readers when the inventory is incomplete. A grade or topic whose units are not yet confirmed against the current course SHALL be marked pending with the reason; its units keep their identifiers, carry no number or group, and are cited as "group pending", and a pending grade or topic is allowed only while the catalog is marked incomplete.

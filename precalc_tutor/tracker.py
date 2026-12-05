@@ -165,7 +165,7 @@ def build_workbook(book: Textbook, course: Duolingo, mapping: Mapping, mapping_v
     ["Rating", "full: the unit covers the section's main skill. partial: covers part of it. prerequisite: a warm-up from an earlier grade."],
     ["", ""],
     ["Textbook", book.citation()],
-    ["Duolingo inventory", " ".join(filter(None, [f"{course.title}, {len(course.units())} units, {course.provenance()}.", course.incomplete_note()]))],
+    ["Duolingo inventory", " ".join(filter(None, [f"{course.title}, {len(course.units())} units.", course.provenance(), course.incomplete_note()]))],
     ["Mapping version", mapping_version],
     ["Mapped chapters", ", ".join(c.id for c in book.chapters if any(mapping.entry(s.id) and mapping.entry(s.id).units for s in c.sections)) or "none"],
     ["", ""],

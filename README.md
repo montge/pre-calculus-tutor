@@ -45,7 +45,7 @@ Download either file from `dist/` (no build needed):
   the **Chapters** sheet totals up as you go. Opens in Excel, Google Sheets,
   and LibreOffice.
 - [`progress-checklist.pdf`](dist/progress-checklist.pdf): the same checklist
-  on paper, one chapter per page, with a checkbox per textbook section and
+  on paper, each chapter starting on a new page, with a checkbox per textbook section and
   per Duolingo unit in app order.
 - [`checklists/chapter-N.pdf`](dist/checklists/): one printable handout per
   chapter, built with LaTeX. Each has four parts: read the sections, practise
@@ -67,7 +67,8 @@ python -m unittest                     # run the tests
 ```
 
 The build validates all three data files first (every section has one
-mapping entry, every unit id resolves, unit counts match the app, no images
+mapping entry, every unit id resolves, each grade's and topic's units match
+its recorded total (a pending grade may be short of it, never over), no images
 under `data/`) and refuses to overwrite the index if anything fails.
 
 ## Layout

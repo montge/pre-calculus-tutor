@@ -113,8 +113,8 @@ def build_pdf(book: Textbook, course: Duolingo, mapping: Mapping) -> bytes:
       rows = [(f"{lu.unit.name} ({lu.unit.cite})", RATING_LABEL[lu.rating], ", ".join(lu.sections)) for lu in lr.units]
       story.append(KeepTogether([Paragraph(escape(lr.lane.name), st["h2"]), _check_table(rows, st, widths)]))
   story.append(Spacer(1, 10))
-  story.append(Paragraph(f"Textbook: {escape(book.citation())} Duolingo inventory: {len(course.units())} units, "
-                         f"{escape(course.provenance())}. "
+  story.append(Paragraph(f"Textbook: {escape(book.citation())} Duolingo inventory: {len(course.units())} units. "
+                         f"{escape(course.provenance())} "
                          "Only titles and unit names are reproduced, for "
                          "reference; no textbook or Duolingo content is included. This checklist is licensed CC BY 4.0; see the "
                          "repository NOTICE for third-party material.", st["small"]))

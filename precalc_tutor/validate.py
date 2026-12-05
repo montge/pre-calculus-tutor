@@ -50,6 +50,8 @@ def validate_duolingo(course: Duolingo) -> list[str]:
       errors.append(f"duolingo: {field} {value!r} is not an ISO date")
   if course.listed and not course.source:
     errors.append("duolingo: listed is set but source does not name the listing")
+  if course.source and not course.listed:
+    errors.append("duolingo: source names a listing but listed gives no date")
   if not course.platform:
     errors.append("duolingo: platform is missing")
   ids = [u.id for u in course.units()]
@@ -66,14 +68,15 @@ def validate_duolingo(course: Duolingo) -> list[str]:
     if lane.pending and len(lane.units) > lane.unit_count:
       errors.append(f"duolingo: {lane.name} lists {len(lane.units)} units, more than its unit_count of {lane.unit_count}")
     for i, u in enumerate(lane.units, 1):
+      who = u.id or f"{i} ({u.name or 'no name'})"  # an id-less unit is named by its place and name
       if not u.id:
-        errors.append(f"duolingo: unit {i} of {lane.name} ({u.name or 'no name'}) has no id")
+        errors.append(f"duolingo: unit {who} in {lane.name} has no id")
       if not u.name:
-        errors.append(f"duolingo: unit {u.id} in {lane.name} has no name")
+        errors.append(f"duolingo: unit {who} in {lane.name} has no name")
       if u.number is None and not lane.pending:
-        errors.append(f"duolingo: unit {u.id} in {lane.name} has no number")
+        errors.append(f"duolingo: unit {who} in {lane.name} has no number")
       if u.number is not None and lane.pending:
-        errors.append(f"duolingo: unit {u.id} in {lane.name} has a number, but {lane.name} is pending")
+        errors.append(f"duolingo: unit {who} in {lane.name} has a number, but {lane.name} is pending")
     numbers = [u.number for u in lane.units if u.number is not None]
     first = next_grade_number if lane.kind == "grade" else 1
     if numbers and numbers != list(range(first, first + len(numbers))):

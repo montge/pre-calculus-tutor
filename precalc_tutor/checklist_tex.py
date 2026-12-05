@@ -130,7 +130,7 @@ def render_chapter(book: Textbook, course: Duolingo, mapping: Mapping, chapter_i
             "in the textbook. Tick each book-only topic once you have worked examples of it."]
   for s in ch.sections:
     e = mapping.entry(s.id)
-    lines += [r"\subsection{" + tex(f"{s.id} {s.title}") + r"\tagright{" + tex(f"p. {s.page}") + "}}"]
+    lines += [r"\subsection{" + tex(f"{s.id} {s.title}") + r"\texorpdfstring{\tagright{" + tex(f"p. {s.page}") + "}}{}}"]
     if e and e.note:
       lines.append(tex(e.note) + r"\par")
     srows = section_lanes(e, course) if e else []
@@ -159,7 +159,7 @@ def render_chapter(book: Textbook, course: Duolingo, mapping: Mapping, chapter_i
     r"{\footnotesize\color{gray}",
     tex(f"Duolingo units are cited the way the app shows them: grade, then group, then the unit's place in the group. "
         "Topics and grades 2 and 3 have no groups, so there the place counts through the whole topic or grade. "
-        f"Duolingo inventory: {course.provenance()}; the app may reorder units. "
+        f"Duolingo inventory: {course.provenance()} The app may reorder units. "
         + " ".join(filter(None, [course.incomplete_note(), f"Textbook: {book.citation()}"])) + " "
         "Only titles and unit names are reproduced, for reference; no textbook or Duolingo content is included. "
         "This checklist is licensed CC BY 4.0; see the repository NOTICE for third-party material.") + r"\par}",

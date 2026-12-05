@@ -40,9 +40,19 @@ class DuolingoCatalogTest(unittest.TestCase):
   def test_listing_date_is_kept_apart_from_the_app_check(self):
     self.assertTrue(self.course.source and self.course.listed)
     self.assertNotEqual(self.course.listed, self.course.last_verified)
-    self.assertIn(f"last checked in the app on {self.course.last_verified} ({self.course.platform})", self.course.provenance())
-    self.assertIn(f"course listing of {self.course.listed}", self.course.provenance())
+    text = self.course.provenance()
+    self.assertIn(f"from the {self.course.source} dated {self.course.listed}", text)
+    self.assertIn(f"{self.course.last_verified_scope} was last checked in the app on {self.course.last_verified} ({self.course.platform})", text)
     self.assertIn("incomplete", self.course.incomplete_note())
+    self.assertIn(f"Grade 7 is pending. {self.course.lane('g7').pending}", self.course.incomplete_note())
+
+  def test_validator_needs_listing_and_its_date_together(self):
+    for drop in ("listed", "source"):
+      data = write_temp_data(duolingo=modified(DUOLINGO_PATH, lambda doc, k=drop: doc.pop(k)))
+      errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
+      expected = ("duolingo: source names a listing but listed gives no date" if drop == "listed"
+                  else "duolingo: listed is set but source does not name the listing")
+      self.assertIn(expected, errors)
 
   def test_layout_as_written(self):
     for lane in self.course.lanes:
@@ -160,7 +170,9 @@ class DuolingoCatalogTest(unittest.TestCase):
       _grade(doc, 7)["units"][0]["number"] = 220
     data = write_temp_data(duolingo=modified(DUOLINGO_PATH, mutate))
     errors = validate_duolingo(load_duolingo(data / "duolingo" / DUOLINGO_PATH.name))
-    self.assertTrue(any(e.startswith("duolingo: unit 2 of Grade 2 (") and e.endswith(") has no id") for e in errors), errors)
+    name = load_duolingo().lane("g2").units[1].name
+    self.assertIn(f"duolingo: unit 2 ({name}) in Grade 2 has no id", errors)
+    self.assertFalse(any("unit  in" in e for e in errors), errors)  # no message names the unit by its empty id
     g7_first = load_duolingo().lane("g7").units[0].id
     self.assertIn(f"duolingo: unit {g7_first} in Grade 7 has a number, but Grade 7 is pending", errors)
 

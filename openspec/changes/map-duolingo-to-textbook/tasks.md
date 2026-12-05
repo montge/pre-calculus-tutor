@@ -48,7 +48,7 @@
 - [x] 7.3 Validate numbering straight through the grades, pending lanes only in an incomplete catalog, and no reuse of or mapping to retired ids; verify with broken copies in `tests/test_duolingo_catalog.py`.
 - [x] 7.4 Replace the two retired units the mapping used (grade 4 Time and Angle measures, section 4.1).
 - [ ] 7.5 Re-check grade 7 in the app (8 groups, 60 units, numbers 220 to 279), record its groups and numbers, clear `pending`, and set `complete: true`.
-- [x] 7.6 Record the listing's date apart from the last app check, validate each grade's layout (groups or direct units, named non-empty groups, none in topics or pending grades), and reject numbers on pending units; verify with broken copies in `tests/test_duolingo_catalog.py`.
+- [x] 7.6 Record the listing's date apart from the last app check (and what that check covered), name each pending lane's source in the outputs, validate each grade's layout (groups or direct units, named non-empty groups, none in topics or pending grades), and reject numbers on pending units; verify with broken copies in `tests/test_duolingo_catalog.py`.
 
 ## Workflow follow-up
 

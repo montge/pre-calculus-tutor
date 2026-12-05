@@ -1106,11 +1106,11 @@ sections:
     note: Topic-tab practice graphing sine and cosine.
 - section: '4.6'
   reviewed: false
-  note: Grade 11 covers the parent tangent graph and its period; prefer that pair over the Topics-tab
-    Geometry unit. The other units are warm-ups for guide curves, transformations, asymptotes and damping
-    factors. Shifts, stretches, and asymptote locations of transformed tangent graphs, cotangent, secant,
-    cosecant, damped graphs and the six-function summary are book only, and grade 12 "Secant lines" is
-    calculus, not the secant function.
+  note: Grade 11 covers the tangent graph and how b sets its period, pi/|b|; prefer that pair over the
+    Topics-tab Geometry unit. The other units are warm-ups for guide curves, transformations, asymptotes and
+    damping factors. Vertical stretches, shifts, and asymptote locations of transformed tangent graphs,
+    cotangent, secant, cosecant, damped graphs and the six-function summary are book only, and grade 12
+    "Secant lines" is calculus, not the secant function.
   gaps:
   - Cotangent graph, period, and asymptotes
   - Secant and cosecant graphs sketched from cosine and sine guide curves
