@@ -56,14 +56,15 @@ class DuolingoCatalogTest(unittest.TestCase):
     g12 = self.course.lane("g12")
     self.assertEqual((g12.units[0].number, g12.units[-1].number), (646, 721))
     amp = next(u for u in g12.units if u.name == "Amplitude of sinusoidal functions")
-    self.assertEqual((amp.id, amp.number, amp.group, amp.cite), ("u-g12-21", 670, "Trig functions", "Trig functions, unit 670"))
+    self.assertEqual((amp.id, amp.number, amp.group, amp.cite), ("u-g12-21", 670, "Trig functions", "Trig functions, unit 4 of 6"))
+    self.assertEqual(self.course.unit("u-g2-03").cite, "unit 3 of 5")  # ungrouped: place in the whole grade
     self.assertEqual(self.course.lane("g8").units[0].number, 280)  # grade 7 holds 220-279 while pending
 
   def test_grade_7_is_pending_and_catalog_incomplete(self):
     g7 = self.course.lane("g7")
     self.assertTrue(g7.pending)
     self.assertEqual(g7.unit_count, 60)
-    self.assertTrue(all(u.number is None and u.label == "unit no. pending" for u in g7.units))
+    self.assertTrue(all(u.number is None and u.position is None and u.cite == "group pending" for u in g7.units))
     self.assertFalse(self.course.complete)
     self.assertIn("Grade 7", self.course.pending_note())
 

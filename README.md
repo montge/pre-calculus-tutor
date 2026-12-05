@@ -21,7 +21,9 @@ This repository stores only the textbook's chapter and section titles, page
 numbers, and bibliographic data, for the purpose of reference and citation.
 It does not and must not contain textbook prose, exercises, answers, figures,
 or scanned pages, nor Duolingo screenshots or lesson content. Duolingo unit
-names are recorded as observed in the app.
+names are recorded as observed in the app or in a published course listing,
+and outputs cite each unit the way the app shows it: grade, group, and the
+unit's place in the group (for example Grade 12, Trig functions, unit 4 of 6).
 
 ## The mapping index
 
@@ -71,7 +73,7 @@ under `data/`) and refuses to overwrite the index if anything fails.
 ## Layout
 
 - `data/textbook/` — textbook structure (chapters, sections, pages, citation)
-- `data/duolingo/` — Duolingo Math inventory: every grade and topic with its units in path order (transcribed from the app)
+- `data/duolingo/` — Duolingo Math inventory: every grade (with its groups) and topic with its units in path order
 - `data/mappings/` — reviewed section-to-unit mappings with coverage ratings
 - `docs/` — the generated mapping index
 - `dist/` — the generated tracker workbook and printable checklist

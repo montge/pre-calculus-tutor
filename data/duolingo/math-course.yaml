@@ -5,12 +5,15 @@
 # group names are reproduced for the purpose of reference and commentary.
 #
 # Structure: grades -> groups -> units, and topics -> units, each list in the
-# order the app displays it. A group is one of the named sections inside a
-# grade; most open with an "Intro to <group>" unit. Grades 2 and 3 have no
-# groups, so their units are listed directly. `number` is the unit's number in
-# the course: grade units are numbered straight through the grades (grade 12
-# ends at 721), and each topic numbers its own units from 1. Numbers are
-# written explicitly so reordering shows in a diff.
+# order the app displays it. The app's Grades view is a grade -> group -> unit
+# hierarchy: a group is one of the named sections inside a grade, and most open
+# with an "Intro to <group>" unit. Grades 2 and 3 have no groups, so their
+# units are listed directly. `number` is the unit's number in the course
+# listing: grade units are numbered straight through the grades (grade 12 ends
+# at 721), and each topic numbers its own units from 1. The app does not show
+# these numbers; they are kept so order and completeness can be checked and
+# reordering shows in a diff. Outputs cite a unit as the app shows it: grade,
+# group, and its place in the group ("Trig functions, unit 4 of 6").
 #
 # Identifiers are assigned once and never renumbered or reused: grade units
 # u-g<grade>-<nn>, topic units u-t<abbr>-<nn>. A renamed unit keeps its id. A

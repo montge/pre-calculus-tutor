@@ -105,18 +105,20 @@ class Unit:
   name: str
   order: int  # position in its grade or topic path, from 1
   lane: str  # lane id: "g9" for grade 9, or the topic id
-  number: int | None = None  # the course's unit number; None while the grade is pending
+  number: int | None = None  # the course listing's unit number, used for order and checks; the app does not show it
   group: str = ""  # the named group inside a grade ("" for topics and ungrouped grades)
+  position: int | None = None  # place in its group (or in its lane when ungrouped), from 1; None while pending
+  of: int | None = None  # how many units that group (or lane) holds
   description: str = ""
 
   @property
   def label(self) -> str:
-    """How outputs cite the unit: "unit 670", or "unit no. pending" when the number is not yet known."""
-    return f"unit {self.number}" if self.number is not None else "unit no. pending"
+    """The unit's place as the app shows it: "unit 4 of 6", or "group pending" while its grade is unconfirmed."""
+    return f"unit {self.position} of {self.of}" if self.position is not None else "group pending"
 
   @property
   def cite(self) -> str:
-    """Group and number, which is how to find the unit in the app: "Trig functions, unit 670"."""
+    """Group and place, which is how to find the unit under its grade in the app: "Trig functions, unit 4 of 6"."""
     return f"{self.group}, {self.label}" if self.group else self.label
 
 
@@ -164,7 +166,8 @@ class Duolingo:
     names = [lane.name for lane in self.lanes if lane.pending]
     if not names:
       return ""
-    return f"{' and '.join(names)} {'is' if len(names) == 1 else 'are'} not yet re-checked against the current course, so {'its' if len(names) == 1 else 'their'} unit numbers are pending."
+    return (f"{' and '.join(names)} {'is' if len(names) == 1 else 'are'} not yet re-checked against the current course, "
+            f"so {'its' if len(names) == 1 else 'their'} units are listed without a group.")
 
   def lane(self, lane_id: str) -> Lane | None:
     for lane in self.lanes:
@@ -174,16 +177,23 @@ class Duolingo:
 
 
 def _load_units(raw_lane: dict, lane_id: str) -> tuple[Unit, ...]:
-  """A lane's units in path order: from its groups when it has them, else from its plain unit list."""
-  listed: list[tuple[str, dict]] = []
-  for grp in raw_lane.get("groups") or []:
-    listed.extend((str(grp.get("name") or ""), u) for u in (grp.get("units") or []))
-  listed.extend(("", u) for u in (raw_lane.get("units") or []))
-  return tuple(
-    Unit(id=str(u["id"]), name=str(u.get("name") or ""), order=i, lane=lane_id,
-         number=int(u["number"]) if u.get("number") is not None else None, group=group,
-         description=str(u.get("description") or ""))
-    for i, (group, u) in enumerate(listed, start=1))
+  """A lane's units in path order: from its groups when it has them, else from its plain unit list.
+
+  Each unit records its place in its group (or in the lane when ungrouped); a pending lane's units get none.
+  """
+  blocks = [(str(grp.get("name") or ""), list(grp.get("units") or [])) for grp in (raw_lane.get("groups") or [])]
+  if raw_lane.get("units"):
+    blocks.append(("", list(raw_lane["units"])))
+  pending = bool(raw_lane.get("pending"))
+  units: list[Unit] = []
+  for group, members in blocks:
+    for pos, u in enumerate(members, start=1):
+      units.append(Unit(
+        id=str(u["id"]), name=str(u.get("name") or ""), order=len(units) + 1, lane=lane_id,
+        number=int(u["number"]) if u.get("number") is not None else None, group=group,
+        position=None if pending else pos, of=None if pending else len(members),
+        description=str(u.get("description") or "")))
+  return tuple(units)
 
 
 def load_duolingo(path: Path = DUOLINGO_PATH) -> Duolingo:

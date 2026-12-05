@@ -138,7 +138,7 @@ def render_chapter(book: Textbook, course: Duolingo, mapping: Mapping, chapter_i
       parts = []
       for row in srows:
         parts.append(r"\textbf{" + tex(row.lane.name) + ":} " + "; ".join(
-          tex(f"{lu.unit.name} ({lu.unit.label}, {RATING_LABEL[lu.rating]})") for lu in row.units))
+          tex(f"{lu.unit.name} ({RATING_LABEL[lu.rating]})") for lu in row.units))
       lines.append(r"{\small \textit{Duolingo:} " + r"\\ ".join(parts) + r"}\par")
     else:
       lines.append(r"{\small \textit{Duolingo:} no unit covers this section.}\par")
@@ -157,8 +157,9 @@ def render_chapter(book: Textbook, course: Duolingo, mapping: Mapping, chapter_i
   lines += [
     "", r"\vfill",
     r"{\footnotesize\color{gray}",
-    tex(f"Duolingo units are cited by group and unit number in the Duolingo Math course as listed on "
-        f"{course.last_verified}; the app may renumber them. {course.pending_note()} Textbook: {book.citation()} "
+    tex(f"Duolingo units are cited the way the app shows them: grade, then group, then the unit's place in the group, "
+        f"from the Duolingo Math course as listed on {course.last_verified}; the app may reorder them. "
+        f"{course.pending_note()} Textbook: {book.citation()} "
         "Only titles and unit names are reproduced, for reference; no textbook or Duolingo content is included. "
         "This checklist is licensed CC BY 4.0; see the repository NOTICE for third-party material.") + r"\par}",
     "", r"\end{document}", "",

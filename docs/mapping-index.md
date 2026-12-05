@@ -2,7 +2,7 @@
 
 Generated from the data files in `data/`; do not edit by hand. For each textbook section, the Duolingo units to practise are listed with a coverage rating: **full** (the unit covers the section's main skill), **partial** (covers part of it), or **prereq** (a warm-up from an earlier grade). Each chapter and section also shows one lane per Duolingo grade or topic, with that lane's units in the order the app presents them. Sections marked *draft* have not yet been reviewed.
 
-> **Notice:** the Duolingo inventory is incomplete. Recommendations may be missing units. Grade 7 is not yet re-checked against the current course, so its unit numbers are pending.
+> **Notice:** the Duolingo inventory is incomplete. Recommendations may be missing units. Grade 7 is not yet re-checked against the current course, so its units are listed without a group.
 
 ## Chapter 1: Functions and Their Graphs (p. 1)
 
@@ -35,10 +35,10 @@ Distance and midpoint are covered in grade 10. Plotting is a lower-grade prerequ
 | Grade 10 | Line segment midpoint [full] · Distance formula [full] |
 | Geometry | Absolute value and distance [prereq] |
 
-- **Plot points in all quadrants** (Grade 6, Coordinate plane, unit 164) · prereq · Plotting ordered pairs in all four quadrants.
-- **Absolute value and distance** (Geometry, unit 7) · prereq · Distance along a grid line; warm-up for the distance formula.
-- **Line segment midpoint** (Grade 10, Coordinate grid, unit 531) · full · The midpoint formula.
-- **Distance formula** (Grade 10, Coordinate grid, unit 532) · full · The distance formula between two points.
+- **Plot points in all quadrants** (Grade 6, Coordinate plane, unit 3 of 9) · prereq · Plotting ordered pairs in all four quadrants.
+- **Absolute value and distance** (Geometry, unit 7 of 26) · prereq · Distance along a grid line; warm-up for the distance formula.
+- **Line segment midpoint** (Grade 10, Coordinate grid, unit 12 of 14) · full · The midpoint formula.
+- **Distance formula** (Grade 10, Coordinate grid, unit 13 of 14) · full · The distance formula between two points.
 
 ### 1.2 Graphs of Equations (p. 13)
 
@@ -51,10 +51,10 @@ Intercepts and circles are covered; symmetry tests and point-plotting of general
 | Grade 9 | Vertical intercept of functions [partial] · Horizontal intercept of functions [partial] |
 | Grade 10 | Reflectional symmetry [prereq] · Circles on the plane [full] |
 
-- **Reflectional symmetry** (Grade 10, Transformations, unit 488) · prereq · Symmetry of figures, not of graphs of equations; a visual warm-up only.
-- **Circles on the plane** (Grade 10, Coordinate grid, unit 528) · full · Standard form of a circle, center and radius.
-- **Vertical intercept of functions** (Grade 9, Functions, unit 389) · partial · Finding y-intercepts; the section also does x-intercepts of non-function equations.
-- **Horizontal intercept of functions** (Grade 9, Functions, unit 390) · partial · Finding x-intercepts of functions.
+- **Reflectional symmetry** (Grade 10, Transformations, unit 10 of 16) · prereq · Symmetry of figures, not of graphs of equations; a visual warm-up only.
+- **Circles on the plane** (Grade 10, Coordinate grid, unit 9 of 14) · full · Standard form of a circle, center and radius.
+- **Vertical intercept of functions** (Grade 9, Functions, unit 5 of 11) · partial · Finding y-intercepts; the section also does x-intercepts of non-function equations.
+- **Horizontal intercept of functions** (Grade 9, Functions, unit 6 of 11) · partial · Finding x-intercepts of functions.
 
 ### 1.3 Linear Equations in Two Variables (p. 24)
 
@@ -69,17 +69,17 @@ Well covered. Grade 8 builds slope and parallel/perpendicular lines, grade 9 the
 | Grade 10 | Lines in point-slope form [full] · Lines in different forms [full] |
 | Algebraic Graphing | Slope [partial] · Slope-intercept lines [partial] |
 
-- **Intro to slope** (Grade 8, Slope, unit 302) · prereq · Slope as rise over run.
-- **Slope formula** (Grade 8, Slope, unit 303) · prereq · Slope from two points.
-- **Slope-intercept form** (Grade 8, Slope, unit 305) · prereq · y = mx + b.
-- **Lines in point-slope form** (Grade 10, Coordinate grid, unit 526) · full · Point-slope form, the section's main tool.
-- **Lines in different forms** (Grade 10, Coordinate grid, unit 527) · full · Converting among the forms of a line.
-- **Equations of parallel lines** (Grade 8, Slope, unit 309) · full · Parallel lines have equal slopes.
-- **Equations of perpendicular lines** (Grade 8, Slope, unit 310) · full · Perpendicular lines have negative reciprocal slopes.
-- **Slope-intercept form of linear equations** (Grade 9, Linear equations, unit 372) · full · Writing and reading slope-intercept form.
-- **Standard form of linear equations** (Grade 9, Linear equations, unit 374) · full · Ax + By = C and converting between forms.
-- **Slope** (Algebraic Graphing, unit 3) · partial · Topic-tab review of slope.
-- **Slope-intercept lines** (Algebraic Graphing, unit 4) · partial · Topic-tab review of slope-intercept form.
+- **Intro to slope** (Grade 8, Slope, unit 5 of 13) · prereq · Slope as rise over run.
+- **Slope formula** (Grade 8, Slope, unit 6 of 13) · prereq · Slope from two points.
+- **Slope-intercept form** (Grade 8, Slope, unit 8 of 13) · prereq · y = mx + b.
+- **Lines in point-slope form** (Grade 10, Coordinate grid, unit 7 of 14) · full · Point-slope form, the section's main tool.
+- **Lines in different forms** (Grade 10, Coordinate grid, unit 8 of 14) · full · Converting among the forms of a line.
+- **Equations of parallel lines** (Grade 8, Slope, unit 12 of 13) · full · Parallel lines have equal slopes.
+- **Equations of perpendicular lines** (Grade 8, Slope, unit 13 of 13) · full · Perpendicular lines have negative reciprocal slopes.
+- **Slope-intercept form of linear equations** (Grade 9, Linear equations, unit 2 of 6) · full · Writing and reading slope-intercept form.
+- **Standard form of linear equations** (Grade 9, Linear equations, unit 4 of 6) · full · Ax + By = C and converting between forms.
+- **Slope** (Algebraic Graphing, unit 3 of 37) · partial · Topic-tab review of slope.
+- **Slope-intercept lines** (Algebraic Graphing, unit 4 of 37) · partial · Topic-tab review of slope-intercept form.
 
 ### 1.4 Functions (p. 39)
 
@@ -93,13 +93,13 @@ Function definition, notation, domain, and piecewise functions are covered. The 
 | Grade 9 | Inputs and outputs [full] · Domain of a function [full] · Range of a function [partial] · Equations of piecewise functions [full] |
 | Algebraic Graphing | Function notation [full] · Piecewise-defined functions [full] |
 
-- **Intro to functions** (Grade 8, Functions, unit 319) · prereq · Functions as input-output rules.
-- **Function notation** (Algebraic Graphing, unit 9) · full · Topic-tab practice of f(x) notation.
-- **Piecewise-defined functions** (Algebraic Graphing, unit 10) · full · Topic-tab practice of piecewise functions.
-- **Inputs and outputs** (Grade 9, Functions, unit 386) · full · Evaluating functions and function notation.
-- **Domain of a function** (Grade 9, Functions, unit 394) · full · Finding the domain, including implied domains.
-- **Equations of piecewise functions** (Grade 9, Piecewise functions, unit 398) · full · Evaluating piecewise-defined functions.
-- **Range of a function** (Grade 9, Functions, unit 395) · partial · Range from graphs and tables.
+- **Intro to functions** (Grade 8, Functions, unit 2 of 7) · prereq · Functions as input-output rules.
+- **Function notation** (Algebraic Graphing, unit 9 of 37) · full · Topic-tab practice of f(x) notation.
+- **Piecewise-defined functions** (Algebraic Graphing, unit 10 of 37) · full · Topic-tab practice of piecewise functions.
+- **Inputs and outputs** (Grade 9, Functions, unit 2 of 11) · full · Evaluating functions and function notation.
+- **Domain of a function** (Grade 9, Functions, unit 10 of 11) · full · Finding the domain, including implied domains.
+- **Equations of piecewise functions** (Grade 9, Piecewise functions, unit 3 of 7) · full · Evaluating piecewise-defined functions.
+- **Range of a function** (Grade 9, Functions, unit 11 of 11) · partial · Range from graphs and tables.
 
 ### 1.5 Analyzing Graphs of Functions (p. 54)
 
@@ -113,12 +113,12 @@ Domain and range from graphs, zeros, relative extrema, and average rate of chang
 | Grade 11 | Compare function graphs [full] · Relative maxima and minima of polynomial functions [partial] |
 | Grade 12 | Domain and range [full] |
 
-- **Compare function graphs** (Grade 11, Functions, unit 557) · full · Comparing increasing, decreasing, and extrema across graphs.
-- **Domain and range** (Grade 12, Function equations, unit 665) · full · Domain and range from graphs at precalculus depth.
-- **Graphs of functions** (Grade 9, Functions, unit 387) · full · Reading values, zeros, and intervals from a graph.
-- **Average rate of change** (Grade 9, Functions, unit 392) · full · Average rate of change over an interval.
-- **Graphs of piecewise functions** (Grade 9, Piecewise functions, unit 397) · full · Graphing piecewise functions.
-- **Relative maxima and minima of polynomial functions** (Grade 11, Polynomial functions, unit 568) · partial · Relative extrema, for polynomials only.
+- **Compare function graphs** (Grade 11, Functions, unit 3 of 9) · full · Comparing increasing, decreasing, and extrema across graphs.
+- **Domain and range** (Grade 12, Function equations, unit 6 of 7) · full · Domain and range from graphs at precalculus depth.
+- **Graphs of functions** (Grade 9, Functions, unit 3 of 11) · full · Reading values, zeros, and intervals from a graph.
+- **Average rate of change** (Grade 9, Functions, unit 8 of 11) · full · Average rate of change over an interval.
+- **Graphs of piecewise functions** (Grade 9, Piecewise functions, unit 2 of 7) · full · Graphing piecewise functions.
+- **Relative maxima and minima of polynomial functions** (Grade 11, Polynomial functions, unit 5 of 9) · partial · Relative extrema, for polynomials only.
 
 ### 1.6 A Library of Parent Functions (p. 66)
 
@@ -132,11 +132,11 @@ Grade 11's Function families is the closest match to the parent-function library
 | Grade 11 | Function families [full] |
 | Algebraic Graphing | Step and absolute value functions [full] |
 
-- **Linear functions** (Grade 9, Functions, unit 393) · prereq · The linear parent function.
-- **Step and absolute value functions** (Algebraic Graphing, unit 11) · full · Topic-tab review of step and absolute value functions.
-- **Function families** (Grade 11, Functions, unit 556) · full · Recognising linear, quadratic, cubic, square root, reciprocal, and other families.
-- **Step functions** (Grade 9, Piecewise functions, unit 400) · full · Greatest integer and step functions.
-- **Absolute value functions** (Grade 9, Piecewise functions, unit 401) · full · The absolute value parent function.
+- **Linear functions** (Grade 9, Functions, unit 9 of 11) · prereq · The linear parent function.
+- **Step and absolute value functions** (Algebraic Graphing, unit 11 of 37) · full · Topic-tab review of step and absolute value functions.
+- **Function families** (Grade 11, Functions, unit 2 of 9) · full · Recognising linear, quadratic, cubic, square root, reciprocal, and other families.
+- **Step functions** (Grade 9, Piecewise functions, unit 5 of 7) · full · Greatest integer and step functions.
+- **Absolute value functions** (Grade 9, Piecewise functions, unit 6 of 7) · full · The absolute value parent function.
 
 ### 1.7 Transformations of Functions (p. 73)
 
@@ -148,25 +148,25 @@ Fully covered. Grade 9 drills each transformation; grade 11 repeats them with re
 | Grade 11 | Transform absolute value functions [full] · Vertical translations [full] · Horizontal translations [full] · X-axis function reflections [full] · Y-axis function reflections [full] · Vertical stretches [full] · Vertical compressions [full] · Horizontal stretches [full] · Horizontal compressions [full] |
 | Algebraic Graphing | Function translations [full] · Vertical function scaling [full] · Horizontal function scaling [full] · Reflections of functions [full] |
 
-- **Function translations** (Algebraic Graphing, unit 25) · full · Topic-tab review of shifts.
-- **Vertical function scaling** (Algebraic Graphing, unit 26) · full · Topic-tab review of vertical stretches and shrinks.
-- **Horizontal function scaling** (Algebraic Graphing, unit 27) · full · Topic-tab review of horizontal stretches and shrinks.
-- **Reflections of functions** (Algebraic Graphing, unit 28) · full · Topic-tab review of reflections.
-- **Transform absolute value functions** (Grade 11, Functions, unit 563) · full · Combined transformations on one parent function.
-- **Vertical translations** (Grade 11, Function transformations, unit 629) · full · Vertical shifts at precalculus depth.
-- **Horizontal translations** (Grade 11, Function transformations, unit 630) · full · Horizontal shifts at precalculus depth.
-- **X-axis function reflections** (Grade 11, Function transformations, unit 631) · full · Reflections in the x-axis.
-- **Y-axis function reflections** (Grade 11, Function transformations, unit 632) · full · Reflections in the y-axis.
-- **Vertical stretches** (Grade 11, Function transformations, unit 633) · full · Vertical stretches.
-- **Vertical compressions** (Grade 11, Function transformations, unit 634) · full · Vertical shrinks.
-- **Horizontal stretches** (Grade 11, Function transformations, unit 635) · full · Horizontal stretches.
-- **Horizontal compressions** (Grade 11, Function transformations, unit 636) · full · Horizontal shrinks.
-- **Vertical translations** (Grade 9, Function transformations, unit 452) · full · Vertical shifts.
-- **Horizontal translations** (Grade 9, Function transformations, unit 453) · full · Horizontal shifts.
-- **Vertical stretches** (Grade 9, Function transformations, unit 454) · full · Vertical stretches.
-- **Vertical compressions** (Grade 9, Function transformations, unit 455) · full · Vertical shrinks.
-- **Horizontal stretches** (Grade 9, Function transformations, unit 456) · full · Horizontal stretches.
-- **Horizontal compressions** (Grade 9, Function transformations, unit 457) · full · Horizontal shrinks.
+- **Function translations** (Algebraic Graphing, unit 25 of 37) · full · Topic-tab review of shifts.
+- **Vertical function scaling** (Algebraic Graphing, unit 26 of 37) · full · Topic-tab review of vertical stretches and shrinks.
+- **Horizontal function scaling** (Algebraic Graphing, unit 27 of 37) · full · Topic-tab review of horizontal stretches and shrinks.
+- **Reflections of functions** (Algebraic Graphing, unit 28 of 37) · full · Topic-tab review of reflections.
+- **Transform absolute value functions** (Grade 11, Functions, unit 9 of 9) · full · Combined transformations on one parent function.
+- **Vertical translations** (Grade 11, Function transformations, unit 6 of 13) · full · Vertical shifts at precalculus depth.
+- **Horizontal translations** (Grade 11, Function transformations, unit 7 of 13) · full · Horizontal shifts at precalculus depth.
+- **X-axis function reflections** (Grade 11, Function transformations, unit 8 of 13) · full · Reflections in the x-axis.
+- **Y-axis function reflections** (Grade 11, Function transformations, unit 9 of 13) · full · Reflections in the y-axis.
+- **Vertical stretches** (Grade 11, Function transformations, unit 10 of 13) · full · Vertical stretches.
+- **Vertical compressions** (Grade 11, Function transformations, unit 11 of 13) · full · Vertical shrinks.
+- **Horizontal stretches** (Grade 11, Function transformations, unit 12 of 13) · full · Horizontal stretches.
+- **Horizontal compressions** (Grade 11, Function transformations, unit 13 of 13) · full · Horizontal shrinks.
+- **Vertical translations** (Grade 9, Function transformations, unit 2 of 7) · full · Vertical shifts.
+- **Horizontal translations** (Grade 9, Function transformations, unit 3 of 7) · full · Horizontal shifts.
+- **Vertical stretches** (Grade 9, Function transformations, unit 4 of 7) · full · Vertical stretches.
+- **Vertical compressions** (Grade 9, Function transformations, unit 5 of 7) · full · Vertical shrinks.
+- **Horizontal stretches** (Grade 9, Function transformations, unit 6 of 7) · full · Horizontal stretches.
+- **Horizontal compressions** (Grade 9, Function transformations, unit 7 of 7) · full · Horizontal shrinks.
 
 ### 1.8 Combinations of Functions: Composite Functions (p. 83)
 
@@ -179,9 +179,9 @@ Arithmetic combinations and composition are covered. Finding the domain of a com
 | Grade 11 | Combine functions [full] · Function composition [full] |
 | Grade 12 | Function composition [full] |
 
-- **Combine functions** (Grade 11, Function transformations, unit 627) · full · Sums, differences, products, and quotients of functions.
-- **Function composition** (Grade 11, Function transformations, unit 628) · full · Evaluating and forming composite functions.
-- **Function composition** (Grade 12, Function equations, unit 661) · full · Composition at precalculus depth.
+- **Combine functions** (Grade 11, Function transformations, unit 4 of 13) · full · Sums, differences, products, and quotients of functions.
+- **Function composition** (Grade 11, Function transformations, unit 5 of 13) · full · Evaluating and forming composite functions.
+- **Function composition** (Grade 12, Function equations, unit 2 of 7) · full · Composition at precalculus depth.
 
 ### 1.9 Inverse Functions (p. 92)
 
@@ -196,15 +196,15 @@ Finding and graphing inverses is covered in grades 9, 11, and 12. The horizontal
 | Grade 12 | Inverse functions [full] · Graphing inverses [full] |
 | Algebraic Graphing | Inverse linear functions [partial] |
 
-- **Graphs of inverse linear functions** (Grade 9, Inverse functions, unit 406) · prereq · Inverse of a line as a reflection in y = x.
-- **Equations of inverse linear functions** (Grade 9, Inverse functions, unit 407) · prereq · Solving for the inverse of a linear function.
-- **Inverse function equations** (Grade 11, Function transformations, unit 625) · full · Finding inverses algebraically.
-- **Inverse function graphs** (Grade 11, Function transformations, unit 626) · full · Graphing inverses.
-- **Inverse functions** (Grade 12, Function equations, unit 662) · full · Inverses and verifying with composition.
-- **Graphing inverses** (Grade 12, Function equations, unit 666) · full · Graphing inverses at precalculus depth.
-- **Inverse linear functions** (Algebraic Graphing, unit 24) · partial · Topic-tab review for linear inverses.
-- **Graphs of inverse functions** (Grade 9, Inverse functions, unit 404) · partial · Inverse graphs as reflections in y = x.
-- **Equations of inverse functions** (Grade 9, Inverse functions, unit 405) · partial · Swapping variables and solving.
+- **Graphs of inverse linear functions** (Grade 9, Inverse functions, unit 4 of 5) · prereq · Inverse of a line as a reflection in y = x.
+- **Equations of inverse linear functions** (Grade 9, Inverse functions, unit 5 of 5) · prereq · Solving for the inverse of a linear function.
+- **Inverse function equations** (Grade 11, Function transformations, unit 2 of 13) · full · Finding inverses algebraically.
+- **Inverse function graphs** (Grade 11, Function transformations, unit 3 of 13) · full · Graphing inverses.
+- **Inverse functions** (Grade 12, Function equations, unit 3 of 7) · full · Inverses and verifying with composition.
+- **Graphing inverses** (Grade 12, Function equations, unit 7 of 7) · full · Graphing inverses at precalculus depth.
+- **Inverse linear functions** (Algebraic Graphing, unit 24 of 37) · partial · Topic-tab review for linear inverses.
+- **Graphs of inverse functions** (Grade 9, Inverse functions, unit 2 of 5) · partial · Inverse graphs as reflections in y = x.
+- **Equations of inverse functions** (Grade 9, Inverse functions, unit 3 of 5) · partial · Swapping variables and solving.
 
 ### 1.10 Mathematical Modeling and Variation (p. 102)
 
@@ -218,13 +218,13 @@ Least squares and linear models are covered in grade 9 and the Statistics topic.
 | Grade 9 | Scatter plots [partial] · Correlation [partial] · Linear models [partial] · Residuals [partial] |
 | Statistics | Linear models [partial] · Linear model fitness [partial] |
 
-- **Proportionality in equations** (Grade 7, unit no. pending) · prereq · y = kx, which is direct variation.
-- **Scatter plots** (Grade 9, Scatter plots, unit 459) · partial · Reading scatter plots.
-- **Correlation** (Grade 9, Scatter plots, unit 460) · partial · Positive, negative, and no correlation.
-- **Linear models** (Grade 9, Scatter plots, unit 461) · partial · Fitting and using a linear model.
-- **Residuals** (Grade 9, Scatter plots, unit 462) · partial · How well a model fits.
-- **Linear models** (Statistics, unit 15) · partial · Topic-tab review of linear models.
-- **Linear model fitness** (Statistics, unit 16) · partial · Topic-tab review of fit.
+- **Proportionality in equations** (Grade 7, group pending) · prereq · y = kx, which is direct variation.
+- **Scatter plots** (Grade 9, Scatter plots, unit 2 of 7) · partial · Reading scatter plots.
+- **Correlation** (Grade 9, Scatter plots, unit 3 of 7) · partial · Positive, negative, and no correlation.
+- **Linear models** (Grade 9, Scatter plots, unit 4 of 7) · partial · Fitting and using a linear model.
+- **Residuals** (Grade 9, Scatter plots, unit 5 of 7) · partial · How well a model fits.
+- **Linear models** (Statistics, unit 15 of 17) · partial · Topic-tab review of linear models.
+- **Linear model fitness** (Statistics, unit 16 of 17) · partial · Topic-tab review of fit.
 
 ## Chapter 2: Polynomial and Rational Functions (p. 125)
 
@@ -250,17 +250,17 @@ Thoroughly covered in grade 9 and the Algebraic Graphing topic. Completing the s
 | Grade 9 | Tables of quadratic functions [full] · Graphs of quadratic functions [full] · Equations of quadratic functions [full] · Zeros of quadratic functions [full] · Factored form [full] · Vertex [full] · Vertex form [full] |
 | Algebraic Graphing | Intro to quadratic functions [full] · Quadratic graphs and equations [full] · Factored form of quadratics [full] · Vertex form of quadratics [full] |
 
-- **Intro to quadratic functions** (Algebraic Graphing, unit 12) · full · Topic-tab introduction.
-- **Quadratic graphs and equations** (Algebraic Graphing, unit 13) · full · Topic-tab graphs and equations.
-- **Factored form of quadratics** (Algebraic Graphing, unit 14) · full · Topic-tab factored form.
-- **Vertex form of quadratics** (Algebraic Graphing, unit 15) · full · Topic-tab vertex form.
-- **Tables of quadratic functions** (Grade 9, Quadratic functions, unit 430) · full · Quadratic behaviour in tables.
-- **Graphs of quadratic functions** (Grade 9, Quadratic functions, unit 431) · full · Parabolas, axis of symmetry, direction.
-- **Equations of quadratic functions** (Grade 9, Quadratic functions, unit 432) · full · Standard form.
-- **Zeros of quadratic functions** (Grade 9, Quadratic functions, unit 433) · full · x-intercepts of a parabola.
-- **Factored form** (Grade 9, Quadratic functions, unit 434) · full · Factored form and zeros.
-- **Vertex** (Grade 9, Quadratic functions, unit 435) · full · Finding the vertex.
-- **Vertex form** (Grade 9, Quadratic functions, unit 436) · full · Vertex form and the maximum or minimum.
+- **Intro to quadratic functions** (Algebraic Graphing, unit 12 of 37) · full · Topic-tab introduction.
+- **Quadratic graphs and equations** (Algebraic Graphing, unit 13 of 37) · full · Topic-tab graphs and equations.
+- **Factored form of quadratics** (Algebraic Graphing, unit 14 of 37) · full · Topic-tab factored form.
+- **Vertex form of quadratics** (Algebraic Graphing, unit 15 of 37) · full · Topic-tab vertex form.
+- **Tables of quadratic functions** (Grade 9, Quadratic functions, unit 3 of 11) · full · Quadratic behaviour in tables.
+- **Graphs of quadratic functions** (Grade 9, Quadratic functions, unit 4 of 11) · full · Parabolas, axis of symmetry, direction.
+- **Equations of quadratic functions** (Grade 9, Quadratic functions, unit 5 of 11) · full · Standard form.
+- **Zeros of quadratic functions** (Grade 9, Quadratic functions, unit 6 of 11) · full · x-intercepts of a parabola.
+- **Factored form** (Grade 9, Quadratic functions, unit 7 of 11) · full · Factored form and zeros.
+- **Vertex** (Grade 9, Quadratic functions, unit 8 of 11) · full · Finding the vertex.
+- **Vertex form** (Grade 9, Quadratic functions, unit 9 of 11) · full · Vertex form and the maximum or minimum.
 
 ### 2.2 Polynomial Functions of Higher Degree (p. 136)
 
@@ -274,18 +274,18 @@ Grade 11 covers end behaviour, zeros, multiplicity, and relative extrema; grade 
 | Grade 12 | Polynomial function graphs [full] · Polynomial function equations from graphs [full] · Intermediate value theorem [partial] |
 | Algebraic Graphing | Polynomial function equations [full] · Polynomial function graphs [full] · Polynomial graphs and roots [full] |
 
-- **Polynomial function equations** (Algebraic Graphing, unit 31) · full · Topic-tab equations.
-- **Polynomial function graphs** (Algebraic Graphing, unit 32) · full · Topic-tab graphs.
-- **Polynomial graphs and roots** (Algebraic Graphing, unit 33) · full · Topic-tab roots.
-- **Intro to polynomial functions** (Grade 11, Polynomial functions, unit 567) · full · Degree, leading coefficient, and basic shape.
-- **Relative maxima and minima of polynomial functions** (Grade 11, Polynomial functions, unit 568) · full · Turning points.
-- **Zeros of polynomial functions** (Grade 11, Polynomial functions, unit 569) · full · Real zeros from factored form.
-- **Multiplicity of polynomial functions** (Grade 11, Polynomial functions, unit 570) · full · Repeated zeros and whether the graph crosses or touches.
-- **End behavior of odd polynomial functions** (Grade 11, Polynomial functions, unit 571) · full · Leading Coefficient Test, odd degree.
-- **End behavior of even polynomial functions** (Grade 11, Polynomial functions, unit 572) · full · Leading Coefficient Test, even degree.
-- **Polynomial function graphs** (Grade 12, Polynomial functions, unit 648) · full · Sketching polynomial graphs.
-- **Polynomial function equations from graphs** (Grade 12, Polynomial functions, unit 651) · full · Writing a polynomial from its graph.
-- **Intermediate value theorem** (Grade 12, Derivatives, unit 699) · partial · The IVT; the app presents it in a limits context.
+- **Polynomial function equations** (Algebraic Graphing, unit 31 of 37) · full · Topic-tab equations.
+- **Polynomial function graphs** (Algebraic Graphing, unit 32 of 37) · full · Topic-tab graphs.
+- **Polynomial graphs and roots** (Algebraic Graphing, unit 33 of 37) · full · Topic-tab roots.
+- **Intro to polynomial functions** (Grade 11, Polynomial functions, unit 4 of 9) · full · Degree, leading coefficient, and basic shape.
+- **Relative maxima and minima of polynomial functions** (Grade 11, Polynomial functions, unit 5 of 9) · full · Turning points.
+- **Zeros of polynomial functions** (Grade 11, Polynomial functions, unit 6 of 9) · full · Real zeros from factored form.
+- **Multiplicity of polynomial functions** (Grade 11, Polynomial functions, unit 7 of 9) · full · Repeated zeros and whether the graph crosses or touches.
+- **End behavior of odd polynomial functions** (Grade 11, Polynomial functions, unit 8 of 9) · full · Leading Coefficient Test, odd degree.
+- **End behavior of even polynomial functions** (Grade 11, Polynomial functions, unit 9 of 9) · full · Leading Coefficient Test, even degree.
+- **Polynomial function graphs** (Grade 12, Polynomial functions, unit 2 of 7) · full · Sketching polynomial graphs.
+- **Polynomial function equations from graphs** (Grade 12, Polynomial functions, unit 5 of 7) · full · Writing a polynomial from its graph.
+- **Intermediate value theorem** (Grade 12, Derivatives, unit 8 of 23) · partial · The IVT; the app presents it in a limits context.
 
 ### 2.3 Polynomial and Synthetic Division (p. 150)
 
@@ -305,11 +305,11 @@ Grade 11 covers the imaginary unit, arithmetic, conjugates, and powers of i. Div
 | --- | --- |
 | Grade 11 | The imaginary number, i [full] · Square roots of negative numbers [full] · Patterns of exponentiating i [full] · Multiply complex numbers [full] · Complex conjugates [full] |
 
-- **The imaginary number, i** (Grade 11, Imaginary numbers, unit 574) · full · Definition of i.
-- **Square roots of negative numbers** (Grade 11, Imaginary numbers, unit 575) · full · Writing square roots of negatives in terms of i.
-- **Patterns of exponentiating i** (Grade 11, Imaginary numbers, unit 576) · full · Powers of i.
-- **Multiply complex numbers** (Grade 11, Imaginary numbers, unit 577) · full · Products of complex numbers.
-- **Complex conjugates** (Grade 11, Imaginary numbers, unit 579) · full · Conjugates and dividing complex numbers.
+- **The imaginary number, i** (Grade 11, Imaginary numbers, unit 2 of 7) · full · Definition of i.
+- **Square roots of negative numbers** (Grade 11, Imaginary numbers, unit 3 of 7) · full · Writing square roots of negatives in terms of i.
+- **Patterns of exponentiating i** (Grade 11, Imaginary numbers, unit 4 of 7) · full · Powers of i.
+- **Multiply complex numbers** (Grade 11, Imaginary numbers, unit 5 of 7) · full · Products of complex numbers.
+- **Complex conjugates** (Grade 11, Imaginary numbers, unit 7 of 7) · full · Conjugates and dividing complex numbers.
 
 ### 2.5 Zeros of Polynomial Functions (p. 166)
 
@@ -322,12 +322,12 @@ Rational zero test, complex zeros, and conjugate pairs are covered across grades
 | Grade 11 | Zeros of polynomial functions [prereq] · Complex roots [full] |
 | Grade 12 | Roots of polynomial functions [full] · Rational root theorem [full] · Vieta's formula for quadratic polynomials [partial] · Vieta's formula for cubic polynomials [partial] |
 
-- **Zeros of polynomial functions** (Grade 11, Polynomial functions, unit 569) · prereq · Real zeros before complex ones.
-- **Complex roots** (Grade 11, Imaginary numbers, unit 578) · full · Complex zeros of quadratics and conjugate pairs.
-- **Roots of polynomial functions** (Grade 12, Polynomial functions, unit 649) · full · Finding all zeros of a polynomial.
-- **Rational root theorem** (Grade 12, Polynomial functions, unit 650) · full · The Rational Zero Test.
-- **Vieta's formula for quadratic polynomials** (Grade 12, Polynomial functions, unit 652) · partial · Sum and product of zeros; extends the section.
-- **Vieta's formula for cubic polynomials** (Grade 12, Polynomial functions, unit 653) · partial · Sum and product of zeros for cubics; extends the section.
+- **Zeros of polynomial functions** (Grade 11, Polynomial functions, unit 6 of 9) · prereq · Real zeros before complex ones.
+- **Complex roots** (Grade 11, Imaginary numbers, unit 6 of 7) · full · Complex zeros of quadratics and conjugate pairs.
+- **Roots of polynomial functions** (Grade 12, Polynomial functions, unit 3 of 7) · full · Finding all zeros of a polynomial.
+- **Rational root theorem** (Grade 12, Polynomial functions, unit 4 of 7) · full · The Rational Zero Test.
+- **Vieta's formula for quadratic polynomials** (Grade 12, Polynomial functions, unit 6 of 7) · partial · Sum and product of zeros; extends the section.
+- **Vieta's formula for cubic polynomials** (Grade 12, Polynomial functions, unit 7 of 7) · partial · Sum and product of zeros for cubics; extends the section.
 
 ### 2.6 Rational Functions (p. 181)
 
@@ -341,23 +341,23 @@ Very well covered. Grade 11 walks through intercepts and each kind of asymptote;
 | Grade 12 | Zeros of rational functions [full] · Vertical asymptotes of rational functions [full] · Horizontal asymptotes of rational functions [full] · Holes in rational functions [full] · Slant asymptotes of rational functions [full] |
 | Algebraic Graphing | Rational function equations and graphs [full] · Rewrite and graph rational functions [full] · Rational function asymptotes [full] · Holes and slant asymptotes [full] |
 
-- **Rational function equations and graphs** (Algebraic Graphing, unit 34) · full · Topic-tab overview.
-- **Rewrite and graph rational functions** (Algebraic Graphing, unit 35) · full · Topic-tab graphing.
-- **Rational function asymptotes** (Algebraic Graphing, unit 36) · full · Topic-tab asymptotes.
-- **Holes and slant asymptotes** (Algebraic Graphing, unit 37) · full · Topic-tab holes and slant asymptotes.
-- **Intro to rational functions** (Grade 11, Rational functions, unit 581) · full · Definition and domain.
-- **Y-intercept of rational functions** (Grade 11, Rational functions, unit 582) · full · y-intercept.
-- **X-intercepts of rational functions** (Grade 11, Rational functions, unit 583) · full · Zeros of the numerator.
-- **Vertical asymptotes of rational functions** (Grade 11, Rational functions, unit 584) · full · Zeros of the denominator.
-- **Rewrite rational functions** (Grade 11, Rational functions, unit 585) · full · Rewriting to expose asymptotes.
-- **End behavior approaching a horizontal line** (Grade 11, Rational functions, unit 586) · full · Horizontal asymptote y = a/b.
-- **End behavior approaching y=0** (Grade 11, Rational functions, unit 587) · full · Horizontal asymptote y = 0.
-- **End behavior approaching slant asymptotes** (Grade 11, Rational functions, unit 588) · full · Slant asymptotes.
-- **Zeros of rational functions** (Grade 12, Rational functions, unit 655) · full · Zeros at precalculus depth.
-- **Vertical asymptotes of rational functions** (Grade 12, Rational functions, unit 656) · full · Vertical asymptotes at precalculus depth.
-- **Horizontal asymptotes of rational functions** (Grade 12, Rational functions, unit 657) · full · Horizontal asymptotes by comparing degrees.
-- **Holes in rational functions** (Grade 12, Rational functions, unit 658) · full · Removable discontinuities.
-- **Slant asymptotes of rational functions** (Grade 12, Rational functions, unit 659) · full · Slant asymptotes by division.
+- **Rational function equations and graphs** (Algebraic Graphing, unit 34 of 37) · full · Topic-tab overview.
+- **Rewrite and graph rational functions** (Algebraic Graphing, unit 35 of 37) · full · Topic-tab graphing.
+- **Rational function asymptotes** (Algebraic Graphing, unit 36 of 37) · full · Topic-tab asymptotes.
+- **Holes and slant asymptotes** (Algebraic Graphing, unit 37 of 37) · full · Topic-tab holes and slant asymptotes.
+- **Intro to rational functions** (Grade 11, Rational functions, unit 2 of 14) · full · Definition and domain.
+- **Y-intercept of rational functions** (Grade 11, Rational functions, unit 3 of 14) · full · y-intercept.
+- **X-intercepts of rational functions** (Grade 11, Rational functions, unit 4 of 14) · full · Zeros of the numerator.
+- **Vertical asymptotes of rational functions** (Grade 11, Rational functions, unit 5 of 14) · full · Zeros of the denominator.
+- **Rewrite rational functions** (Grade 11, Rational functions, unit 6 of 14) · full · Rewriting to expose asymptotes.
+- **End behavior approaching a horizontal line** (Grade 11, Rational functions, unit 7 of 14) · full · Horizontal asymptote y = a/b.
+- **End behavior approaching y=0** (Grade 11, Rational functions, unit 8 of 14) · full · Horizontal asymptote y = 0.
+- **End behavior approaching slant asymptotes** (Grade 11, Rational functions, unit 9 of 14) · full · Slant asymptotes.
+- **Zeros of rational functions** (Grade 12, Rational functions, unit 2 of 6) · full · Zeros at precalculus depth.
+- **Vertical asymptotes of rational functions** (Grade 12, Rational functions, unit 3 of 6) · full · Vertical asymptotes at precalculus depth.
+- **Horizontal asymptotes of rational functions** (Grade 12, Rational functions, unit 4 of 6) · full · Horizontal asymptotes by comparing degrees.
+- **Holes in rational functions** (Grade 12, Rational functions, unit 5 of 6) · full · Removable discontinuities.
+- **Slant asymptotes of rational functions** (Grade 12, Rational functions, unit 6 of 6) · full · Slant asymptotes by division.
 
 ### 2.7 Nonlinear Inequalities (p. 194)
 
@@ -369,9 +369,9 @@ Duolingo has no unit on polynomial or rational inequalities or the sign-chart me
 | --- | --- |
 | Grade 9 | Solve one-variable inequalities [prereq] · Compound 'or' inequalities [prereq] · Compound 'and' inequalities [prereq] |
 
-- **Solve one-variable inequalities** (Grade 9, Inequalities, unit 379) · prereq · Linear inequalities; the app spells the unit this way.
-- **Compound 'or' inequalities** (Grade 9, Inequalities, unit 380) · prereq · Union answers written as compound inequalities.
-- **Compound 'and' inequalities** (Grade 9, Inequalities, unit 381) · prereq · Interval answers written as compound inequalities.
+- **Solve one-variable inequalities** (Grade 9, Inequalities, unit 3 of 8) · prereq · Linear inequalities; the app spells the unit this way.
+- **Compound 'or' inequalities** (Grade 9, Inequalities, unit 4 of 8) · prereq · Union answers written as compound inequalities.
+- **Compound 'and' inequalities** (Grade 9, Inequalities, unit 5 of 8) · prereq · Interval answers written as compound inequalities.
 
 ## Chapter 3: Exponential and Logarithmic Functions (p. 215)
 
@@ -399,19 +399,19 @@ Grades 9 and 11 both cover exponential functions; grade 11 adds the natural base
 | Grade 11 | Exponential function tables [full] · Exponential function graphs [full] · Exponential function equations [full] · Exponential growth [full] · Exponential decay [full] · Intro to the natural base [full] · Continuous growth models [full] |
 | Algebraic Graphing | Intro to exponential functions [full] · Exponential graphs and equations [full] · The natural base, e [full] |
 
-- **Exponential function tables** (Grade 9, Exponential functions, unit 446) · prereq · Constant ratio in tables.
-- **Exponential function graphs** (Grade 9, Exponential functions, unit 447) · prereq · Shape of y = b^x.
-- **Exponential function equations** (Grade 9, Exponential functions, unit 448) · prereq · Writing y = a b^x.
-- **Intro to exponential functions** (Algebraic Graphing, unit 16) · full · Topic-tab introduction.
-- **Exponential graphs and equations** (Algebraic Graphing, unit 17) · full · Topic-tab graphs and equations.
-- **The natural base, e** (Algebraic Graphing, unit 20) · full · Topic-tab natural base.
-- **Exponential function tables** (Grade 11, Exponential functions, unit 596) · full · Tables at precalculus depth.
-- **Exponential function graphs** (Grade 11, Exponential functions, unit 597) · full · Graphs, asymptote, and transformations.
-- **Exponential function equations** (Grade 11, Exponential functions, unit 598) · full · Equations from data.
-- **Exponential growth** (Grade 11, Exponential functions, unit 599) · full · Growth models.
-- **Exponential decay** (Grade 11, Exponential functions, unit 600) · full · Decay models.
-- **Intro to the natural base** (Grade 11, Exponential functions, unit 606) · full · The number e.
-- **Continuous growth models** (Grade 11, Exponential functions, unit 607) · full · A e^{kt} models, the continuous compounding case.
+- **Exponential function tables** (Grade 9, Exponential functions, unit 3 of 7) · prereq · Constant ratio in tables.
+- **Exponential function graphs** (Grade 9, Exponential functions, unit 4 of 7) · prereq · Shape of y = b^x.
+- **Exponential function equations** (Grade 9, Exponential functions, unit 5 of 7) · prereq · Writing y = a b^x.
+- **Intro to exponential functions** (Algebraic Graphing, unit 16 of 37) · full · Topic-tab introduction.
+- **Exponential graphs and equations** (Algebraic Graphing, unit 17 of 37) · full · Topic-tab graphs and equations.
+- **The natural base, e** (Algebraic Graphing, unit 20 of 37) · full · Topic-tab natural base.
+- **Exponential function tables** (Grade 11, Exponential functions, unit 3 of 14) · full · Tables at precalculus depth.
+- **Exponential function graphs** (Grade 11, Exponential functions, unit 4 of 14) · full · Graphs, asymptote, and transformations.
+- **Exponential function equations** (Grade 11, Exponential functions, unit 5 of 14) · full · Equations from data.
+- **Exponential growth** (Grade 11, Exponential functions, unit 6 of 14) · full · Growth models.
+- **Exponential decay** (Grade 11, Exponential functions, unit 7 of 14) · full · Decay models.
+- **Intro to the natural base** (Grade 11, Exponential functions, unit 13 of 14) · full · The number e.
+- **Continuous growth models** (Grade 11, Exponential functions, unit 14 of 14) · full · A e^{kt} models, the continuous compounding case.
 
 ### 3.2 Logarithmic Functions and Their Graphs (p. 227)
 
@@ -424,20 +424,20 @@ Grade 11 covers logarithms, their graphs, and the natural logarithm nearly one t
 | Algebra | Logarithms [full] |
 | Algebraic Graphing | Logarithmic functions [full] · Logarithmic function graphs [full] · Natural logarithmic function [full] |
 
-- **Logarithms** (Algebra, unit 18) · full · Topic-tab logarithms.
-- **Logarithmic functions** (Algebraic Graphing, unit 21) · full · Topic-tab log functions.
-- **Logarithmic function graphs** (Algebraic Graphing, unit 22) · full · Topic-tab log graphs.
-- **Natural logarithmic function** (Algebraic Graphing, unit 23) · full · Topic-tab natural log.
-- **Intro to logarithms** (Grade 11, Logarithmic functions, unit 609) · full · Logarithm as inverse of exponent.
-- **Logarithm value** (Grade 11, Logarithmic functions, unit 610) · full · Evaluating logarithms.
-- **Intro to logarithmic functions** (Grade 11, Logarithmic functions, unit 615) · full · The logarithmic function.
-- **Logarithmic functions in base 10** (Grade 11, Logarithmic functions, unit 616) · full · Common logarithms.
-- **Logarithmic functions in base 2** (Grade 11, Logarithmic functions, unit 617) · full · Base 2, a worked example of other bases.
-- **Logarithmic function graphs** (Grade 11, Logarithmic functions, unit 618) · full · Graphs and the vertical asymptote.
-- **Logarithmic function intercepts** (Grade 11, Logarithmic functions, unit 619) · full · Intercepts of log graphs.
-- **The natural logarithm** (Grade 11, Logarithmic functions, unit 620) · full · ln x.
-- **Natural logarithm graphs** (Grade 11, Logarithmic functions, unit 621) · full · Graph of ln x.
-- **Undo exponentials** (Grade 12, Function equations, unit 664) · partial · Using logs to undo exponentials; leads into 3.4.
+- **Logarithms** (Algebra, unit 18 of 23) · full · Topic-tab logarithms.
+- **Logarithmic functions** (Algebraic Graphing, unit 21 of 37) · full · Topic-tab log functions.
+- **Logarithmic function graphs** (Algebraic Graphing, unit 22 of 37) · full · Topic-tab log graphs.
+- **Natural logarithmic function** (Algebraic Graphing, unit 23 of 37) · full · Topic-tab natural log.
+- **Intro to logarithms** (Grade 11, Logarithmic functions, unit 2 of 16) · full · Logarithm as inverse of exponent.
+- **Logarithm value** (Grade 11, Logarithmic functions, unit 3 of 16) · full · Evaluating logarithms.
+- **Intro to logarithmic functions** (Grade 11, Logarithmic functions, unit 8 of 16) · full · The logarithmic function.
+- **Logarithmic functions in base 10** (Grade 11, Logarithmic functions, unit 9 of 16) · full · Common logarithms.
+- **Logarithmic functions in base 2** (Grade 11, Logarithmic functions, unit 10 of 16) · full · Base 2, a worked example of other bases.
+- **Logarithmic function graphs** (Grade 11, Logarithmic functions, unit 11 of 16) · full · Graphs and the vertical asymptote.
+- **Logarithmic function intercepts** (Grade 11, Logarithmic functions, unit 12 of 16) · full · Intercepts of log graphs.
+- **The natural logarithm** (Grade 11, Logarithmic functions, unit 13 of 16) · full · ln x.
+- **Natural logarithm graphs** (Grade 11, Logarithmic functions, unit 14 of 16) · full · Graph of ln x.
+- **Undo exponentials** (Grade 12, Function equations, unit 5 of 7) · partial · Using logs to undo exponentials; leads into 3.4.
 
 ### 3.3 Properties of Logarithms (p. 237)
 
@@ -449,13 +449,13 @@ Fully covered: product, quotient, and power rules plus change of base in grade 1
 | Grade 12 | Properties of logarithms [full] |
 | Algebra | Product and quotient rules [full] · Properties of logarithms [full] |
 
-- **Product and quotient rules** (Algebra, unit 19) · full · Topic-tab product and quotient rules.
-- **Properties of logarithms** (Algebra, unit 20) · full · Topic-tab properties.
-- **Product rule** (Grade 11, Logarithmic functions, unit 611) · full · log(uv) = log u + log v.
-- **Quotient rule** (Grade 11, Logarithmic functions, unit 612) · full · log(u/v) = log u - log v.
-- **Power rule** (Grade 11, Logarithmic functions, unit 613) · full · log(u^n) = n log u.
-- **Change of base formula** (Grade 11, Logarithmic functions, unit 614) · full · Change of base.
-- **Properties of logarithms** (Grade 12, Function equations, unit 663) · full · Expanding and condensing at precalculus depth.
+- **Product and quotient rules** (Algebra, unit 19 of 23) · full · Topic-tab product and quotient rules.
+- **Properties of logarithms** (Algebra, unit 20 of 23) · full · Topic-tab properties.
+- **Product rule** (Grade 11, Logarithmic functions, unit 4 of 16) · full · log(uv) = log u + log v.
+- **Quotient rule** (Grade 11, Logarithmic functions, unit 5 of 16) · full · log(u/v) = log u - log v.
+- **Power rule** (Grade 11, Logarithmic functions, unit 6 of 16) · full · log(u^n) = n log u.
+- **Change of base formula** (Grade 11, Logarithmic functions, unit 7 of 16) · full · Change of base.
+- **Properties of logarithms** (Grade 12, Function equations, unit 4 of 7) · full · Expanding and condensing at precalculus depth.
 
 ### 3.4 Exponential and Logarithmic Equations (p. 244)
 
@@ -469,10 +469,10 @@ Exponential equations are covered well; logarithmic equations and checking for e
 | Grade 12 | Undo exponentials [prereq] |
 | Algebra | Solve logarithmic and exponential equations [full] |
 
-- **Undo exponentials** (Grade 12, Function equations, unit 664) · prereq · Taking a log of both sides.
-- **Solve logarithmic and exponential equations** (Algebra, unit 21) · full · Topic-tab practice of both kinds of equation.
-- **Solve exponential equations using logarithms** (Grade 11, Logarithmic functions, unit 622) · full · Exponential equations with any base.
-- **Solve base e equations using logarithms** (Grade 11, Logarithmic functions, unit 623) · full · Equations in base e.
+- **Undo exponentials** (Grade 12, Function equations, unit 5 of 7) · prereq · Taking a log of both sides.
+- **Solve logarithmic and exponential equations** (Algebra, unit 21 of 23) · full · Topic-tab practice of both kinds of equation.
+- **Solve exponential equations using logarithms** (Grade 11, Logarithmic functions, unit 15 of 16) · full · Exponential equations with any base.
+- **Solve base e equations using logarithms** (Grade 11, Logarithmic functions, unit 16 of 16) · full · Equations in base e.
 
 ### 3.5 Exponential and Logarithmic Models (p. 255)
 
@@ -485,10 +485,10 @@ Only exponential growth and decay models are covered. Gaussian, logistic, and lo
 | Grade 11 | Exponential growth [partial] · Exponential decay [partial] · Continuous growth models [partial] |
 | Algebraic Graphing | Exponential growth and decay [partial] |
 
-- **Exponential growth and decay** (Algebraic Graphing, unit 19) · partial · Topic-tab growth and decay.
-- **Exponential growth** (Grade 11, Exponential functions, unit 599) · partial · Growth models.
-- **Exponential decay** (Grade 11, Exponential functions, unit 600) · partial · Decay models, including half-life style problems.
-- **Continuous growth models** (Grade 11, Exponential functions, unit 607) · partial · A e^{kt} models.
+- **Exponential growth and decay** (Algebraic Graphing, unit 19 of 37) · partial · Topic-tab growth and decay.
+- **Exponential growth** (Grade 11, Exponential functions, unit 6 of 14) · partial · Growth models.
+- **Exponential decay** (Grade 11, Exponential functions, unit 7 of 14) · partial · Decay models, including half-life style problems.
+- **Continuous growth models** (Grade 11, Exponential functions, unit 14 of 14) · partial · A e^{kt} models.
 
 ## Chapter 4: Trigonometry (p. 279)
 
@@ -525,22 +525,22 @@ Duolingo has no unit on standard position, coterminal angles, radians, arc lengt
 | Grade 10 | Define rotations [prereq] · 90-degree clockwise rotations [prereq] |
 | Geometry | Circles [prereq] · Angle relationships [partial] |
 
-- **Define rotations** (Grade 10, Transformations, unit 484) · prereq · Defines rotations of figures about a point, including direction, which previews counterclockwise versus clockwise but not angles in standard position.
-- **90-degree clockwise rotations** (Grade 10, Transformations, unit 486) · prereq · Turning figures clockwise, the direction a negative angle turns from the initial side.
-- **Find angle measures** (Grade 4, Shapes and angles, unit 71) · prereq · Angle measures in degrees, the measure the section starts from before radians.
-- **Add fractions with unlike denominators** (Grade 5, Fractions, unit 87) · prereq · Adding fractions with different denominators, as when adding 2 pi to a radian measure to find a coterminal angle.
-- **Subtract fractions with unlike denominators** (Grade 5, Fractions, unit 88) · prereq · Subtracting fractions with different denominators, as in radian complements, supplements and negative coterminal angles.
-- **Multiply fractions** (Grade 5, Fractions, unit 95) · prereq · Fraction multiplication, the arithmetic of the pi/180 and 180/pi conversion factors and of s = r theta with fractional angles.
-- **Unit rate** (Grade 6, Rates, unit 138) · prereq · Amounts per unit of time, the idea behind linear and angular speed.
-- **Unit conversions in the customary system** (Grade 6, Rates, unit 142) · prereq · Customary-unit conversions with conversion factors, the method behind degree-radian, DMS and revolutions-to-radians conversions.
-- **Greatest common factor** (Grade 6, Negative numbers, unit 160) · prereq · Greatest common factor of the degrees and 180, used to reduce a converted angle to lowest terms.
-- **Plot points in all quadrants** (Grade 6, Coordinate plane, unit 164) · prereq · Points in all four quadrants, the quadrant layout the section uses to place an angle's terminal side.
-- **Circumference of circles** (Grade 7, unit no. pending) · prereq · C = 2 pi r is the full-circle case of arc length and the reason a full turn is 2 pi radians.
-- **Area of circles** (Grade 7, unit no. pending) · prereq · Area of a whole circle, of which a sector is a fraction.
-- **Circles** (Geometry, unit 8) · prereq · Topic-tab circles unit, an alternative to the grade 7 circumference and area units.
-- **Complementary angles** (Grade 7, unit no. pending) · partial · Complements in degrees only; complements in radians are book only.
-- **Supplementary angles** (Grade 7, unit no. pending) · partial · Supplements in degrees only; supplements in radians are book only.
-- **Angle relationships** (Geometry, unit 9) · partial · Topic-tab angle-pair relationships, an alternative to the grade 7 complement and supplement units.
+- **Define rotations** (Grade 10, Transformations, unit 6 of 16) · prereq · Defines rotations of figures about a point, including direction, which previews counterclockwise versus clockwise but not angles in standard position.
+- **90-degree clockwise rotations** (Grade 10, Transformations, unit 8 of 16) · prereq · Turning figures clockwise, the direction a negative angle turns from the initial side.
+- **Find angle measures** (Grade 4, Shapes and angles, unit 3 of 3) · prereq · Angle measures in degrees, the measure the section starts from before radians.
+- **Add fractions with unlike denominators** (Grade 5, Fractions, unit 3 of 13) · prereq · Adding fractions with different denominators, as when adding 2 pi to a radian measure to find a coterminal angle.
+- **Subtract fractions with unlike denominators** (Grade 5, Fractions, unit 4 of 13) · prereq · Subtracting fractions with different denominators, as in radian complements, supplements and negative coterminal angles.
+- **Multiply fractions** (Grade 5, Fractions, unit 11 of 13) · prereq · Fraction multiplication, the arithmetic of the pi/180 and 180/pi conversion factors and of s = r theta with fractional angles.
+- **Unit rate** (Grade 6, Rates, unit 3 of 7) · prereq · Amounts per unit of time, the idea behind linear and angular speed.
+- **Unit conversions in the customary system** (Grade 6, Rates, unit 7 of 7) · prereq · Customary-unit conversions with conversion factors, the method behind degree-radian, DMS and revolutions-to-radians conversions.
+- **Greatest common factor** (Grade 6, Negative numbers, unit 12 of 13) · prereq · Greatest common factor of the degrees and 180, used to reduce a converted angle to lowest terms.
+- **Plot points in all quadrants** (Grade 6, Coordinate plane, unit 3 of 9) · prereq · Points in all four quadrants, the quadrant layout the section uses to place an angle's terminal side.
+- **Circumference of circles** (Grade 7, group pending) · prereq · C = 2 pi r is the full-circle case of arc length and the reason a full turn is 2 pi radians.
+- **Area of circles** (Grade 7, group pending) · prereq · Area of a whole circle, of which a sector is a fraction.
+- **Circles** (Geometry, unit 8 of 26) · prereq · Topic-tab circles unit, an alternative to the grade 7 circumference and area units.
+- **Complementary angles** (Grade 7, group pending) · partial · Complements in degrees only; complements in radians are book only.
+- **Supplementary angles** (Grade 7, group pending) · partial · Supplements in degrees only; supplements in radians are book only.
+- **Angle relationships** (Geometry, unit 9 of 26) · partial · Topic-tab angle-pair relationships, an alternative to the grade 7 complement and supplement units.
 
 ### 4.2 Trigonometric Functions: The Unit Circle (p. 292) *(draft)*
 
@@ -555,27 +555,27 @@ No unit is named for radians, the unit circle, or cosecant, secant, and cotangen
 | Grade 11 | Intro to the sine function [partial] · Period of sine functions [partial] · Intro to the cosine function [partial] · Period of cosine functions [partial] · Intro to the tangent function [partial] |
 | Geometry | Sine function [partial] · Cosine function [partial] · Tangent function [partial] |
 
-- **Reflections across the x-axis as functions** (Grade 10, Coordinate grid, unit 522) · prereq · The (x, y) to (x, -y) rule, which is why the point for -t mirrors the point for t.
-- **Circles on the plane** (Grade 10, Coordinate grid, unit 528) · prereq · Circle equations; the unit circle is the case x^2 + y^2 = 1.
-- **Circumference of circles** (Grade 7, unit no. pending) · prereq · C = 2 pi r, so the unit circle is 2pi long: one full wrap of t and the source of the 2pi period.
-- **Sine of 30** (Grade 10, Trig ratios, unit 504) · partial · Exact value 1/2 at 30 degrees, the y-coordinate of the point for t = pi/6.
-- **Sine of 60** (Grade 10, Trig ratios, unit 505) · partial · Exact value sqrt(3)/2 at 60 degrees, the y-coordinate for t = pi/3.
-- **Sine of 45** (Grade 10, Trig ratios, unit 506) · partial · Exact value sqrt(2)/2 at 45 degrees, the y-coordinate for t = pi/4.
-- **Cosine of 60** (Grade 10, Trig ratios, unit 508) · partial · Exact value 1/2 at 60 degrees, the x-coordinate for t = pi/3.
-- **Cosine of 30** (Grade 10, Trig ratios, unit 509) · partial · Exact value sqrt(3)/2 at 30 degrees, the x-coordinate for t = pi/6.
-- **Cosine of 45** (Grade 10, Trig ratios, unit 510) · partial · Exact value sqrt(2)/2 at 45 degrees, the x-coordinate for t = pi/4.
-- **Tangent of 45** (Grade 10, Trig ratios, unit 512) · partial · Exact value 1 at 45 degrees, matching y/x for t = pi/4.
-- **Tangent of 30** (Grade 10, Trig ratios, unit 513) · partial · Exact value sqrt(3)/3 at 30 degrees, matching y/x for t = pi/6.
-- **Tangent of 60** (Grade 10, Trig ratios, unit 514) · partial · Exact value sqrt(3) at 60 degrees, matching y/x for t = pi/3.
-- **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 516) · partial · Tangent as sine over cosine, the same as y/x on the unit circle.
-- **Intro to the sine function** (Grade 11, Trig functions, unit 638) · partial · Sine as a function of an input rather than a triangle ratio.
-- **Period of sine functions** (Grade 11, Trig functions, unit 639) · partial · Reading the period of sine functions; using the 2pi period to evaluate sin t is book only.
-- **Intro to the cosine function** (Grade 11, Trig functions, unit 640) · partial · Cosine as a function of an input rather than a triangle ratio.
-- **Period of cosine functions** (Grade 11, Trig functions, unit 641) · partial · Reading the period of cosine functions; using the 2pi period to evaluate cos t is book only.
-- **Intro to the tangent function** (Grade 11, Trig functions, unit 644) · partial · Tangent as a function of an input rather than a triangle ratio.
-- **Sine function** (Geometry, unit 23) · partial · Topic-tab alternative: sine as a function, the step after the ratio units.
-- **Cosine function** (Geometry, unit 24) · partial · Topic-tab alternative: cosine as a function, the step after the ratio units.
-- **Tangent function** (Geometry, unit 25) · partial · Topic-tab alternative: tangent as a function, the step after the ratio units.
+- **Reflections across the x-axis as functions** (Grade 10, Coordinate grid, unit 3 of 14) · prereq · The (x, y) to (x, -y) rule, which is why the point for -t mirrors the point for t.
+- **Circles on the plane** (Grade 10, Coordinate grid, unit 9 of 14) · prereq · Circle equations; the unit circle is the case x^2 + y^2 = 1.
+- **Circumference of circles** (Grade 7, group pending) · prereq · C = 2 pi r, so the unit circle is 2pi long: one full wrap of t and the source of the 2pi period.
+- **Sine of 30** (Grade 10, Trig ratios, unit 3 of 18) · partial · Exact value 1/2 at 30 degrees, the y-coordinate of the point for t = pi/6.
+- **Sine of 60** (Grade 10, Trig ratios, unit 4 of 18) · partial · Exact value sqrt(3)/2 at 60 degrees, the y-coordinate for t = pi/3.
+- **Sine of 45** (Grade 10, Trig ratios, unit 5 of 18) · partial · Exact value sqrt(2)/2 at 45 degrees, the y-coordinate for t = pi/4.
+- **Cosine of 60** (Grade 10, Trig ratios, unit 7 of 18) · partial · Exact value 1/2 at 60 degrees, the x-coordinate for t = pi/3.
+- **Cosine of 30** (Grade 10, Trig ratios, unit 8 of 18) · partial · Exact value sqrt(3)/2 at 30 degrees, the x-coordinate for t = pi/6.
+- **Cosine of 45** (Grade 10, Trig ratios, unit 9 of 18) · partial · Exact value sqrt(2)/2 at 45 degrees, the x-coordinate for t = pi/4.
+- **Tangent of 45** (Grade 10, Trig ratios, unit 11 of 18) · partial · Exact value 1 at 45 degrees, matching y/x for t = pi/4.
+- **Tangent of 30** (Grade 10, Trig ratios, unit 12 of 18) · partial · Exact value sqrt(3)/3 at 30 degrees, matching y/x for t = pi/6.
+- **Tangent of 60** (Grade 10, Trig ratios, unit 13 of 18) · partial · Exact value sqrt(3) at 60 degrees, matching y/x for t = pi/3.
+- **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 15 of 18) · partial · Tangent as sine over cosine, the same as y/x on the unit circle.
+- **Intro to the sine function** (Grade 11, Trig functions, unit 2 of 9) · partial · Sine as a function of an input rather than a triangle ratio.
+- **Period of sine functions** (Grade 11, Trig functions, unit 3 of 9) · partial · Reading the period of sine functions; using the 2pi period to evaluate sin t is book only.
+- **Intro to the cosine function** (Grade 11, Trig functions, unit 4 of 9) · partial · Cosine as a function of an input rather than a triangle ratio.
+- **Period of cosine functions** (Grade 11, Trig functions, unit 5 of 9) · partial · Reading the period of cosine functions; using the 2pi period to evaluate cos t is book only.
+- **Intro to the tangent function** (Grade 11, Trig functions, unit 8 of 9) · partial · Tangent as a function of an input rather than a triangle ratio.
+- **Sine function** (Geometry, unit 23 of 26) · partial · Topic-tab alternative: sine as a function, the step after the ratio units.
+- **Cosine function** (Geometry, unit 24 of 26) · partial · Topic-tab alternative: cosine as a function, the step after the ratio units.
+- **Tangent function** (Geometry, unit 25 of 26) · partial · Topic-tab alternative: tangent as a function, the step after the ratio units.
 
 ### 4.3 Right Triangle Trigonometry (p. 299) *(draft)*
 
@@ -590,28 +590,28 @@ Grade 10 covers the core in degrees: sine, cosine and tangent as right-triangle 
 | Grade 10 | Proportional relationships in similar triangles [prereq] · Pythagorean theorem [prereq] · Intro to the sine ratio [full] · Sine of 30 [full] · Sine of 60 [full] · Sine of 45 [full] · Intro to the cosine ratio [full] · Cosine of 60 [full] · Cosine of 30 [full] · Cosine of 45 [full] · Intro to the tangent ratio [full] · Tangent of 45 [full] · Tangent of 30 [full] · Tangent of 60 [full] · Connect sine and cosine [partial] · Connect sine, cosine, and tangent [partial] |
 | Geometry | The Pythagorean theorem [prereq] · Sine ratio [full] · Cosine ratio [full] · Tangent ratio [full] |
 
-- **Proportional relationships in similar triangles** (Grade 10, Triangles, unit 496) · prereq · Equal side ratios in similar triangles, the reason a trig ratio depends only on the angle.
-- **Pythagorean theorem** (Grade 10, Triangles, unit 499) · prereq · Finding the missing side so every ratio of the triangle can be formed.
-- **Complementary angles** (Grade 7, unit no. pending) · prereq · Angles that add to 90 degrees, the idea behind the cofunction identities.
-- **Simplify radicals** (Grade 9, Exponents and radicals, unit 415) · prereq · Simplifying square roots, needed for exact special-angle values such as root 3 over 2.
-- **The Pythagorean theorem** (Geometry, unit 19) · prereq · Topic-tab warm-up for finding the missing side before the three ratio units.
-- **Intro to the sine ratio** (Grade 10, Trig ratios, unit 503) · full · Sine as opposite over hypotenuse.
-- **Sine of 30** (Grade 10, Trig ratios, unit 504) · full · Exact sine of 30 degrees from the 30-60-90 triangle.
-- **Sine of 60** (Grade 10, Trig ratios, unit 505) · full · Exact sine of 60 degrees from the 30-60-90 triangle.
-- **Sine of 45** (Grade 10, Trig ratios, unit 506) · full · Exact sine of 45 degrees from the 45-45-90 triangle.
-- **Intro to the cosine ratio** (Grade 10, Trig ratios, unit 507) · full · Cosine as adjacent over hypotenuse.
-- **Cosine of 60** (Grade 10, Trig ratios, unit 508) · full · Exact cosine of 60 degrees from the 30-60-90 triangle.
-- **Cosine of 30** (Grade 10, Trig ratios, unit 509) · full · Exact cosine of 30 degrees from the 30-60-90 triangle.
-- **Cosine of 45** (Grade 10, Trig ratios, unit 510) · full · Exact cosine of 45 degrees from the 45-45-90 triangle.
-- **Intro to the tangent ratio** (Grade 10, Trig ratios, unit 511) · full · Tangent as opposite over adjacent.
-- **Tangent of 45** (Grade 10, Trig ratios, unit 512) · full · Exact tangent of 45 degrees from the 45-45-90 triangle.
-- **Tangent of 30** (Grade 10, Trig ratios, unit 513) · full · Exact tangent of 30 degrees from the 30-60-90 triangle.
-- **Tangent of 60** (Grade 10, Trig ratios, unit 514) · full · Exact tangent of 60 degrees from the 30-60-90 triangle.
-- **Sine ratio** (Geometry, unit 20) · full · Topic-tab version of the sine ratio.
-- **Cosine ratio** (Geometry, unit 21) · full · Topic-tab version of the cosine ratio.
-- **Tangent ratio** (Geometry, unit 22) · full · Topic-tab version of the tangent ratio.
-- **Connect sine and cosine** (Grade 10, Trig ratios, unit 515) · partial · Sine and cosine of complementary angles, the sine-cosine cofunction pair only.
-- **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 516) · partial · Tangent as sine over cosine, the tangent quotient identity only.
+- **Proportional relationships in similar triangles** (Grade 10, Triangles, unit 2 of 7) · prereq · Equal side ratios in similar triangles, the reason a trig ratio depends only on the angle.
+- **Pythagorean theorem** (Grade 10, Triangles, unit 5 of 7) · prereq · Finding the missing side so every ratio of the triangle can be formed.
+- **Complementary angles** (Grade 7, group pending) · prereq · Angles that add to 90 degrees, the idea behind the cofunction identities.
+- **Simplify radicals** (Grade 9, Exponents and radicals, unit 8 of 14) · prereq · Simplifying square roots, needed for exact special-angle values such as root 3 over 2.
+- **The Pythagorean theorem** (Geometry, unit 19 of 26) · prereq · Topic-tab warm-up for finding the missing side before the three ratio units.
+- **Intro to the sine ratio** (Grade 10, Trig ratios, unit 2 of 18) · full · Sine as opposite over hypotenuse.
+- **Sine of 30** (Grade 10, Trig ratios, unit 3 of 18) · full · Exact sine of 30 degrees from the 30-60-90 triangle.
+- **Sine of 60** (Grade 10, Trig ratios, unit 4 of 18) · full · Exact sine of 60 degrees from the 30-60-90 triangle.
+- **Sine of 45** (Grade 10, Trig ratios, unit 5 of 18) · full · Exact sine of 45 degrees from the 45-45-90 triangle.
+- **Intro to the cosine ratio** (Grade 10, Trig ratios, unit 6 of 18) · full · Cosine as adjacent over hypotenuse.
+- **Cosine of 60** (Grade 10, Trig ratios, unit 7 of 18) · full · Exact cosine of 60 degrees from the 30-60-90 triangle.
+- **Cosine of 30** (Grade 10, Trig ratios, unit 8 of 18) · full · Exact cosine of 30 degrees from the 30-60-90 triangle.
+- **Cosine of 45** (Grade 10, Trig ratios, unit 9 of 18) · full · Exact cosine of 45 degrees from the 45-45-90 triangle.
+- **Intro to the tangent ratio** (Grade 10, Trig ratios, unit 10 of 18) · full · Tangent as opposite over adjacent.
+- **Tangent of 45** (Grade 10, Trig ratios, unit 11 of 18) · full · Exact tangent of 45 degrees from the 45-45-90 triangle.
+- **Tangent of 30** (Grade 10, Trig ratios, unit 12 of 18) · full · Exact tangent of 30 degrees from the 30-60-90 triangle.
+- **Tangent of 60** (Grade 10, Trig ratios, unit 13 of 18) · full · Exact tangent of 60 degrees from the 30-60-90 triangle.
+- **Sine ratio** (Geometry, unit 20 of 26) · full · Topic-tab version of the sine ratio.
+- **Cosine ratio** (Geometry, unit 21 of 26) · full · Topic-tab version of the cosine ratio.
+- **Tangent ratio** (Geometry, unit 22 of 26) · full · Topic-tab version of the tangent ratio.
+- **Connect sine and cosine** (Grade 10, Trig ratios, unit 14 of 18) · partial · Sine and cosine of complementary angles, the sine-cosine cofunction pair only.
+- **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 15 of 18) · partial · Tangent as sine over cosine, the tangent quotient identity only.
 
 ### 4.4 Trigonometric Functions of Any Angle (p. 310) *(draft)*
 
@@ -626,20 +626,20 @@ Duolingo has no unit on angles in standard position, quadrant signs, or referenc
 | Grade 9 | Simplify radicals [prereq] |
 | Grade 10 | Pythagorean theorem [prereq] · Sine of 30 [partial] · Sine of 60 [partial] · Sine of 45 [partial] · Cosine of 60 [partial] · Cosine of 30 [partial] · Cosine of 45 [partial] · Tangent of 45 [partial] · Tangent of 30 [partial] · Tangent of 60 [partial] · Distance formula [prereq] |
 
-- **Pythagorean theorem** (Grade 10, Triangles, unit 499) · prereq · Finding a missing leg, as when r and one coordinate are known.
-- **Distance formula** (Grade 10, Coordinate grid, unit 532) · prereq · Distance from the origin to (x, y), which is r.
-- **Plot points in all quadrants** (Grade 6, Coordinate plane, unit 164) · prereq · Which coordinates are negative in each quadrant, the basis of the sign rules.
-- **Supplementary angles** (Grade 7, unit no. pending) · prereq · Subtracting from 180 degrees, the step that gives a second-quadrant reference angle.
-- **Simplify radicals** (Grade 9, Exponents and radicals, unit 415) · prereq · Simplifying r when the distance formula gives a radical.
-- **Sine of 30** (Grade 10, Trig ratios, unit 504) · partial · sin 30 degrees for a 30 degree reference angle; the quadrant sign is book only.
-- **Sine of 60** (Grade 10, Trig ratios, unit 505) · partial · sin 60 degrees for a 60 degree reference angle; the quadrant sign is book only.
-- **Sine of 45** (Grade 10, Trig ratios, unit 506) · partial · sin 45 degrees for a 45 degree reference angle; the quadrant sign is book only.
-- **Cosine of 60** (Grade 10, Trig ratios, unit 508) · partial · cos 60 degrees for a 60 degree reference angle; the quadrant sign is book only.
-- **Cosine of 30** (Grade 10, Trig ratios, unit 509) · partial · cos 30 degrees for a 30 degree reference angle; the quadrant sign is book only.
-- **Cosine of 45** (Grade 10, Trig ratios, unit 510) · partial · cos 45 degrees for a 45 degree reference angle; the quadrant sign is book only.
-- **Tangent of 45** (Grade 10, Trig ratios, unit 512) · partial · tan 45 degrees for a 45 degree reference angle; the quadrant sign is book only.
-- **Tangent of 30** (Grade 10, Trig ratios, unit 513) · partial · tan 30 degrees for a 30 degree reference angle; the quadrant sign is book only.
-- **Tangent of 60** (Grade 10, Trig ratios, unit 514) · partial · tan 60 degrees for a 60 degree reference angle; the quadrant sign is book only.
+- **Pythagorean theorem** (Grade 10, Triangles, unit 5 of 7) · prereq · Finding a missing leg, as when r and one coordinate are known.
+- **Distance formula** (Grade 10, Coordinate grid, unit 13 of 14) · prereq · Distance from the origin to (x, y), which is r.
+- **Plot points in all quadrants** (Grade 6, Coordinate plane, unit 3 of 9) · prereq · Which coordinates are negative in each quadrant, the basis of the sign rules.
+- **Supplementary angles** (Grade 7, group pending) · prereq · Subtracting from 180 degrees, the step that gives a second-quadrant reference angle.
+- **Simplify radicals** (Grade 9, Exponents and radicals, unit 8 of 14) · prereq · Simplifying r when the distance formula gives a radical.
+- **Sine of 30** (Grade 10, Trig ratios, unit 3 of 18) · partial · sin 30 degrees for a 30 degree reference angle; the quadrant sign is book only.
+- **Sine of 60** (Grade 10, Trig ratios, unit 4 of 18) · partial · sin 60 degrees for a 60 degree reference angle; the quadrant sign is book only.
+- **Sine of 45** (Grade 10, Trig ratios, unit 5 of 18) · partial · sin 45 degrees for a 45 degree reference angle; the quadrant sign is book only.
+- **Cosine of 60** (Grade 10, Trig ratios, unit 7 of 18) · partial · cos 60 degrees for a 60 degree reference angle; the quadrant sign is book only.
+- **Cosine of 30** (Grade 10, Trig ratios, unit 8 of 18) · partial · cos 30 degrees for a 30 degree reference angle; the quadrant sign is book only.
+- **Cosine of 45** (Grade 10, Trig ratios, unit 9 of 18) · partial · cos 45 degrees for a 45 degree reference angle; the quadrant sign is book only.
+- **Tangent of 45** (Grade 10, Trig ratios, unit 11 of 18) · partial · tan 45 degrees for a 45 degree reference angle; the quadrant sign is book only.
+- **Tangent of 30** (Grade 10, Trig ratios, unit 12 of 18) · partial · tan 30 degrees for a 30 degree reference angle; the quadrant sign is book only.
+- **Tangent of 60** (Grade 10, Trig ratios, unit 13 of 18) · partial · tan 60 degrees for a 60 degree reference angle; the quadrant sign is book only.
 
 ### 4.5 Graphs of Sine and Cosine Functions (p. 319) *(draft)*
 
@@ -653,23 +653,23 @@ Grade 11 introduces the sine and cosine graphs with period, midline, and amplitu
 | Grade 12 | Period of sinusoidal functions [full] · Midline of sinusoidal functions [full] · Amplitude of sinusoidal functions [full] · Phase shift of sinusoidal functions [full] · Relate sine and cosine [partial] |
 | Geometry | Sine function [full] · Cosine function [full] · Graph sine and cosine [full] |
 
-- **Horizontal translations** (Grade 11, Function transformations, unit 630) · prereq · Shifts a general graph left or right, the move behind phase shift.
-- **Intro to the sine function** (Grade 11, Trig functions, unit 638) · full · The basic sine curve and its features.
-- **Period of sine functions** (Grade 11, Trig functions, unit 639) · full · How b changes the period of a sine graph.
-- **Intro to the cosine function** (Grade 11, Trig functions, unit 640) · full · The basic cosine curve and its features.
-- **Period of cosine functions** (Grade 11, Trig functions, unit 641) · full · How b changes the period of a cosine graph.
-- **Midline of sine and cosine functions** (Grade 11, Trig functions, unit 642) · full · The midline as a vertical shift of the curve.
-- **Amplitude of sine and cosine functions** (Grade 11, Trig functions, unit 643) · full · Amplitude as the vertical stretch of the curve.
-- **Period of sinusoidal functions** (Grade 12, Trig functions, unit 668) · full · Period of a transformed sinusoid, at precalculus depth.
-- **Midline of sinusoidal functions** (Grade 12, Trig functions, unit 669) · full · Midline of a transformed sinusoid.
-- **Amplitude of sinusoidal functions** (Grade 12, Trig functions, unit 670) · full · Amplitude of a transformed sinusoid.
-- **Phase shift of sinusoidal functions** (Grade 12, Trig functions, unit 671) · full · Phase shift, the horizontal translation of the curve.
-- **Sine function** (Geometry, unit 23) · full · Topic-tab introduction to the sine function.
-- **Cosine function** (Geometry, unit 24) · full · Topic-tab introduction to the cosine function.
-- **Graph sine and cosine** (Geometry, unit 26) · full · Topic-tab practice graphing sine and cosine.
-- **X-axis function reflections** (Grade 11, Function transformations, unit 631) · partial · Reflects a general graph across the x-axis, which is what a negative a does to a sinusoid.
-- **Y-axis function reflections** (Grade 11, Function transformations, unit 632) · partial · Reflects a general graph across the y-axis, which is what a negative b does to a sinusoid.
-- **Relate sine and cosine** (Grade 12, Trig functions, unit 672) · partial · How the sine and cosine curves relate; it follows the phase-shift unit, so most likely one curve as a quarter-period shift of the other.
+- **Horizontal translations** (Grade 11, Function transformations, unit 7 of 13) · prereq · Shifts a general graph left or right, the move behind phase shift.
+- **Intro to the sine function** (Grade 11, Trig functions, unit 2 of 9) · full · The basic sine curve and its features.
+- **Period of sine functions** (Grade 11, Trig functions, unit 3 of 9) · full · How b changes the period of a sine graph.
+- **Intro to the cosine function** (Grade 11, Trig functions, unit 4 of 9) · full · The basic cosine curve and its features.
+- **Period of cosine functions** (Grade 11, Trig functions, unit 5 of 9) · full · How b changes the period of a cosine graph.
+- **Midline of sine and cosine functions** (Grade 11, Trig functions, unit 6 of 9) · full · The midline as a vertical shift of the curve.
+- **Amplitude of sine and cosine functions** (Grade 11, Trig functions, unit 7 of 9) · full · Amplitude as the vertical stretch of the curve.
+- **Period of sinusoidal functions** (Grade 12, Trig functions, unit 2 of 6) · full · Period of a transformed sinusoid, at precalculus depth.
+- **Midline of sinusoidal functions** (Grade 12, Trig functions, unit 3 of 6) · full · Midline of a transformed sinusoid.
+- **Amplitude of sinusoidal functions** (Grade 12, Trig functions, unit 4 of 6) · full · Amplitude of a transformed sinusoid.
+- **Phase shift of sinusoidal functions** (Grade 12, Trig functions, unit 5 of 6) · full · Phase shift, the horizontal translation of the curve.
+- **Sine function** (Geometry, unit 23 of 26) · full · Topic-tab introduction to the sine function.
+- **Cosine function** (Geometry, unit 24 of 26) · full · Topic-tab introduction to the cosine function.
+- **Graph sine and cosine** (Geometry, unit 26 of 26) · full · Topic-tab practice graphing sine and cosine.
+- **X-axis function reflections** (Grade 11, Function transformations, unit 8 of 13) · partial · Reflects a general graph across the x-axis, which is what a negative a does to a sinusoid.
+- **Y-axis function reflections** (Grade 11, Function transformations, unit 9 of 13) · partial · Reflects a general graph across the y-axis, which is what a negative b does to a sinusoid.
+- **Relate sine and cosine** (Grade 12, Trig functions, unit 6 of 6) · partial · How the sine and cosine curves relate; it follows the phase-shift unit, so most likely one curve as a quarter-period shift of the other.
 
 ### 4.6 Graphs of Other Trigonometric Functions (p. 330) *(draft)*
 
@@ -684,19 +684,19 @@ Grade 11 covers the parent tangent graph and its period; prefer that pair over t
 | Grade 12 | Vertical asymptotes of rational functions [prereq] · Period of sinusoidal functions [prereq] · Amplitude of sinusoidal functions [prereq] · Phase shift of sinusoidal functions [prereq] |
 | Geometry | Tangent function [full] · Graph sine and cosine [prereq] |
 
-- **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 516) · prereq · Right-triangle link among the three ratios, the basis for tan = sin/cos that puts tangent's asymptotes where cosine is zero.
-- **Exponential decay** (Grade 11, Exponential functions, unit 600) · prereq · Decay curves, a common damping factor, as in e^-x sin x.
-- **Intro to the sine function** (Grade 11, Trig functions, unit 638) · prereq · The sine graph, which is the guide curve for cosecant.
-- **Intro to the cosine function** (Grade 11, Trig functions, unit 640) · prereq · The cosine graph, which is the guide curve for secant.
-- **Vertical asymptotes of rational functions** (Grade 12, Rational functions, unit 656) · prereq · Vertical asymptotes where a denominator is zero, the idea behind the asymptotes of tan = sin/cos.
-- **Period of sinusoidal functions** (Grade 12, Trig functions, unit 668) · prereq · Period of the guide curve, which secant and cosecant share.
-- **Amplitude of sinusoidal functions** (Grade 12, Trig functions, unit 670) · prereq · Amplitude of the guide curve, which sets where secant and cosecant branches turn.
-- **Phase shift of sinusoidal functions** (Grade 12, Trig functions, unit 671) · prereq · Phase shift on sine and cosine, the same shift used for the other four graphs.
-- **Graph sine and cosine** (Geometry, unit 26) · prereq · Topics-tab review of the sine and cosine guide curves.
-- **Intro to the tangent function** (Grade 11, Trig functions, unit 644) · full · The tangent function and its graph, the section's central curve.
-- **Period of tangent functions** (Grade 11, Trig functions, unit 645) · full · Period pi/b of tangent graphs.
-- **Tangent function** (Geometry, unit 25) · full · Topics-tab tangent function; prefer the grade 11 pair, which adds a period unit.
-- **X-axis function reflections** (Grade 11, Function transformations, unit 631) · partial · Reflects a general graph across the x-axis, which is what a negative a does to a tangent or cotangent graph.
+- **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 15 of 18) · prereq · Right-triangle link among the three ratios, the basis for tan = sin/cos that puts tangent's asymptotes where cosine is zero.
+- **Exponential decay** (Grade 11, Exponential functions, unit 7 of 14) · prereq · Decay curves, a common damping factor, as in e^-x sin x.
+- **Intro to the sine function** (Grade 11, Trig functions, unit 2 of 9) · prereq · The sine graph, which is the guide curve for cosecant.
+- **Intro to the cosine function** (Grade 11, Trig functions, unit 4 of 9) · prereq · The cosine graph, which is the guide curve for secant.
+- **Vertical asymptotes of rational functions** (Grade 12, Rational functions, unit 3 of 6) · prereq · Vertical asymptotes where a denominator is zero, the idea behind the asymptotes of tan = sin/cos.
+- **Period of sinusoidal functions** (Grade 12, Trig functions, unit 2 of 6) · prereq · Period of the guide curve, which secant and cosecant share.
+- **Amplitude of sinusoidal functions** (Grade 12, Trig functions, unit 4 of 6) · prereq · Amplitude of the guide curve, which sets where secant and cosecant branches turn.
+- **Phase shift of sinusoidal functions** (Grade 12, Trig functions, unit 5 of 6) · prereq · Phase shift on sine and cosine, the same shift used for the other four graphs.
+- **Graph sine and cosine** (Geometry, unit 26 of 26) · prereq · Topics-tab review of the sine and cosine guide curves.
+- **Intro to the tangent function** (Grade 11, Trig functions, unit 8 of 9) · full · The tangent function and its graph, the section's central curve.
+- **Period of tangent functions** (Grade 11, Trig functions, unit 9 of 9) · full · Period pi/b of tangent graphs.
+- **Tangent function** (Geometry, unit 25 of 26) · full · Topics-tab tangent function; prefer the grade 11 pair, which adds a period unit.
+- **X-axis function reflections** (Grade 11, Function transformations, unit 8 of 13) · partial · Reflects a general graph across the x-axis, which is what a negative a does to a tangent or cotangent graph.
 
 ### 4.7 Inverse Trigonometric Functions (p. 341) *(draft)*
 
@@ -711,21 +711,21 @@ No Duolingo unit teaches arcsin, arccos, or arctan, so the inverse trig function
 | Grade 12 | Function composition [partial] · Inverse functions [partial] · Domain and range [partial] · Graphing inverses [partial] |
 | Algebraic Graphing | Inverse linear functions [prereq] |
 
-- **Inverse linear functions** (Algebraic Graphing, unit 24) · prereq · Topics-tab inverses of linear functions only, a warm-up for undoing a function and reflecting across y = x.
-- **Pythagorean theorem** (Grade 10, Triangles, unit 499) · prereq · Finding the missing side when you sketch a triangle to evaluate a composition.
-- **Intro to the sine ratio** (Grade 10, Trig ratios, unit 503) · prereq · Sine as opposite over hypotenuse, the ratio that arcsin reverses.
-- **Intro to the cosine ratio** (Grade 10, Trig ratios, unit 507) · prereq · Cosine as adjacent over hypotenuse, the ratio that arccos reverses.
-- **Intro to the tangent ratio** (Grade 10, Trig ratios, unit 511) · prereq · Tangent as opposite over adjacent, the ratio that arctan reverses.
-- **Connect sine and cosine** (Grade 10, Trig ratios, unit 515) · prereq · Sine and cosine of complementary angles, a warm-up for the arcsin x + arccos x = pi/2 identity.
-- **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 516) · prereq · Relating the three ratios in one triangle, the step behind evaluating a composition like tan(arccos a) from a sketch.
-- **Reflections across y=x as functions** (Grade 10, Coordinate grid, unit 524) · prereq · The (x, y) to (y, x) rule that turns key points of the restricted trig graphs into points on the inverse graphs.
-- **Intro to the sine function** (Grade 11, Trig functions, unit 638) · prereq · The sine graph, which the section cuts down to one rising piece before inverting.
-- **Intro to the cosine function** (Grade 11, Trig functions, unit 640) · prereq · The cosine graph, whose falling piece from 0 to pi is the one that gets inverted.
-- **Intro to the tangent function** (Grade 11, Trig functions, unit 644) · prereq · The tangent graph, whose central branch between asymptotes is the one that gets inverted.
-- **Function composition** (Grade 12, Function equations, unit 661) · partial · Composing functions, the mechanics behind sin(arcsin x) and similar compositions; not trig-specific.
-- **Inverse functions** (Grade 12, Function equations, unit 662) · partial · General inverse functions and how a function and its inverse undo each other; not trig-specific.
-- **Domain and range** (Grade 12, Function equations, unit 665) · partial · Domain and range inside the inverse-function block, probably how an inverse swaps them; not trig-specific.
-- **Graphing inverses** (Grade 12, Function equations, unit 666) · partial · Reflecting a graph across y = x, which is how the arcsin, arccos, and arctan graphs are built; not trig-specific.
+- **Inverse linear functions** (Algebraic Graphing, unit 24 of 37) · prereq · Topics-tab inverses of linear functions only, a warm-up for undoing a function and reflecting across y = x.
+- **Pythagorean theorem** (Grade 10, Triangles, unit 5 of 7) · prereq · Finding the missing side when you sketch a triangle to evaluate a composition.
+- **Intro to the sine ratio** (Grade 10, Trig ratios, unit 2 of 18) · prereq · Sine as opposite over hypotenuse, the ratio that arcsin reverses.
+- **Intro to the cosine ratio** (Grade 10, Trig ratios, unit 6 of 18) · prereq · Cosine as adjacent over hypotenuse, the ratio that arccos reverses.
+- **Intro to the tangent ratio** (Grade 10, Trig ratios, unit 10 of 18) · prereq · Tangent as opposite over adjacent, the ratio that arctan reverses.
+- **Connect sine and cosine** (Grade 10, Trig ratios, unit 14 of 18) · prereq · Sine and cosine of complementary angles, a warm-up for the arcsin x + arccos x = pi/2 identity.
+- **Connect sine, cosine, and tangent** (Grade 10, Trig ratios, unit 15 of 18) · prereq · Relating the three ratios in one triangle, the step behind evaluating a composition like tan(arccos a) from a sketch.
+- **Reflections across y=x as functions** (Grade 10, Coordinate grid, unit 5 of 14) · prereq · The (x, y) to (y, x) rule that turns key points of the restricted trig graphs into points on the inverse graphs.
+- **Intro to the sine function** (Grade 11, Trig functions, unit 2 of 9) · prereq · The sine graph, which the section cuts down to one rising piece before inverting.
+- **Intro to the cosine function** (Grade 11, Trig functions, unit 4 of 9) · prereq · The cosine graph, whose falling piece from 0 to pi is the one that gets inverted.
+- **Intro to the tangent function** (Grade 11, Trig functions, unit 8 of 9) · prereq · The tangent graph, whose central branch between asymptotes is the one that gets inverted.
+- **Function composition** (Grade 12, Function equations, unit 2 of 7) · partial · Composing functions, the mechanics behind sin(arcsin x) and similar compositions; not trig-specific.
+- **Inverse functions** (Grade 12, Function equations, unit 3 of 7) · partial · General inverse functions and how a function and its inverse undo each other; not trig-specific.
+- **Domain and range** (Grade 12, Function equations, unit 6 of 7) · partial · Domain and range inside the inverse-function block, probably how an inverse swaps them; not trig-specific.
+- **Graphing inverses** (Grade 12, Function equations, unit 7 of 7) · partial · Reflecting a graph across y = x, which is how the arcsin, arccos, and arctan graphs are built; not trig-specific.
 
 ### 4.8 Applications and Models (p. 351) *(draft)*
 
@@ -741,21 +741,21 @@ Duolingo gives the tools, not the applications: the grade 10 right-triangle rati
 | Grade 12 | Period of sinusoidal functions [partial] · Amplitude of sinusoidal functions [partial] · Relate sine and cosine [partial] |
 | Geometry | The Pythagorean theorem [prereq] · Sine ratio [partial] · Cosine ratio [partial] · Tangent ratio [partial] · Graph sine and cosine [partial] |
 
-- **Pythagorean theorem** (Grade 10, Triangles, unit 499) · prereq · Finding the third side of a right triangle from the other two.
-- **Complementary angles** (Grade 7, unit no. pending) · prereq · Angles that sum to 90 degrees, used for the second acute angle and for turning a bearing into an angle from the east-west line.
-- **Alternate interior angles** (Grade 8, Angles and parallel lines, unit 362) · prereq · The parallel-lines fact that makes an angle of depression equal the matching angle of elevation.
-- **Interior angles of a triangle** (Grade 8, Angles and parallel lines, unit 365) · prereq · Triangle angle sum of 180 degrees, the fact behind the two acute angles of a right triangle being complementary.
-- **The Pythagorean theorem** (Geometry, unit 19) · prereq · Topics-tab Geometry version of the same warm-up.
-- **Intro to the sine ratio** (Grade 10, Trig ratios, unit 503) · partial · Opposite over hypotenuse in a right triangle, practised at special angles rather than calculator values.
-- **Intro to the cosine ratio** (Grade 10, Trig ratios, unit 507) · partial · Adjacent over hypotenuse, the ratio for finding a horizontal leg from a slanted length.
-- **Intro to the tangent ratio** (Grade 10, Trig ratios, unit 511) · partial · Opposite over adjacent, the ratio behind most height and distance problems.
-- **Period of sinusoidal functions** (Grade 12, Trig functions, unit 668) · partial · Finding the period from the coefficient inside a sinusoid; frequency, its reciprocal, is book only.
-- **Amplitude of sinusoidal functions** (Grade 12, Trig functions, unit 670) · partial · Reading the amplitude, which is the maximum displacement in a harmonic motion model.
-- **Relate sine and cosine** (Grade 12, Trig functions, unit 672) · partial · Relating the sine and cosine curves, most likely as horizontal shifts of each other; background for choosing the sine or cosine form of a model.
-- **Sine ratio** (Geometry, unit 20) · partial · Topics-tab alternative for the sine ratio in right triangles.
-- **Cosine ratio** (Geometry, unit 21) · partial · Topics-tab alternative for the cosine ratio in right triangles.
-- **Tangent ratio** (Geometry, unit 22) · partial · Topics-tab alternative for the tangent ratio in right triangles.
-- **Graph sine and cosine** (Geometry, unit 26) · partial · Topics-tab practice with sine and cosine graphs, the alternative to the grade 12 period and amplitude units.
+- **Pythagorean theorem** (Grade 10, Triangles, unit 5 of 7) · prereq · Finding the third side of a right triangle from the other two.
+- **Complementary angles** (Grade 7, group pending) · prereq · Angles that sum to 90 degrees, used for the second acute angle and for turning a bearing into an angle from the east-west line.
+- **Alternate interior angles** (Grade 8, Angles and parallel lines, unit 3 of 6) · prereq · The parallel-lines fact that makes an angle of depression equal the matching angle of elevation.
+- **Interior angles of a triangle** (Grade 8, Angles and parallel lines, unit 6 of 6) · prereq · Triangle angle sum of 180 degrees, the fact behind the two acute angles of a right triangle being complementary.
+- **The Pythagorean theorem** (Geometry, unit 19 of 26) · prereq · Topics-tab Geometry version of the same warm-up.
+- **Intro to the sine ratio** (Grade 10, Trig ratios, unit 2 of 18) · partial · Opposite over hypotenuse in a right triangle, practised at special angles rather than calculator values.
+- **Intro to the cosine ratio** (Grade 10, Trig ratios, unit 6 of 18) · partial · Adjacent over hypotenuse, the ratio for finding a horizontal leg from a slanted length.
+- **Intro to the tangent ratio** (Grade 10, Trig ratios, unit 10 of 18) · partial · Opposite over adjacent, the ratio behind most height and distance problems.
+- **Period of sinusoidal functions** (Grade 12, Trig functions, unit 2 of 6) · partial · Finding the period from the coefficient inside a sinusoid; frequency, its reciprocal, is book only.
+- **Amplitude of sinusoidal functions** (Grade 12, Trig functions, unit 4 of 6) · partial · Reading the amplitude, which is the maximum displacement in a harmonic motion model.
+- **Relate sine and cosine** (Grade 12, Trig functions, unit 6 of 6) · partial · Relating the sine and cosine curves, most likely as horizontal shifts of each other; background for choosing the sine or cosine form of a model.
+- **Sine ratio** (Geometry, unit 20 of 26) · partial · Topics-tab alternative for the sine ratio in right triangles.
+- **Cosine ratio** (Geometry, unit 21 of 26) · partial · Topics-tab alternative for the cosine ratio in right triangles.
+- **Tangent ratio** (Geometry, unit 22 of 26) · partial · Topics-tab alternative for the tangent ratio in right triangles.
+- **Graph sine and cosine** (Geometry, unit 26 of 26) · partial · Topics-tab practice with sine and cosine graphs, the alternative to the grade 12 period and amplitude units.
 
 ## Chapter 5: Analytic Trigonometry (p. 371)
 
@@ -1242,6 +1242,6 @@ Everything a section needs that Duolingo does not practise. The chapter study gu
 
 Textbook: Ron Larson and Robert P. Hostetler. *Precalculus with Limits*, 2nd ed. (Pre-AP National Student Edition) Thomson Brooks/Cole, 2009. ISBN 978-0-538-73659-6.
 
-Duolingo inventory: *Duolingo Math*, 862 units across 11 grades and 7 topics, last verified 2026-11-27 on iOS (source: duolingodata.com Math from English listing, 2026-11-27 (721 units)). Grade 7 is not yet re-checked against the current course, so its unit numbers are pending.
+Duolingo inventory: *Duolingo Math*, 862 units across 11 grades and 7 topics, last verified 2026-11-27 on iOS (source: duolingodata.com Math from English listing, 2026-11-27 (721 units)). Grade 7 is not yet re-checked against the current course, so its units are listed without a group.
 
 Only chapter and section titles, page numbers, and Duolingo unit names are reproduced here, for the purpose of reference. No textbook or Duolingo content is included. Data and this index are licensed CC BY 4.0; see the repository NOTICE for third-party material.

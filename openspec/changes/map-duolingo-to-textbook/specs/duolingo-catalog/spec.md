@@ -22,7 +22,11 @@ The Duolingo catalog SHALL record every grade from the app's Grades view and eve
 - **THEN** the catalog records N as that grade's or topic's unit total, and validation fails if the number of unit entries differs from it
 
 ### Requirement: Unit entries record name and grouping
-Each unit SHALL have a unique identifier, the unit name exactly as shown in the app (including the app's own spellings), the grade or topic it appears under, the group it sits in when its grade has groups, and its unit number in the course (grade units are numbered straight through the grades; each topic numbers its own units from 1), and MAY have a one-sentence description of what the unit practices. Outputs SHALL cite a unit by its group and unit number.
+Each unit SHALL have a unique identifier, the unit name exactly as shown in the app (including the app's own spellings), the grade or topic it appears under, the group it sits in when its grade has groups, and its unit number in the course listing (grade units are numbered straight through the grades; each topic numbers its own units from 1), and MAY have a one-sentence description of what the unit practices. The app shows a grade, group, and unit hierarchy rather than these numbers, so outputs SHALL cite a unit the way the app shows it: its grade or topic, its group, and its place in the group (or in the whole grade or topic when it has no groups).
+
+#### Scenario: Unit is cited as the app shows it
+- **WHEN** an output names grade 12's "Amplitude of sinusoidal functions"
+- **THEN** it cites it as Grade 12, Trig functions, unit 4 of 6, not by the listing's number 670
 
 #### Scenario: Unit entry is complete
 - **WHEN** a unit entry is loaded
@@ -47,7 +51,7 @@ The Duolingo catalog SHALL record the date it was last checked against the app a
 - **THEN** it states the date the inventory was last verified
 
 ### Requirement: Inventory may be partial
-The catalog SHALL allow a `complete: false` flag so that a partial inventory can be used while grades or topics are still being collected, and every generated output SHALL warn readers when the inventory is incomplete. A grade or topic whose units are not yet confirmed against the current course SHALL be marked pending with the reason; its units keep their identifiers, carry no number, and are cited as "unit no. pending", and a pending grade or topic is allowed only while the catalog is marked incomplete.
+The catalog SHALL allow a `complete: false` flag so that a partial inventory can be used while grades or topics are still being collected, and every generated output SHALL warn readers when the inventory is incomplete. A grade or topic whose units are not yet confirmed against the current course SHALL be marked pending with the reason; its units keep their identifiers, carry no number or group, and are cited as "group pending", and a pending grade or topic is allowed only while the catalog is marked incomplete.
 
 #### Scenario: Partial inventory
 - **WHEN** the catalog is marked incomplete

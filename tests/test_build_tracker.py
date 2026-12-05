@@ -69,8 +69,10 @@ class BuildTrackerTest(unittest.TestCase):
   def test_lane_rows_in_app_order_and_once_per_chapter(self):
     rows = lane_rows(self.book, self.course, self.mapping)
     ch3_g11 = [r for r in rows if r.chapter == "3" and r.lane == "Grade 11"]
-    orders = [r.unit_number for r in ch3_g11]
+    g11 = {u.name: u.order for u in self.course.lane("g11").units}
+    orders = [g11[r.unit] for r in ch3_g11]
     self.assertEqual(orders, sorted(orders))
+    self.assertTrue(all(r.group and " of " in r.place for r in ch3_g11))
     growth = [r for r in ch3_g11 if r.unit == "Exponential growth"]
     self.assertEqual(len(growth), 1)
     self.assertEqual(growth[0].sections, "3.1, 3.5")
