@@ -72,7 +72,7 @@ This workflow revises artifacts that already exist; it never creates missing one
    - Propose revisions to files that already exist (`existingOutputPaths`). If an artifact has no existing output files and status `ready` or `blocked`, note it and point the user to `openspec instructions "<artifact-id>" --change "<name>" --json` for how to create them. Leave `skipped` artifacts untouched; do not treat them as missing or defer them to the continue workflow.
    - A glob artifact (e.g. `specs/**/*.md`) is marked `done` after at least one file matches, and the continue workflow only handles `ready` artifacts. When reconciliation identifies a missing file for a glob artifact whose `existingOutputPaths` is non-empty:
      1. Run `openspec instructions "<artifact-id>" --change "<name>" --json` and use its `instruction` and `template`. Treat `context` and `rules` as constraints; do not copy them into the file. If instructions report `skipped: true`, do not create the file. Read current dependency files from disk; if a required non-skipped dependency is missing, stop and ask the user to restore it first.
-     2. Choose a concrete path inside `changeRoot` that matches `artifactPaths.<id>.outputPath` and does not already exist. Verify it remains inside `changeRoot` after resolving any symlinked parent directories. The glob `resolvedOutputPath` is not a valid target.
+     2. Choose a concrete path inside `changeRoot` that matches `artifactPaths.<id>.outputPath` and does not already exist. Verify it passes the containment check in step 5. The glob `resolvedOutputPath` is not a valid target.
      3. Include the new file in step 5's proposed revisions and create it only after the user confirms.
      4. After confirmation, immediately before creation, refresh status and instructions. Verify the artifact is still in scope, not skipped, and partially populated; repeat the concrete-path checks above.
      5. Use a create operation that fails if the target already exists. If `instruction` delegates creation to another skill or command, invoke it only if it can honor the confirmed path and these guardrails; otherwise stop. If any check fails or the confirmed draft is no longer valid, stop and reconcile with the user rather than replacing existing content or choosing a different path.
@@ -80,9 +80,13 @@ This workflow revises artifacts that already exist; it never creates missing one
 
 5. **Confirm and apply, one artifact at a time**
    - This step performs every artifact write in this workflow; no earlier step edits an artifact.
-   - Before each write to an `existingOutputPaths` file, resolve its real path (following
-     every symlink) and confirm it lies inside the real path of `changeRoot`. If it does
-     not, write nothing to that file and report where it resolves.
+   - **Containment check, before any write or create.** Resolve paths with a resolver that
+     follows every symlink, including a dangling one, and accepts missing parts (for
+     example `realpath -m` or Python `os.path.realpath`). Let R be the resolved
+     `planningHome.root`. The resolved `changeRoot` must equal `R/openspec/changes/<name>`
+     exactly, and the resolved file to write must start with that directory followed by
+     `/` (not a bare string prefix). If either check fails, write nothing to that file and
+     report where it resolves.
    - Show each proposed revision and why - including the requested edit drafted in step 4. Write only after the user confirms.
    - If the user rejects a revision, do not write it - leave that artifact unchanged.
    - When a substantial rewrite is needed, get that artifact's rules and template first:

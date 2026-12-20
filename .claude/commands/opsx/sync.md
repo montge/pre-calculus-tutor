@@ -103,15 +103,17 @@ In both branches, never create the root as a side effect: do not run `openspec i
 
    b. **Read the main spec** at `<planningHome.root>/openspec/specs/<capability-path>/spec.md` (may not exist yet)
 
-      **Containment check, before any write.** Resolve the real path of that
-      `spec.md` (following every symlink; when it does not exist yet, resolve its
-      nearest existing parent directory) and confirm it lies inside the real path of
-      `<planningHome.root>/openspec/specs/`. If it does not, write, create and delete
-      nothing for that capability: stop its sync and report the path and where it
-      resolves. This guards every update in step c, every create in step d, and the
-      retirement delete; do not rely on the file-editing tool to stop a symlink.
-      When `openspec/specs/` itself does not exist yet, no main spec exists to update
-      or delete; run this check in step d, after creating that directory.
+      **Containment check, before any write, create or delete.** Resolve paths with a
+      resolver that follows every symlink, including a dangling one, and accepts
+      missing parts (for example `realpath -m` or Python `os.path.realpath`). Let R be
+      the resolved `<planningHome.root>`. The resolved `<planningHome.root>/openspec/specs`
+      must equal `R/openspec/specs` exactly, and the resolved `spec.md` must start with
+      `R/openspec/specs/` (the directory followed by `/`, not a bare string prefix).
+      If either check fails, write, create and delete nothing for that capability:
+      stop its sync and report the path and where it resolves. Run it here, before
+      step d creates any directory. It guards every update in step c, every create in
+      step d, and the retirement delete; do not rely on the file-editing tool to stop
+      a symlink.
 
       **If it does not exist yet** (a new capability), match what `openspec archive` does:
       only ADDED requirements may be applied - step d creates the spec from them.
@@ -176,7 +178,7 @@ In both branches, never create the root as a side effect: do not run `openspec i
         An empty delta has no operations to sync; report it as blocked too.
         Never write an empty `## Requirements` section.
       - If `<planningHome.root>/openspec/specs/` does not exist, create it as a plain
-        directory inside the real path of `<planningHome.root>/openspec/`
+        directory, only after the containment check in step b passed
       - Create `<planningHome.root>/openspec/specs/<capability-path>/spec.md`, only
         after the containment check in step b passed for that path
       - Add Purpose section: copy the delta's `## Purpose` body verbatim when it has one
