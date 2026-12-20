@@ -76,6 +76,9 @@ This workflow revises artifacts that already exist; it never creates missing one
 
 5. **Confirm and apply, one artifact at a time**
    - This step performs every artifact write in this workflow; no earlier step edits an artifact.
+   - Before each write to an `existingOutputPaths` file, resolve its real path (following
+     every symlink) and confirm it lies inside the real path of `changeRoot`. If it does
+     not, write nothing to that file and report where it resolves.
    - Show each proposed revision and why - including the requested edit drafted in step 4. Write only after the user confirms.
    - If the user rejects a revision, do not write it - leave that artifact unchanged.
    - When a substantial rewrite is needed, get that artifact's rules and template first:

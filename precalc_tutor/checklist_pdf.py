@@ -99,7 +99,7 @@ def build_pdf(book: Textbook, course: Duolingo, mapping: Mapping) -> bytes:
     if idx > 0:
       story.append(PageBreak())
     label = f"Appendix {ch.id}" if ch.is_appendix else f"Chapter {ch.id}"
-    story.append(Paragraph(f"{label}: {escape(ch.title)} (p. {escape(ch.page)})", st["h1"]))
+    story.append(Paragraph(f"{escape(label)}: {escape(ch.title)} (p. {escape(ch.page)})", st["h1"]))
     summary = mapping.chapter_summaries.get(ch.id)
     if summary:
       story.append(Paragraph(escape(summary), st["body"]))

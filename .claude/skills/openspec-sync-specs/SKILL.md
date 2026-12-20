@@ -107,6 +107,14 @@ In both branches, never create the root as a side effect: do not run `openspec i
 
    b. **Read the main spec** at `<planningHome.root>/openspec/specs/<capability-path>/spec.md` (may not exist yet)
 
+      **Containment check, before any write.** Resolve the real path of that
+      `spec.md` (following every symlink; when it does not exist yet, resolve its
+      nearest existing parent directory) and confirm it lies inside the real path of
+      `<planningHome.root>/openspec/specs/`. If it does not, write, create and delete
+      nothing for that capability: stop its sync and report the path and where it
+      resolves. This guards every update in step c, every create in step d, and the
+      retirement delete; do not rely on the file-editing tool to stop a symlink.
+
       **If it does not exist yet** (a new capability), match what `openspec archive` does:
       only ADDED requirements may be applied - step d creates the spec from them.
       MODIFIED and RENAMED have no requirement to act on, so stop the sync for that
@@ -169,7 +177,8 @@ In both branches, never create the root as a side effect: do not run `openspec i
         `openspec archive` rejects it with `Spec must have at least one requirement`.
         An empty delta has no operations to sync; report it as blocked too.
         Never write an empty `## Requirements` section.
-      - Create `<planningHome.root>/openspec/specs/<capability-path>/spec.md`
+      - Create `<planningHome.root>/openspec/specs/<capability-path>/spec.md`, only
+        after the containment check in step b passed for that path
       - Add Purpose section: copy the delta's `## Purpose` body verbatim when it has one
         (this is what `openspec archive` does); only write a brief TBD placeholder when it does not
       - Add Requirements section with the ADDED requirements

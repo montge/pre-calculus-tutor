@@ -96,6 +96,12 @@ def lane_rows(book: Textbook, course: Duolingo, mapping: Mapping) -> list[LaneRo
   return rows
 
 
+def _as_text(cells):
+  for cell in cells:
+    if isinstance(cell.value, str) and cell.value.startswith("="):
+      cell.data_type = "s"  # catalog text is never a formula
+
+
 def _write_sheet(ws, columns, rows, status_col: int, widths: dict[str, int]):
   ws.append(list(columns))
   for cell in ws[1]:
@@ -103,9 +109,7 @@ def _write_sheet(ws, columns, rows, status_col: int, widths: dict[str, int]):
     cell.alignment = Alignment(vertical="center")
   for r in rows:
     ws.append(r)
-    for cell in ws[ws.max_row]:
-      if isinstance(cell.value, str) and cell.value.startswith("="):
-        cell.data_type = "s"  # catalog text is never a formula
+    _as_text(ws[ws.max_row])
   n = max(len(rows), 1) + 1
   for i, name in enumerate(columns, 1):
     ws.column_dimensions[get_column_letter(i)].width = widths.get(name, 14)
@@ -152,6 +156,7 @@ def build_workbook(book: Textbook, course: Duolingo, mapping: Mapping, mapping_v
                f"=COUNTIF('By section'!$A:$A,A{i})",
                f"=COUNTIFS('By section'!$A:$A,A{i},'By section'!${status_letter}:${status_letter},\"Done\")",
                f"=IF(C{i}=0,0,D{i}/C{i})"])
+    _as_text(wc[i][:2])  # columns C-E are this code's own formulas
     wc.cell(row=i, column=5).number_format = "0%"
   wc.column_dimensions["B"].width = 44
   wc.freeze_panes = "A2"
@@ -173,6 +178,7 @@ def build_workbook(book: Textbook, course: Duolingo, mapping: Mapping, mapping_v
   ]
   for row in about:
     wa.append(row)
+    _as_text(wa[wa.max_row])
   wa.column_dimensions["A"].width = 20
   wa.column_dimensions["B"].width = 110
   for r in wa.iter_rows():

@@ -85,6 +85,30 @@ class BuildTrackerTest(unittest.TestCase):
     self.assertEqual(ws["A2"].data_type, "s")
     self.assertEqual(ws["A2"].value, "=1+1")
 
+  def test_catalog_text_on_chapters_and_about_is_not_a_formula(self):
+    import dataclasses
+    ch = dataclasses.replace(self.book.chapters[0], title="=1+1")
+    book = dataclasses.replace(self.book, title="=2+2", chapters=(ch,) + self.book.chapters[1:])
+    wb = load_workbook(io.BytesIO(_wb_bytes(build_workbook(book, self.course, self.mapping, "=3+3"))))
+    wc, wa = wb["Chapters"], wb["About"]
+    self.assertEqual((wc["B2"].value, wc["B2"].data_type), ("=1+1", "s"))
+    self.assertEqual(wc["C2"].data_type, "f")  # the totals stay formulas
+    about = {r[0].value: r[1] for r in wa.iter_rows() if r[0].value}
+    for label in ("Progress tracker", "Mapping version"):
+      self.assertTrue(about[label].value.startswith("="), label)
+      self.assertEqual(about[label].data_type, "s", label)
+
+  def test_checklist_pdf_escapes_chapter_label(self):
+    import dataclasses
+    try:
+      from pypdf import PdfReader
+    except ImportError:
+      self.skipTest("pypdf not installed")
+    ch = dataclasses.replace(self.book.chapters[0], id="1 <b>x</b>")
+    book = dataclasses.replace(self.book, chapters=(ch,) + self.book.chapters[1:])
+    text = "".join(p.extract_text() for p in PdfReader(io.BytesIO(build_pdf(book, self.course, self.mapping))).pages)
+    self.assertIn("Chapter 1 <b>x</b>:", " ".join(text.split()))
+
   def test_sheets_and_status_validation(self):
     self.assertEqual(self.wb.sheetnames, ["By section", "By lane", "Chapters", "About"])
     for name, col in (("By section", "K"), ("By lane", "H")):
