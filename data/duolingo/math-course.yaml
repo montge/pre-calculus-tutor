@@ -1,0 +1,1186 @@
+# Inventory of the Duolingo Math course: its Grades view and its Topics view.
+#
+# Only names, grouping, and order are stored, as text. No screenshots,
+# exercises, or other app content are stored in this repository. Unit and
+# group names are reproduced for the purpose of reference and commentary.
+#
+# Structure: grades -> groups -> units, and topics -> units, each list in the
+# order the app displays it. The app's Grades view is a grade -> group -> unit
+# hierarchy: a group is one of the named sections inside a grade, and most open
+# with an "Intro to <group>" unit. Grades 2 and 3 have no groups, so their
+# units are listed directly. `number` is the unit's number in the course
+# listing: grade units are numbered straight through the grades (grade 12 ends
+# at 721), and each topic numbers its own units from 1. The app does not show
+# these numbers; they are kept so order and completeness can be checked and
+# reordering shows in a diff. Outputs cite a unit as the app shows it: grade,
+# group, and its place in the group ("Trig functions, unit 4 of 6").
+#
+# Identifiers are assigned once and never renumbered or reused: grade units
+# u-g<grade>-<nn>, topic units u-t<abbr>-<nn>. A renamed unit keeps its id. A
+# unit the app drops moves to `retired`, so its id is never given to another
+# unit; a new unit takes the next free <nn>, so ids are not in path order.
+# `unit_count` is the total the course shows for the grade or topic, so a
+# partially transcribed list is detectable. The nodes inside a unit are
+# unnamed practice steps, so the unit is the finest grain recorded. No
+# learner's progress is recorded: the inventory describes the course as every
+# learner sees it.
+#
+# Source of the November 2026 restructure: the "Math from English" unit
+# listing at duolingodata.com dated 2026-11-27 (721 units), after the account
+# moved to the new course. That listing has two gaps, handled here:
+#   - Grade 7's units are missing from it; its header gives 8 groups and 60
+#     units (220-279). Grade 7 keeps the 53 units transcribed from the app on
+#     2026-10-07, without numbers or groups, marked `pending` until they are
+#     re-checked in the app.
+#   - Grade 8's header gives 11 groups but 10 are listed: units 360-365 sit
+#     under "Volume". They are recorded as an "Angles and parallel lines"
+#     group, named after their opening unit "Intro to angles and parallel lines".
+# "Daily Refresh" appears at the end of both tabs but is a review mode, not
+# content, and is not recorded.
+#
+# Provenance: `last_verified` is the date of the last check in the app, never
+# a listing's date, and `last_verified_scope` says what that check covered
+# when it was not the whole inventory. On 2026-12-05 the account owner
+# confirmed in the app that the course is laid out as grade -> group -> unit,
+# as recorded here. The unit names, groups, and order themselves come from the
+# listing in `source`, dated `listed`; they have not been compared with the app
+# one by one since. Grade 7 is not in that listing, so its units are the older
+# app transcription and it stays pending until it is re-checked.
+
+id: duolingo-math
+title: Duolingo Math
+last_verified: 2026-12-05
+last_verified_scope: "the grade, group, and unit layout"
+platform: iOS
+source: "duolingodata.com Math from English unit listing"
+listed: 2026-11-27
+complete: false  # Grade 7 is pending
+
+grades:
+
+  - grade: 2
+    unit_count: 5
+    units:
+      - {id: u-g2-01, number: 1, name: "Number patterns"}
+      - {id: u-g2-02, number: 2, name: "Intro to addition and subtraction"}
+      - {id: u-g2-03, number: 3, name: "Add and subtract multiple numbers"}
+      - {id: u-g2-04, number: 4, name: "Add and subtract up to 500"}
+      - {id: u-g2-07, number: 5, name: "Shapes"}
+
+  - grade: 3
+    unit_count: 13
+    units:
+      - {id: u-g3-01, number: 6, name: "Number sense and fractions"}
+      - {id: u-g3-02, number: 7, name: "Intro to multiplication"}
+      - {id: u-g3-03, number: 8, name: "Intro to division"}
+      - {id: u-g3-04, number: 9, name: "Arithmetic patterns"}
+      - {id: u-g3-05, number: 10, name: "Multiply 1-digit numbers"}
+      - {id: u-g3-06, number: 11, name: "Multiply large numbers"}
+      - {id: u-g3-07, number: 12, name: "Multiply and divide"}
+      - {id: u-g3-08, number: 13, name: "Intro to fractions"}
+      - {id: u-g3-09, number: 14, name: "Equivalent fractions"}
+      - {id: u-g3-10, number: 15, name: "Compare fractions"}
+      - {id: u-g3-11, number: 16, name: "Partition shapes"}
+      - {id: u-g3-13, number: 17, name: "Rounding and magnitude"}
+      - {id: u-g3-14, number: 18, name: "Rounding with operations"}
+
+  - grade: 4
+    unit_count: 53
+    groups:
+      - name: "Operational thinking"
+        units:
+          - {id: u-g4-01, number: 19, name: "Operational thinking"}
+      - name: "Factors and multiples"
+        units:
+          - {id: u-g4-57, number: 20, name: "Intro to factors and multiples"}
+          - {id: u-g4-02, number: 21, name: "Intro to factors"}
+          - {id: u-g4-03, number: 22, name: "Factor pairs"}
+          - {id: u-g4-04, number: 23, name: "Prime and composite numbers"}
+          - {id: u-g4-05, number: 24, name: "Multiples"}
+      - name: "Fractions"
+        units:
+          - {id: u-g4-58, number: 25, name: "Intro to fractions"}
+          - {id: u-g4-06, number: 26, name: "Unit fractions"}
+          - {id: u-g4-07, number: 27, name: "Non-unit fractions"}
+          - {id: u-g4-08, number: 28, name: "Fractions with the same denominator"}
+          - {id: u-g4-09, number: 29, name: "Fractions with the same numerator"}
+          - {id: u-g4-10, number: 30, name: "Equivalent fractions"}
+          - {id: u-g4-11, number: 31, name: "Equivalent fractions using multiples"}
+          - {id: u-g4-12, number: 32, name: "Equivalent fractions using factors"}
+          - {id: u-g4-13, number: 33, name: "Equivalent fractions on the number line"}
+          - {id: u-g4-14, number: 34, name: "Compare fractions to benchmarks"}
+          - {id: u-g4-15, number: 35, name: "Compare using equivalent fractions"}
+          - {id: u-g4-16, number: 36, name: "Compare using common denominators"}
+      - name: "Multiply, add, and subtract fractions"
+        units:
+          - {id: u-g4-59, number: 37, name: "Intro to multiply, add, and subtract fractions"}
+          - {id: u-g4-17, number: 38, name: "Multiples of unit fractions"}
+          - {id: u-g4-18, number: 39, name: "Multiply a fraction by a whole number"}
+          - {id: u-g4-19, number: 40, name: "Break apart fractions"}
+          - {id: u-g4-20, number: 41, name: "Add fractions"}
+          - {id: u-g4-21, number: 42, name: "Subtract fractions"}
+          - {id: u-g4-22, number: 43, name: "Subtract a fraction from a whole number"}
+          - {id: u-g4-23, number: 44, name: "Add tenths and hundredths"}
+      - name: "Decimals"
+        units:
+          - {id: u-g4-60, number: 45, name: "Intro to decimals"}
+          - {id: u-g4-24, number: 46, name: "Decimals to the tenths"}
+          - {id: u-g4-25, number: 47, name: "Decimals to the hundredths"}
+          - {id: u-g4-26, number: 48, name: "Compare decimals"}
+          - {id: u-g4-27, number: 49, name: "Compare fractions and decimals"}
+      - name: "Place value and rounding"
+        units:
+          - {id: u-g4-61, number: 50, name: "Intro to place value and rounding"}
+          - {id: u-g4-28, number: 51, name: "Read and write numbers"}
+          - {id: u-g4-29, number: 52, name: "Compare digits with place value"}
+          - {id: u-g4-30, number: 53, name: "Use equations with place value"}
+          - {id: u-g4-31, number: 54, name: "Compare numbers using place value"}
+          - {id: u-g4-32, number: 55, name: "Round to the nearest 10 and 100"}
+          - {id: u-g4-33, number: 56, name: "Round up to 100,000"}
+      - name: "Add, subtract, multiply, and divide"
+        units:
+          - {id: u-g4-62, number: 57, name: "Intro to add, subtract, multiply, and divide"}
+          - {id: u-g4-34, number: 58, name: "Addition patterns"}
+          - {id: u-g4-35, number: 59, name: "Add multi-digit numbers"}
+          - {id: u-g4-36, number: 60, name: "Subtract multi-digit numbers"}
+          - {id: u-g4-37, number: 61, name: "Multiplication patterns"}
+          - {id: u-g4-38, number: 62, name: "Interpret multiplication"}
+          - {id: u-g4-39, number: 63, name: "Partial products"}
+          - {id: u-g4-40, number: 64, name: "Multiply by 1-digit numbers"}
+          - {id: u-g4-41, number: 65, name: "Equal groups"}
+          - {id: u-g4-42, number: 66, name: "Partial quotients"}
+          - {id: u-g4-43, number: 67, name: "Divide by 1-digit numbers"}
+          - {id: u-g4-44, number: 68, name: "Divide with remainders"}
+      - name: "Shapes and angles"
+        units:
+          - {id: u-g4-63, number: 69, name: "Intro to shapes and angles"}
+          - {id: u-g4-52, number: 70, name: "Angle diagrams"}
+          - {id: u-g4-53, number: 71, name: "Find angle measures"}
+
+  - grade: 5
+    unit_count: 55
+    groups:
+      - name: "Operations and decimals"
+        units:
+          - {id: u-g5-01, number: 72, name: "Operations and decimals"}
+      - name: "Multiply and divide"
+        units:
+          - {id: u-g5-49, number: 73, name: "Intro to multiply and divide"}
+          - {id: u-g5-02, number: 74, name: "Multiply by 1-digit numbers"}
+          - {id: u-g5-03, number: 75, name: "Multiply by 2-digit numbers"}
+          - {id: u-g5-04, number: 76, name: "Divide by 1-digit numbers"}
+          - {id: u-g5-05, number: 77, name: "Divide by 2-digit numbers"}
+      - name: "Decimals"
+        units:
+          - {id: u-g5-50, number: 78, name: "Intro to decimals"}
+          - {id: u-g5-06, number: 79, name: "Add tenths"}
+          - {id: u-g5-07, number: 80, name: "Add hundredths"}
+          - {id: u-g5-08, number: 81, name: "Subtract tenths"}
+          - {id: u-g5-09, number: 82, name: "Subtract hundredths"}
+          - {id: u-g5-10, number: 83, name: "Multiply decimals and whole numbers"}
+          - {id: u-g5-11, number: 84, name: "Multiply decimals"}
+      - name: "Fractions"
+        units:
+          - {id: u-g5-51, number: 85, name: "Intro to fractions"}
+          - {id: u-g5-12, number: 86, name: "Common denominators"}
+          - {id: u-g5-13, number: 87, name: "Add fractions with unlike denominators"}
+          - {id: u-g5-14, number: 88, name: "Subtract fractions with unlike denominators"}
+          - {id: u-g5-15, number: 89, name: "Fractions as division"}
+          - {id: u-g5-16, number: 90, name: "Fraction division and multiplication"}
+          - {id: u-g5-17, number: 91, name: "Compare the sizes of products"}
+          - {id: u-g5-18, number: 92, name: "Multiply by a whole number"}
+          - {id: u-g5-19, number: 93, name: "Equivalent fractions"}
+          - {id: u-g5-20, number: 94, name: "Multiply unit fractions"}
+          - {id: u-g5-21, number: 95, name: "Multiply fractions"}
+          - {id: u-g5-22, number: 96, name: "Divide by whole numbers"}
+          - {id: u-g5-23, number: 97, name: "Divide by unit fractions"}
+      - name: "Order of operations"
+        units:
+          - {id: u-g5-52, number: 98, name: "Intro to order of operations"}
+          - {id: u-g5-24, number: 99, name: "Write numeric expressions"}
+          - {id: u-g5-25, number: 100, name: "Evaluate numeric expressions"}
+          - {id: u-g5-26, number: 101, name: "Order of operations"}
+          - {id: u-g5-27, number: 102, name: "Distributive property"}
+      - name: "Place value and rounding"
+        units:
+          - {id: u-g5-53, number: 103, name: "Intro to place value and rounding"}
+          - {id: u-g5-28, number: 104, name: "Intro to place value"}
+          - {id: u-g5-29, number: 105, name: "Place value patterns with 10"}
+          - {id: u-g5-30, number: 106, name: "Place value patterns with decimals"}
+          - {id: u-g5-31, number: 107, name: "Show place value with multiplication"}
+          - {id: u-g5-32, number: 108, name: "Show place value with division"}
+          - {id: u-g5-33, number: 109, name: "Write decimals using place value"}
+          - {id: u-g5-34, number: 110, name: "Compare decimals to the thousandths"}
+          - {id: u-g5-35, number: 111, name: "Unit conversions"}
+          - {id: u-g5-36, number: 112, name: "Unit conversions with decimals"}
+          - {id: u-g5-37, number: 113, name: "Round to the tenths"}
+          - {id: u-g5-38, number: 114, name: "Round to any place"}
+      - name: "Coordinate grid"
+        units:
+          - {id: u-g5-54, number: 115, name: "Intro to coordinate grid"}
+          - {id: u-g5-39, number: 116, name: "Plot points"}
+          - {id: u-g5-40, number: 117, name: "Plot points in quadrant I"}
+          - {id: u-g5-41, number: 118, name: "Tables of patterns"}
+          - {id: u-g5-42, number: 119, name: "Graphs of patterns"}
+      - name: "Shapes and volume"
+        units:
+          - {id: u-g5-55, number: 120, name: "Intro to shapes and volume"}
+          - {id: u-g5-43, number: 121, name: "Properties of shapes"}
+          - {id: u-g5-44, number: 122, name: "Classify shapes"}
+          - {id: u-g5-45, number: 123, name: "Intro to cubes"}
+          - {id: u-g5-46, number: 124, name: "Find cube volume"}
+          - {id: u-g5-47, number: 125, name: "Intro to rectangular prisms"}
+          - {id: u-g5-48, number: 126, name: "Find prism volume"}
+
+  - grade: 6
+    unit_count: 93
+    groups:
+      - name: "Multiplication patterns"
+        units:
+          - {id: u-g6-01, number: 127, name: "Multiplication patterns"}
+      - name: "Ratios"
+        units:
+          - {id: u-g6-85, number: 128, name: "Intro to ratios"}
+          - {id: u-g6-02, number: 129, name: "Ratio language"}
+          - {id: u-g6-03, number: 130, name: "Part-to-part ratios"}
+          - {id: u-g6-04, number: 131, name: "Part-part ratios with grids"}
+          - {id: u-g6-05, number: 132, name: "Intro to equivalent ratios"}
+          - {id: u-g6-06, number: 133, name: "Create equivalent ratios"}
+          - {id: u-g6-07, number: 134, name: "Ratio tables"}
+          - {id: u-g6-08, number: 135, name: "Ratios as points"}
+      - name: "Rates"
+        units:
+          - {id: u-g6-86, number: 136, name: "Intro to rates"}
+          - {id: u-g6-09, number: 137, name: "Intro to rates"}
+          - {id: u-g6-10, number: 138, name: "Unit rate"}
+          - {id: u-g6-11, number: 139, name: "Rates in tables"}
+          - {id: u-g6-12, number: 140, name: "Rates as points"}
+          - {id: u-g6-13, number: 141, name: "Unit conversions in the metric system"}
+          - {id: u-g6-14, number: 142, name: "Unit conversions in the customary system"}
+      - name: "Percents"
+        units:
+          - {id: u-g6-87, number: 143, name: "Intro to percents"}
+          - {id: u-g6-15, number: 144, name: "Part-whole ratios"}
+          - {id: u-g6-16, number: 145, name: "Percents as ratios"}
+          - {id: u-g6-17, number: 146, name: "Find the whole using parts and percents"}
+          - {id: u-g6-18, number: 147, name: "Find a percent of a whole"}
+          - {id: u-g6-19, number: 148, name: "Find a part of a whole"}
+      - name: "Negative numbers"
+        units:
+          - {id: u-g6-88, number: 149, name: "Intro to negative numbers"}
+          - {id: u-g6-20, number: 150, name: "Positive and negative numbers"}
+          - {id: u-g6-21, number: 151, name: "Opposites"}
+          - {id: u-g6-22, number: 152, name: "Compare integers with inequalities"}
+          - {id: u-g6-23, number: 153, name: "Order rational numbers"}
+          - {id: u-g6-24, number: 154, name: "Intro to absolute value"}
+          - {id: u-g6-25, number: 155, name: "Calculate with absolute value"}
+          - {id: u-g6-26, number: 156, name: "Ordering with absolute value"}
+          - {id: u-g6-27, number: 157, name: "Inequality language"}
+          - {id: u-g6-28, number: 158, name: "Exclusive inequalities"}
+          - {id: u-g6-29, number: 159, name: "Inclusive inequalities"}
+          - {id: u-g6-30, number: 160, name: "Greatest common factor"}
+          - {id: u-g6-31, number: 161, name: "Least common multiple"}
+      - name: "Coordinate plane"
+        units:
+          - {id: u-g6-89, number: 162, name: "Intro to coordinate plane"}
+          - {id: u-g6-32, number: 163, name: "Intro to the coordinate plane"}
+          - {id: u-g6-33, number: 164, name: "Plot points in all quadrants"}
+          - {id: u-g6-34, number: 165, name: "X-axis reflections"}
+          - {id: u-g6-35, number: 166, name: "Y-axis reflections"}
+          - {id: u-g6-36, number: 167, name: "Horizontal distance"}
+          - {id: u-g6-37, number: 168, name: "Vertical distance"}
+          - {id: u-g6-38, number: 169, name: "Segment length"}
+          - {id: u-g6-39, number: 170, name: "Draw polygons"}
+      - name: "Arithmetic"
+        units:
+          - {id: u-g6-90, number: 171, name: "Intro to arithmetic"}
+          - {id: u-g6-40, number: 172, name: "Divide fractions by unit fractions"}
+          - {id: u-g6-41, number: 173, name: "Divide fractions using reciprocals"}
+          - {id: u-g6-42, number: 174, name: "Decimal addition"}
+          - {id: u-g6-43, number: 175, name: "Decimal subtraction"}
+          - {id: u-g6-44, number: 176, name: "Decimal multiplication"}
+      - name: "Algebra"
+        units:
+          - {id: u-g6-91, number: 177, name: "Intro to algebra"}
+          - {id: u-g6-45, number: 178, name: "Expressions with exponents"}
+          - {id: u-g6-46, number: 179, name: "Evaluate exponential expressions"}
+          - {id: u-g6-47, number: 180, name: "Order of operations"}
+          - {id: u-g6-48, number: 181, name: "Intro to algebraic expressions"}
+          - {id: u-g6-49, number: 182, name: "Evaluate algebraic expressions"}
+          - {id: u-g6-50, number: 183, name: "Equivalent algebraic expressions"}
+          - {id: u-g6-51, number: 184, name: "Combine like terms"}
+          - {id: u-g6-52, number: 185, name: "Distributive property"}
+          - {id: u-g6-53, number: 186, name: "Factor algebraic expressions"}
+          - {id: u-g6-54, number: 187, name: "Addition equations"}
+          - {id: u-g6-55, number: 188, name: "Subtraction equations"}
+          - {id: u-g6-56, number: 189, name: "Multiplication equations"}
+          - {id: u-g6-57, number: 190, name: "Division equations"}
+          - {id: u-g6-58, number: 191, name: "Equations from tables"}
+          - {id: u-g6-59, number: 192, name: "Equations from graphs"}
+      - name: "Area and volume"
+        units:
+          - {id: u-g6-92, number: 193, name: "Intro to area and volume"}
+          - {id: u-g6-60, number: 194, name: "Area of right triangles"}
+          - {id: u-g6-61, number: 195, name: "Area of non-right triangles"}
+          - {id: u-g6-62, number: 196, name: "Area of parallelograms"}
+          - {id: u-g6-63, number: 197, name: "Area of trapezoids"}
+          - {id: u-g6-64, number: 198, name: "Surface area of cubes"}
+          - {id: u-g6-65, number: 199, name: "Surface area of rectangular prisms"}
+          - {id: u-g6-66, number: 200, name: "Surface area of triangular prisms"}
+          - {id: u-g6-67, number: 201, name: "Volume of cubes"}
+          - {id: u-g6-68, number: 202, name: "Volume of rectangular prisms"}
+          - {id: u-g6-69, number: 203, name: "Volume formula"}
+      - name: "Data and averages"
+        units:
+          - {id: u-g6-93, number: 204, name: "Intro to data and averages"}
+          - {id: u-g6-70, number: 205, name: "Dot plots"}
+          - {id: u-g6-71, number: 206, name: "Histograms"}
+          - {id: u-g6-72, number: 207, name: "Mode"}
+          - {id: u-g6-73, number: 208, name: "Find the mean"}
+          - {id: u-g6-74, number: 209, name: "Range"}
+          - {id: u-g6-75, number: 210, name: "Median of odd data sets"}
+          - {id: u-g6-76, number: 211, name: "Median of even data sets"}
+          - {id: u-g6-77, number: 212, name: "Box plots"}
+          - {id: u-g6-78, number: 213, name: "Quartile 1"}
+          - {id: u-g6-79, number: 214, name: "Quartile 3"}
+          - {id: u-g6-80, number: 215, name: "Interquartile range"}
+          - {id: u-g6-81, number: 216, name: "Symmetrical data distributions"}
+          - {id: u-g6-82, number: 217, name: "Right-skewed data distributions"}
+          - {id: u-g6-83, number: 218, name: "Left-skewed data distributions"}
+          - {id: u-g6-84, number: 219, name: "Outliers"}
+
+  - grade: 7
+    unit_count: 60
+    pending: "It is missing from the 2026-11-27 listing, which gives it 8 groups and 60 units, so these are the 53 units seen in the app on 2026-10-07, listed without a group until they are re-checked."
+    units:
+      - {id: u-g7-01, name: "Ratios and algebra"}
+      - {id: u-g7-02, name: "Ratio and rate representations"}
+      - {id: u-g7-03, name: "Ratios with fractions"}
+      - {id: u-g7-04, name: "Scale drawings"}
+      - {id: u-g7-05, name: "Proportionality in tables"}
+      - {id: u-g7-06, name: "Proportionality in graphs"}
+      - {id: u-g7-07, name: "Proportionality in equations"}
+      - {id: u-g7-08, name: "Percent proportions"}
+      - {id: u-g7-09, name: "Percent expressions"}
+      - {id: u-g7-10, name: "Percent increase"}
+      - {id: u-g7-11, name: "Percent decrease"}
+      - {id: u-g7-12, name: "Horizontal number lines"}
+      - {id: u-g7-13, name: "Opposites"}
+      - {id: u-g7-14, name: "Add on the number line"}
+      - {id: u-g7-15, name: "Add with different signs"}
+      - {id: u-g7-16, name: "Subtract on the number line"}
+      - {id: u-g7-17, name: "Subtract a negative"}
+      - {id: u-g7-18, name: "Multiply different signs"}
+      - {id: u-g7-19, name: "Multiply the same signs"}
+      - {id: u-g7-20, name: "Sign rules for division"}
+      - {id: u-g7-21, name: "Solve equations with rational numbers"}
+      - {id: u-g7-22, name: "Combine like terms with expressions"}
+      - {id: u-g7-23, name: "Distribute expressions"}
+      - {id: u-g7-24, name: "Factor expressions"}
+      - {id: u-g7-25, name: "Solve equations with inverse operations"}
+      - {id: u-g7-26, name: "Solve equations by combining like terms"}
+      - {id: u-g7-27, name: "Solve equations with distribution"}
+      - {id: u-g7-28, name: "Solve equations with factoring"}
+      - {id: u-g7-29, name: "Solve equations with variables on both sides"}
+      - {id: u-g7-30, name: "Maintain inequality"}
+      - {id: u-g7-31, name: "Solve exclusive inequalities"}
+      - {id: u-g7-32, name: "Solve inclusive inequalities"}
+      - {id: u-g7-33, name: "Trapezoid area"}
+      - {id: u-g7-34, name: "Triangular area"}
+      - {id: u-g7-35, name: "Surface area of rectangular prisms"}
+      - {id: u-g7-36, name: "Surface area of triangular prisms"}
+      - {id: u-g7-37, name: "Surface area of triangular pyramids"}
+      - {id: u-g7-38, name: "Volume of rectangular prisms"}
+      - {id: u-g7-39, name: "Volume of triangular prisms"}
+      - {id: u-g7-40, name: "Intro to circles"}
+      - {id: u-g7-41, name: "Circumference of circles"}
+      - {id: u-g7-42, name: "Area of circles"}
+      - {id: u-g7-43, name: "Complementary angles"}
+      - {id: u-g7-44, name: "Supplementary angles"}
+      - {id: u-g7-45, name: "Adjacent angles"}
+      - {id: u-g7-46, name: "Vertical angles"}
+      - {id: u-g7-47, name: "Represent probability"}
+      - {id: u-g7-48, name: "Spinners"}
+      - {id: u-g7-49, name: "Non-uniform probability"}
+      - {id: u-g7-50, name: "Complement"}
+      - {id: u-g7-51, name: "Frequency tables"}
+      - {id: u-g7-52, name: "Compound events"}
+      - {id: u-g7-53, name: "Find probabilities"}
+
+  - grade: 8
+    unit_count: 86
+    groups:
+      - name: "Equations and coordinates"
+        units:
+          - {id: u-g8-01, number: 280, name: "Equations and coordinates"}
+      - name: "Transformations"
+        units:
+          - {id: u-g8-77, number: 281, name: "Intro to transformations"}
+          - {id: u-g8-02, number: 282, name: "Vertical translations"}
+          - {id: u-g8-03, number: 283, name: "Horizontal translations"}
+          - {id: u-g8-04, number: 284, name: "Translate figures"}
+          - {id: u-g8-05, number: 285, name: "Reflect across x-axis"}
+          - {id: u-g8-06, number: 286, name: "Reflect across y-axis"}
+          - {id: u-g8-07, number: 287, name: "Reflect across horizontal lines"}
+          - {id: u-g8-08, number: 288, name: "Reflect across vertical lines"}
+          - {id: u-g8-09, number: 289, name: "Reflect across y=x"}
+          - {id: u-g8-10, number: 290, name: "90-degree counterclockwise rotations"}
+          - {id: u-g8-11, number: 291, name: "90-degree clockwise rotations"}
+          - {id: u-g8-12, number: 292, name: "180-degree rotations"}
+          - {id: u-g8-13, number: 293, name: "Sequences of rigid motion"}
+          - {id: u-g8-14, number: 294, name: "Congruence"}
+          - {id: u-g8-15, number: 295, name: "Dilate points"}
+          - {id: u-g8-16, number: 296, name: "Dilate segments and figures"}
+          - {id: u-g8-17, number: 297, name: "Similarity"}
+      - name: "Slope"
+        units:
+          - {id: u-g8-78, number: 298, name: "Intro to slope"}
+          - {id: u-g8-18, number: 299, name: "Tables of proportional relationships"}
+          - {id: u-g8-19, number: 300, name: "Graphs of proportional relationships"}
+          - {id: u-g8-20, number: 301, name: "Equations of proportional relationships"}
+          - {id: u-g8-21, number: 302, name: "Intro to slope"}
+          - {id: u-g8-22, number: 303, name: "Slope formula"}
+          - {id: u-g8-23, number: 304, name: "Identify y-intercept"}
+          - {id: u-g8-24, number: 305, name: "Slope-intercept form"}
+          - {id: u-g8-25, number: 306, name: "Equations in slope-intercept form"}
+          - {id: u-g8-26, number: 307, name: "Lines with negative slope"}
+          - {id: u-g8-27, number: 308, name: "Lines with zero slope"}
+          - {id: u-g8-28, number: 309, name: "Equations of parallel lines"}
+          - {id: u-g8-29, number: 310, name: "Equations of perpendicular lines"}
+      - name: "Linear equations"
+        units:
+          - {id: u-g8-79, number: 311, name: "Intro to linear equations"}
+          - {id: u-g8-30, number: 312, name: "Solve equations with distribution"}
+          - {id: u-g8-31, number: 313, name: "Solve equations with factoring"}
+          - {id: u-g8-32, number: 314, name: "Solve equations by combining like terms"}
+          - {id: u-g8-33, number: 315, name: "Equations with infinitely many solutions"}
+          - {id: u-g8-34, number: 316, name: "Equations with no solutions"}
+          - {id: u-g8-35, number: 317, name: "Systems of equations"}
+      - name: "Functions"
+        units:
+          - {id: u-g8-80, number: 318, name: "Intro to functions"}
+          - {id: u-g8-36, number: 319, name: "Intro to functions"}
+          - {id: u-g8-37, number: 320, name: "Tables of functions"}
+          - {id: u-g8-38, number: 321, name: "Graphs of functions"}
+          - {id: u-g8-39, number: 322, name: "Linear functions"}
+          - {id: u-g8-40, number: 323, name: "Rate of change"}
+          - {id: u-g8-41, number: 324, name: "Initial value"}
+      - name: "Data"
+        units:
+          - {id: u-g8-81, number: 325, name: "Intro to data"}
+          - {id: u-g8-42, number: 326, name: "Scatter plots"}
+          - {id: u-g8-43, number: 327, name: "Patterns of association"}
+          - {id: u-g8-44, number: 328, name: "Line of best fit"}
+          - {id: u-g8-45, number: 329, name: "Predictions with linear models"}
+          - {id: u-g8-46, number: 330, name: "Two-way tables"}
+          - {id: u-g8-47, number: 331, name: "Marginal relative frequency"}
+          - {id: u-g8-48, number: 332, name: "Joint relative frequency"}
+      - name: "Exponents and roots"
+        units:
+          - {id: u-g8-82, number: 333, name: "Intro to exponents and roots"}
+          - {id: u-g8-49, number: 334, name: "Product rule for exponents"}
+          - {id: u-g8-50, number: 335, name: "Product rule with variables"}
+          - {id: u-g8-51, number: 336, name: "Quotient rule for exponents"}
+          - {id: u-g8-52, number: 337, name: "Quotient rule with variables"}
+          - {id: u-g8-53, number: 338, name: "Negative exponents"}
+          - {id: u-g8-54, number: 339, name: "Negative exponents with variables"}
+          - {id: u-g8-55, number: 340, name: "Powers of 0"}
+          - {id: u-g8-56, number: 341, name: "Square roots"}
+          - {id: u-g8-57, number: 342, name: "Cube roots"}
+      - name: "Scientific notation"
+        units:
+          - {id: u-g8-83, number: 343, name: "Intro to scientific notation"}
+          - {id: u-g8-58, number: 344, name: "Intro to scientific notation"}
+          - {id: u-g8-59, number: 345, name: "Add with scientific notation"}
+          - {id: u-g8-60, number: 346, name: "Subtract with scientific notation"}
+          - {id: u-g8-61, number: 347, name: "Multiply with scientific notation"}
+      - name: "Right triangles"
+        units:
+          - {id: u-g8-84, number: 348, name: "Intro to right triangles"}
+          - {id: u-g8-62, number: 349, name: "Right triangle relationships"}
+          - {id: u-g8-63, number: 350, name: "Find the hypotenuse"}
+          - {id: u-g8-64, number: 351, name: "Find side lengths"}
+          - {id: u-g8-65, number: 352, name: "Rational and irrational numbers"}
+          - {id: u-g8-66, number: 353, name: "Approximate irrational numbers"}
+          - {id: u-g8-67, number: 354, name: "Irrational lengths"}
+          - {id: u-g8-68, number: 355, name: "Triangles on the coordinate plane"}
+      - name: "Volume"
+        units:
+          - {id: u-g8-85, number: 356, name: "Intro to volume"}
+          - {id: u-g8-69, number: 357, name: "Volume of cylinders"}
+          - {id: u-g8-70, number: 358, name: "Volume of cones"}
+          - {id: u-g8-71, number: 359, name: "Volume of spheres"}
+      - name: "Angles and parallel lines"
+        units:
+          - {id: u-g8-86, number: 360, name: "Intro to angles and parallel lines"}
+          - {id: u-g8-72, number: 361, name: "Parallel lines cut by a transversal"}
+          - {id: u-g8-73, number: 362, name: "Alternate interior angles"}
+          - {id: u-g8-74, number: 363, name: "Alternate exterior angles"}
+          - {id: u-g8-75, number: 364, name: "Find angles measures"}
+          - {id: u-g8-76, number: 365, name: "Interior angles of a triangle"}
+
+  - grade: 9
+    unit_count: 112
+    groups:
+      - name: "Graphs and expressions"
+        units:
+          - {id: u-g9-01, number: 366, name: "Graphs and expressions"}
+      - name: "Algebra"
+        units:
+          - {id: u-g9-99, number: 367, name: "Intro to algebra"}
+          - {id: u-g9-02, number: 368, name: "Create one-variable equations"}
+          - {id: u-g9-03, number: 369, name: "Combine like terms with equations"}
+          - {id: u-g9-04, number: 370, name: "Distribute with equations"}
+      - name: "Linear equations"
+        units:
+          - {id: u-g9-100, number: 371, name: "Intro to linear equations"}
+          - {id: u-g9-05, number: 372, name: "Slope-intercept form of linear equations"}
+          - {id: u-g9-06, number: 373, name: "Graphs in slope-intercept form"}
+          - {id: u-g9-07, number: 374, name: "Standard form of linear equations"}
+          - {id: u-g9-08, number: 375, name: "Intersection point"}
+          - {id: u-g9-09, number: 376, name: "Solve by examination"}
+      - name: "Inequalities"
+        units:
+          - {id: u-g9-101, number: 377, name: "Intro to inequalities"}
+          - {id: u-g9-10, number: 378, name: "Create one-variable inequalities"}
+          - {id: u-g9-11, number: 379, name: "Solve one-variable inequalities"}
+          - {id: u-g9-12, number: 380, name: "Compound 'or' inequalities"}
+          - {id: u-g9-13, number: 381, name: "Compound 'and' inequalities"}
+          - {id: u-g9-14, number: 382, name: "Exclusive two-variable linear inequalities"}
+          - {id: u-g9-15, number: 383, name: "Inclusive two-variable linear inequalities"}
+          - {id: u-g9-16, number: 384, name: "Systems of linear inequalities"}
+      - name: "Functions"
+        units:
+          - {id: u-g9-102, number: 385, name: "Intro to functions"}
+          - {id: u-g9-17, number: 386, name: "Inputs and outputs"}
+          - {id: u-g9-18, number: 387, name: "Graphs of functions"}
+          - {id: u-g9-19, number: 388, name: "Tables of functions"}
+          - {id: u-g9-20, number: 389, name: "Vertical intercept of functions"}
+          - {id: u-g9-21, number: 390, name: "Horizontal intercept of functions"}
+          - {id: u-g9-22, number: 391, name: "Rate of change"}
+          - {id: u-g9-23, number: 392, name: "Average rate of change"}
+          - {id: u-g9-24, number: 393, name: "Linear functions"}
+          - {id: u-g9-25, number: 394, name: "Domain of a function"}
+          - {id: u-g9-26, number: 395, name: "Range of a function"}
+      - name: "Piecewise functions"
+        units:
+          - {id: u-g9-103, number: 396, name: "Intro to piecewise functions"}
+          - {id: u-g9-27, number: 397, name: "Graphs of piecewise functions"}
+          - {id: u-g9-28, number: 398, name: "Equations of piecewise functions"}
+          - {id: u-g9-29, number: 399, name: "Average rate of change of piecewise functions"}
+          - {id: u-g9-30, number: 400, name: "Step functions"}
+          - {id: u-g9-31, number: 401, name: "Absolute value functions"}
+          - {id: u-g9-32, number: 402, name: "Symmetry of absolute value functions"}
+      - name: "Inverse functions"
+        units:
+          - {id: u-g9-104, number: 403, name: "Intro to inverse functions"}
+          - {id: u-g9-33, number: 404, name: "Graphs of inverse functions"}
+          - {id: u-g9-34, number: 405, name: "Equations of inverse functions"}
+          - {id: u-g9-35, number: 406, name: "Graphs of inverse linear functions"}
+          - {id: u-g9-36, number: 407, name: "Equations of inverse linear functions"}
+      - name: "Exponents and radicals"
+        units:
+          - {id: u-g9-105, number: 408, name: "Intro to exponents and radicals"}
+          - {id: u-g9-37, number: 409, name: "Product rule"}
+          - {id: u-g9-38, number: 410, name: "Quotient rule"}
+          - {id: u-g9-39, number: 411, name: "Negative exponents"}
+          - {id: u-g9-40, number: 412, name: "Power of 0"}
+          - {id: u-g9-41, number: 413, name: "Power of power rule"}
+          - {id: u-g9-42, number: 414, name: "Radicals and exponents"}
+          - {id: u-g9-43, number: 415, name: "Simplify radicals"}
+          - {id: u-g9-44, number: 416, name: "Product property for radicals"}
+          - {id: u-g9-45, number: 417, name: "Quotient property for radicals"}
+          - {id: u-g9-46, number: 418, name: "Add radicals"}
+          - {id: u-g9-47, number: 419, name: "Subtract radicals"}
+          - {id: u-g9-48, number: 420, name: "Add different radicands"}
+          - {id: u-g9-49, number: 421, name: "Subtract different radicands"}
+      - name: "Polynomials"
+        units:
+          - {id: u-g9-106, number: 422, name: "Intro to polynomials"}
+          - {id: u-g9-50, number: 423, name: "Add and subtract polynomials"}
+          - {id: u-g9-51, number: 424, name: "Multiply polynomials"}
+          - {id: u-g9-52, number: 425, name: "Distribute quadratic expressions"}
+          - {id: u-g9-53, number: 426, name: "Factor quadratic expressions"}
+          - {id: u-g9-54, number: 427, name: "Factor with a leading coefficient"}
+      - name: "Quadratic functions"
+        units:
+          - {id: u-g9-107, number: 428, name: "Intro to quadratic functions"}
+          - {id: u-g9-55, number: 429, name: "Linear versus quadratic"}
+          - {id: u-g9-56, number: 430, name: "Tables of quadratic functions"}
+          - {id: u-g9-57, number: 431, name: "Graphs of quadratic functions"}
+          - {id: u-g9-58, number: 432, name: "Equations of quadratic functions"}
+          - {id: u-g9-59, number: 433, name: "Zeros of quadratic functions"}
+          - {id: u-g9-60, number: 434, name: "Factored form"}
+          - {id: u-g9-61, number: 435, name: "Vertex"}
+          - {id: u-g9-62, number: 436, name: "Vertex form"}
+          - {id: u-g9-63, number: 437, name: "Linear-quadratic"}
+          - {id: u-g9-64, number: 438, name: "Quadratic-quadratic"}
+      - name: "Sequences"
+        units:
+          - {id: u-g9-108, number: 439, name: "Intro to sequences"}
+          - {id: u-g9-65, number: 440, name: "Arithmetic sequences"}
+          - {id: u-g9-66, number: 441, name: "Arithmetic versus geometric"}
+          - {id: u-g9-67, number: 442, name: "Recursive formulas"}
+          - {id: u-g9-68, number: 443, name: "Explicit formulas"}
+      - name: "Exponential functions"
+        units:
+          - {id: u-g9-109, number: 444, name: "Intro to exponential functions"}
+          - {id: u-g9-69, number: 445, name: "Linear, quadratic, and exponential"}
+          - {id: u-g9-70, number: 446, name: "Exponential function tables"}
+          - {id: u-g9-71, number: 447, name: "Exponential function graphs"}
+          - {id: u-g9-72, number: 448, name: "Exponential function equations"}
+          - {id: u-g9-73, number: 449, name: "Exponential growth functions"}
+          - {id: u-g9-74, number: 450, name: "Exponential decay functions"}
+      - name: "Function transformations"
+        units:
+          - {id: u-g9-110, number: 451, name: "Intro to function transformations"}
+          - {id: u-g9-75, number: 452, name: "Vertical translations"}
+          - {id: u-g9-76, number: 453, name: "Horizontal translations"}
+          - {id: u-g9-77, number: 454, name: "Vertical stretches"}
+          - {id: u-g9-78, number: 455, name: "Vertical compressions"}
+          - {id: u-g9-79, number: 456, name: "Horizontal stretches"}
+          - {id: u-g9-80, number: 457, name: "Horizontal compressions"}
+      - name: "Scatter plots"
+        units:
+          - {id: u-g9-111, number: 458, name: "Intro to scatter plots"}
+          - {id: u-g9-81, number: 459, name: "Scatter plots"}
+          - {id: u-g9-82, number: 460, name: "Correlation"}
+          - {id: u-g9-83, number: 461, name: "Linear models"}
+          - {id: u-g9-84, number: 462, name: "Residuals"}
+          - {id: u-g9-85, number: 463, name: "Two-way tables"}
+          - {id: u-g9-86, number: 464, name: "Relative frequencies"}
+      - name: "Statistics"
+        units:
+          - {id: u-g9-112, number: 465, name: "Intro to statistics"}
+          - {id: u-g9-87, number: 466, name: "Dot plots"}
+          - {id: u-g9-88, number: 467, name: "Histograms"}
+          - {id: u-g9-89, number: 468, name: "Mean"}
+          - {id: u-g9-90, number: 469, name: "Median"}
+          - {id: u-g9-91, number: 470, name: "Box plots"}
+          - {id: u-g9-92, number: 471, name: "Quartile 1"}
+          - {id: u-g9-93, number: 472, name: "Quartile 3"}
+          - {id: u-g9-94, number: 473, name: "Interquartile range"}
+          - {id: u-g9-95, number: 474, name: "Symmetrical data"}
+          - {id: u-g9-96, number: 475, name: "Right-skewed data"}
+          - {id: u-g9-97, number: 476, name: "Left-skewed data"}
+          - {id: u-g9-98, number: 477, name: "Outliers"}
+
+  - grade: 10
+    unit_count: 76
+    groups:
+      - name: "Geometric relationships"
+        units:
+          - {id: u-g10-01, number: 478, name: "Geometric relationships"}
+      - name: "Transformations"
+        units:
+          - {id: u-g10-71, number: 479, name: "Intro to transformations"}
+          - {id: u-g10-02, number: 480, name: "Define translations"}
+          - {id: u-g10-03, number: 481, name: "Perform translations"}
+          - {id: u-g10-04, number: 482, name: "Define reflections"}
+          - {id: u-g10-05, number: 483, name: "Reflect figures"}
+          - {id: u-g10-06, number: 484, name: "Define rotations"}
+          - {id: u-g10-07, number: 485, name: "90-degree counterclockwise rotations"}
+          - {id: u-g10-08, number: 486, name: "90-degree clockwise rotations"}
+          - {id: u-g10-09, number: 487, name: "180-degree rotations"}
+          - {id: u-g10-10, number: 488, name: "Reflectional symmetry"}
+          - {id: u-g10-11, number: 489, name: "Rotational symmetry"}
+          - {id: u-g10-12, number: 490, name: "Define congruence"}
+          - {id: u-g10-13, number: 491, name: "Congruent triangles"}
+          - {id: u-g10-14, number: 492, name: "Define dilations"}
+          - {id: u-g10-15, number: 493, name: "Dilate segments and figures"}
+          - {id: u-g10-16, number: 494, name: "Define similarity"}
+      - name: "Triangles"
+        units:
+          - {id: u-g10-72, number: 495, name: "Intro to triangles"}
+          - {id: u-g10-17, number: 496, name: "Proportional relationships in similar triangles"}
+          - {id: u-g10-18, number: 497, name: "Triangle proportionality theorem"}
+          - {id: u-g10-19, number: 498, name: "Altitude of right triangles"}
+          - {id: u-g10-20, number: 499, name: "Pythagorean theorem"}
+          - {id: u-g10-21, number: 500, name: "Converse of the Pythagorean theorem for acute triangles"}
+          - {id: u-g10-22, number: 501, name: "Converse of the Pythagorean theorem for obtuse triangles"}
+      - name: "Trig ratios"
+        units:
+          - {id: u-g10-73, number: 502, name: "Intro to trig ratios"}
+          - {id: u-g10-23, number: 503, name: "Intro to the sine ratio"}
+          - {id: u-g10-24, number: 504, name: "Sine of 30"}
+          - {id: u-g10-25, number: 505, name: "Sine of 60"}
+          - {id: u-g10-26, number: 506, name: "Sine of 45"}
+          - {id: u-g10-27, number: 507, name: "Intro to the cosine ratio"}
+          - {id: u-g10-28, number: 508, name: "Cosine of 60"}
+          - {id: u-g10-29, number: 509, name: "Cosine of 30"}
+          - {id: u-g10-30, number: 510, name: "Cosine of 45"}
+          - {id: u-g10-31, number: 511, name: "Intro to the tangent ratio"}
+          - {id: u-g10-32, number: 512, name: "Tangent of 45"}
+          - {id: u-g10-33, number: 513, name: "Tangent of 30"}
+          - {id: u-g10-34, number: 514, name: "Tangent of 60"}
+          - {id: u-g10-35, number: 515, name: "Connect sine and cosine"}
+          - {id: u-g10-36, number: 516, name: "Connect sine, cosine, and tangent"}
+          - {id: u-g10-37, number: 517, name: "Law of sines"}
+          - {id: u-g10-38, number: 518, name: "Law of cosines"}
+          - {id: u-g10-39, number: 519, name: "Triangle area using sine"}
+      - name: "Coordinate grid"
+        units:
+          - {id: u-g10-74, number: 520, name: "Intro to coordinate grid"}
+          - {id: u-g10-40, number: 521, name: "Translations as functions"}
+          - {id: u-g10-41, number: 522, name: "Reflections across the x-axis as functions"}
+          - {id: u-g10-42, number: 523, name: "Reflections across the y-axis as functions"}
+          - {id: u-g10-43, number: 524, name: "Reflections across y=x as functions"}
+          - {id: u-g10-44, number: 525, name: "Dilations as functions"}
+          - {id: u-g10-45, number: 526, name: "Lines in point-slope form"}
+          - {id: u-g10-46, number: 527, name: "Lines in different forms"}
+          - {id: u-g10-47, number: 528, name: "Circles on the plane"}
+          - {id: u-g10-48, number: 529, name: "Focus of parabolas"}
+          - {id: u-g10-49, number: 530, name: "Segment addition postulate"}
+          - {id: u-g10-50, number: 531, name: "Line segment midpoint"}
+          - {id: u-g10-51, number: 532, name: "Distance formula"}
+          - {id: u-g10-52, number: 533, name: "Partition a line segment"}
+      - name: "Probability"
+        units:
+          - {id: u-g10-75, number: 534, name: "Intro to probability"}
+          - {id: u-g10-53, number: 535, name: "Probability of simple events"}
+          - {id: u-g10-54, number: 536, name: "Probability of compound events"}
+          - {id: u-g10-55, number: 537, name: "Addition rule"}
+          - {id: u-g10-56, number: 538, name: "Independent events"}
+          - {id: u-g10-57, number: 539, name: "Conditional probability"}
+          - {id: u-g10-58, number: 540, name: "Probability in two-way tables"}
+          - {id: u-g10-59, number: 541, name: "Dependent events"}
+          - {id: u-g10-60, number: 542, name: "Multiplication rule"}
+          - {id: u-g10-61, number: 543, name: "Factorials"}
+          - {id: u-g10-62, number: 544, name: "Permutations"}
+          - {id: u-g10-63, number: 545, name: "Combinations"}
+      - name: "Volume"
+        units:
+          - {id: u-g10-76, number: 546, name: "Intro to volume"}
+          - {id: u-g10-64, number: 547, name: "Rectangular prism volume"}
+          - {id: u-g10-65, number: 548, name: "Triangular prism volume"}
+          - {id: u-g10-66, number: 549, name: "Pyramid volume"}
+          - {id: u-g10-67, number: 550, name: "Cylinder volume"}
+          - {id: u-g10-68, number: 551, name: "Cylinder surface area"}
+          - {id: u-g10-69, number: 552, name: "Cone volume"}
+          - {id: u-g10-70, number: 553, name: "Sphere volume"}
+
+  - grade: 11
+    unit_count: 92
+    groups:
+      - name: "Algebra and graphs"
+        units:
+          - {id: u-g11-01, number: 554, name: "Algebra and graphs"}
+      - name: "Functions"
+        units:
+          - {id: u-g11-85, number: 555, name: "Intro to functions"}
+          - {id: u-g11-02, number: 556, name: "Function families"}
+          - {id: u-g11-03, number: 557, name: "Compare function graphs"}
+          - {id: u-g11-04, number: 558, name: "Graphs of piecewise functions"}
+          - {id: u-g11-05, number: 559, name: "Equations of piecewise functions"}
+          - {id: u-g11-06, number: 560, name: "Average rate of change of piecewise functions"}
+          - {id: u-g11-07, number: 561, name: "Step functions"}
+          - {id: u-g11-08, number: 562, name: "Absolute value functions"}
+          - {id: u-g11-09, number: 563, name: "Transform absolute value functions"}
+      - name: "Polynomial functions"
+        units:
+          - {id: u-g11-86, number: 564, name: "Intro to polynomial functions"}
+          - {id: u-g11-10, number: 565, name: "Add and subtract polynomials"}
+          - {id: u-g11-11, number: 566, name: "Multiply polynomials"}
+          - {id: u-g11-12, number: 567, name: "Intro to polynomial functions"}
+          - {id: u-g11-13, number: 568, name: "Relative maxima and minima of polynomial functions"}
+          - {id: u-g11-14, number: 569, name: "Zeros of polynomial functions"}
+          - {id: u-g11-15, number: 570, name: "Multiplicity of polynomial functions"}
+          - {id: u-g11-16, number: 571, name: "End behavior of odd polynomial functions"}
+          - {id: u-g11-17, number: 572, name: "End behavior of even polynomial functions"}
+      - name: "Imaginary numbers"
+        units:
+          - {id: u-g11-87, number: 573, name: "Intro to imaginary numbers"}
+          - {id: u-g11-18, number: 574, name: "The imaginary number, i"}
+          - {id: u-g11-19, number: 575, name: "Square roots of negative numbers"}
+          - {id: u-g11-20, number: 576, name: "Patterns of exponentiating i"}
+          - {id: u-g11-21, number: 577, name: "Multiply complex numbers"}
+          - {id: u-g11-22, number: 578, name: "Complex roots"}
+          - {id: u-g11-23, number: 579, name: "Complex conjugates"}
+      - name: "Rational functions"
+        units:
+          - {id: u-g11-88, number: 580, name: "Intro to rational functions"}
+          - {id: u-g11-24, number: 581, name: "Intro to rational functions"}
+          - {id: u-g11-25, number: 582, name: "Y-intercept of rational functions"}
+          - {id: u-g11-26, number: 583, name: "X-intercepts of rational functions"}
+          - {id: u-g11-27, number: 584, name: "Vertical asymptotes of rational functions"}
+          - {id: u-g11-28, number: 585, name: "Rewrite rational functions"}
+          - {id: u-g11-29, number: 586, name: "End behavior approaching a horizontal line"}
+          - {id: u-g11-30, number: 587, name: "End behavior approaching y=0"}
+          - {id: u-g11-31, number: 588, name: "End behavior approaching slant asymptotes"}
+          - {id: u-g11-32, number: 589, name: "Add and subtract rational expressions"}
+          - {id: u-g11-33, number: 590, name: "Multiply rational expressions"}
+          - {id: u-g11-34, number: 591, name: "Divide rational expressions"}
+          - {id: u-g11-35, number: 592, name: "Solve rational equations"}
+          - {id: u-g11-36, number: 593, name: "Solve rational equations with extraneous solutions"}
+      - name: "Exponential functions"
+        units:
+          - {id: u-g11-89, number: 594, name: "Intro to exponential functions"}
+          - {id: u-g11-37, number: 595, name: "Compare rate of change"}
+          - {id: u-g11-38, number: 596, name: "Exponential function tables"}
+          - {id: u-g11-39, number: 597, name: "Exponential function graphs"}
+          - {id: u-g11-40, number: 598, name: "Exponential function equations"}
+          - {id: u-g11-41, number: 599, name: "Exponential growth"}
+          - {id: u-g11-42, number: 600, name: "Exponential decay"}
+          - {id: u-g11-43, number: 601, name: "Arithmetic and geometric sequences"}
+          - {id: u-g11-44, number: 602, name: "Explicit formulas for geometric sequences"}
+          - {id: u-g11-45, number: 603, name: "Recursive formulas for geometric sequences"}
+          - {id: u-g11-46, number: 604, name: "Partial sums of geometric series"}
+          - {id: u-g11-47, number: 605, name: "Sum formula for geometric series"}
+          - {id: u-g11-48, number: 606, name: "Intro to the natural base"}
+          - {id: u-g11-49, number: 607, name: "Continuous growth models"}
+      - name: "Logarithmic functions"
+        units:
+          - {id: u-g11-90, number: 608, name: "Intro to logarithmic functions"}
+          - {id: u-g11-50, number: 609, name: "Intro to logarithms"}
+          - {id: u-g11-51, number: 610, name: "Logarithm value"}
+          - {id: u-g11-52, number: 611, name: "Product rule"}
+          - {id: u-g11-53, number: 612, name: "Quotient rule"}
+          - {id: u-g11-54, number: 613, name: "Power rule"}
+          - {id: u-g11-55, number: 614, name: "Change of base formula"}
+          - {id: u-g11-56, number: 615, name: "Intro to logarithmic functions"}
+          - {id: u-g11-57, number: 616, name: "Logarithmic functions in base 10"}
+          - {id: u-g11-58, number: 617, name: "Logarithmic functions in base 2"}
+          - {id: u-g11-59, number: 618, name: "Logarithmic function graphs"}
+          - {id: u-g11-60, number: 619, name: "Logarithmic function intercepts"}
+          - {id: u-g11-61, number: 620, name: "The natural logarithm"}
+          - {id: u-g11-62, number: 621, name: "Natural logarithm graphs"}
+          - {id: u-g11-63, number: 622, name: "Solve exponential equations using logarithms"}
+          - {id: u-g11-64, number: 623, name: "Solve base e equations using logarithms"}
+      - name: "Function transformations"
+        units:
+          - {id: u-g11-91, number: 624, name: "Intro to function transformations"}
+          - {id: u-g11-65, number: 625, name: "Inverse function equations"}
+          - {id: u-g11-66, number: 626, name: "Inverse function graphs"}
+          - {id: u-g11-67, number: 627, name: "Combine functions"}
+          - {id: u-g11-68, number: 628, name: "Function composition"}
+          - {id: u-g11-69, number: 629, name: "Vertical translations"}
+          - {id: u-g11-70, number: 630, name: "Horizontal translations"}
+          - {id: u-g11-71, number: 631, name: "X-axis function reflections"}
+          - {id: u-g11-72, number: 632, name: "Y-axis function reflections"}
+          - {id: u-g11-73, number: 633, name: "Vertical stretches"}
+          - {id: u-g11-74, number: 634, name: "Vertical compressions"}
+          - {id: u-g11-75, number: 635, name: "Horizontal stretches"}
+          - {id: u-g11-76, number: 636, name: "Horizontal compressions"}
+      - name: "Trig functions"
+        units:
+          - {id: u-g11-92, number: 637, name: "Intro to trig functions"}
+          - {id: u-g11-77, number: 638, name: "Intro to the sine function"}
+          - {id: u-g11-78, number: 639, name: "Period of sine functions"}
+          - {id: u-g11-79, number: 640, name: "Intro to the cosine function"}
+          - {id: u-g11-80, number: 641, name: "Period of cosine functions"}
+          - {id: u-g11-81, number: 642, name: "Midline of sine and cosine functions"}
+          - {id: u-g11-82, number: 643, name: "Amplitude of sine and cosine functions"}
+          - {id: u-g11-83, number: 644, name: "Intro to the tangent function"}
+          - {id: u-g11-84, number: 645, name: "Period of tangent functions"}
+
+  - grade: 12
+    unit_count: 76
+    groups:
+      - name: "Algebra and functions"
+        units:
+          - {id: u-g12-01, number: 646, name: "Algebra and functions"}
+      - name: "Polynomial functions"
+        units:
+          - {id: u-g12-70, number: 647, name: "Intro to polynomial functions"}
+          - {id: u-g12-02, number: 648, name: "Polynomial function graphs"}
+          - {id: u-g12-03, number: 649, name: "Roots of polynomial functions"}
+          - {id: u-g12-04, number: 650, name: "Rational root theorem"}
+          - {id: u-g12-05, number: 651, name: "Polynomial function equations from graphs"}
+          - {id: u-g12-06, number: 652, name: "Vieta's formula for quadratic polynomials"}
+          - {id: u-g12-07, number: 653, name: "Vieta's formula for cubic polynomials"}
+      - name: "Rational functions"
+        units:
+          - {id: u-g12-71, number: 654, name: "Intro to rational functions"}
+          - {id: u-g12-08, number: 655, name: "Zeros of rational functions"}
+          - {id: u-g12-09, number: 656, name: "Vertical asymptotes of rational functions"}
+          - {id: u-g12-10, number: 657, name: "Horizontal asymptotes of rational functions"}
+          - {id: u-g12-11, number: 658, name: "Holes in rational functions"}
+          - {id: u-g12-12, number: 659, name: "Slant asymptotes of rational functions"}
+      - name: "Function equations"
+        units:
+          - {id: u-g12-72, number: 660, name: "Intro to function equations"}
+          - {id: u-g12-13, number: 661, name: "Function composition"}
+          - {id: u-g12-14, number: 662, name: "Inverse functions"}
+          - {id: u-g12-15, number: 663, name: "Properties of logarithms"}
+          - {id: u-g12-16, number: 664, name: "Undo exponentials"}
+          - {id: u-g12-17, number: 665, name: "Domain and range"}
+          - {id: u-g12-18, number: 666, name: "Graphing inverses"}
+      - name: "Trig functions"
+        units:
+          - {id: u-g12-73, number: 667, name: "Intro to trig functions"}
+          - {id: u-g12-19, number: 668, name: "Period of sinusoidal functions"}
+          - {id: u-g12-20, number: 669, name: "Midline of sinusoidal functions"}
+          - {id: u-g12-21, number: 670, name: "Amplitude of sinusoidal functions"}
+          - {id: u-g12-22, number: 671, name: "Phase shift of sinusoidal functions"}
+          - {id: u-g12-23, number: 672, name: "Relate sine and cosine"}
+      - name: "Vectors and matrices"
+        units:
+          - {id: u-g12-74, number: 673, name: "Intro to vectors and matrices"}
+          - {id: u-g12-24, number: 674, name: "Seeing vectors"}
+          - {id: u-g12-25, number: 675, name: "Representing vectors"}
+          - {id: u-g12-26, number: 676, name: "Component vectors"}
+          - {id: u-g12-27, number: 677, name: "Magnitude and direction"}
+          - {id: u-g12-28, number: 678, name: "Add vectors"}
+          - {id: u-g12-29, number: 679, name: "Subtract vectors"}
+          - {id: u-g12-30, number: 680, name: "Scale vectors"}
+          - {id: u-g12-31, number: 681, name: "Unit vectors"}
+          - {id: u-g12-32, number: 682, name: "Calculate dot product"}
+          - {id: u-g12-33, number: 683, name: "Orthogonality"}
+          - {id: u-g12-34, number: 684, name: "Intro to matrices"}
+          - {id: u-g12-35, number: 685, name: "Size of a matrix"}
+          - {id: u-g12-36, number: 686, name: "Add and subtract matrices"}
+          - {id: u-g12-37, number: 687, name: "Scale matrices"}
+          - {id: u-g12-38, number: 688, name: "Basis vectors"}
+          - {id: u-g12-39, number: 689, name: "Transform basis vectors"}
+          - {id: u-g12-40, number: 690, name: "Matrices as transformations"}
+          - {id: u-g12-41, number: 691, name: "Matrices transform vectors"}
+      - name: "Derivatives"
+        units:
+          - {id: u-g12-75, number: 692, name: "Intro to derivatives"}
+          - {id: u-g12-42, number: 693, name: "Concept of a limit"}
+          - {id: u-g12-43, number: 694, name: "Calculate limits with graphs"}
+          - {id: u-g12-44, number: 695, name: "Calculate limits with equations"}
+          - {id: u-g12-45, number: 696, name: "Infinite limits and asymptotes"}
+          - {id: u-g12-46, number: 697, name: "Definition of continuity"}
+          - {id: u-g12-47, number: 698, name: "Examples of discontinuity"}
+          - {id: u-g12-48, number: 699, name: "Intermediate value theorem"}
+          - {id: u-g12-49, number: 700, name: "Secant lines"}
+          - {id: u-g12-50, number: 701, name: "Derivative as the instantaneous rate of change"}
+          - {id: u-g12-51, number: 702, name: "Limit definition of the derivative"}
+          - {id: u-g12-52, number: 703, name: "Differentiability"}
+          - {id: u-g12-53, number: 704, name: "Derivatives of linear terms"}
+          - {id: u-g12-54, number: 705, name: "Derivatives of quadratic terms"}
+          - {id: u-g12-55, number: 706, name: "Power rule for derivatives"}
+          - {id: u-g12-56, number: 707, name: "Sum rule for derivatives"}
+          - {id: u-g12-57, number: 708, name: "Derivatives of trigonometric functions"}
+          - {id: u-g12-58, number: 709, name: "Derivatives of exponential functions"}
+          - {id: u-g12-59, number: 710, name: "Derivatives of logarithmic functions"}
+          - {id: u-g12-60, number: 711, name: "The product rule"}
+          - {id: u-g12-61, number: 712, name: "The quotient rule"}
+          - {id: u-g12-62, number: 713, name: "The chain rule"}
+          - {id: u-g12-63, number: 714, name: "Using the chain rule"}
+      - name: "Integrals"
+        units:
+          - {id: u-g12-76, number: 715, name: "Intro to integrals"}
+          - {id: u-g12-64, number: 716, name: "Left Riemann sums"}
+          - {id: u-g12-65, number: 717, name: "Right Riemann sums"}
+          - {id: u-g12-66, number: 718, name: "Derivative as an operation"}
+          - {id: u-g12-67, number: 719, name: "Antiderivatives"}
+          - {id: u-g12-68, number: 720, name: "Indefinite integral"}
+          - {id: u-g12-69, number: 721, name: "Common antiderivatives"}
+
+topics:
+
+  - id: arithmetic-1
+    name: "Arithmetic 1"
+    unit_count: 17
+    units:
+      - {id: u-ta1-01, number: 1, name: "Follow patterns"}
+      - {id: u-ta1-02, number: 2, name: "Add, subtract, and multiply"}
+      - {id: u-ta1-03, number: 3, name: "Intro to division"}
+      - {id: u-ta1-04, number: 4, name: "Add and subtract"}
+      - {id: u-ta1-06, number: 5, name: "Multiply"}
+      - {id: u-ta1-08, number: 6, name: "Divide"}
+      - {id: u-ta1-09, number: 7, name: "Create fractions"}
+      - {id: u-ta1-10, number: 8, name: "Compare fractions"}
+      - {id: u-ta1-11, number: 9, name: "Rounding"}
+      - {id: u-ta1-12, number: 10, name: "Decimals"}
+      - {id: u-ta1-13, number: 11, name: "Fraction operations"}
+      - {id: u-ta1-14, number: 12, name: "Negatives"}
+      - {id: u-ta1-15, number: 13, name: "Compare ratios"}
+      - {id: u-ta1-16, number: 14, name: "Factors"}
+      - {id: u-ta1-17, number: 15, name: "Factors and multiples"}
+      - {id: u-ta1-18, number: 16, name: "Greatest common factor with fractions"}
+      - {id: u-ta1-19, number: 17, name: "Place value"}
+
+  - id: arithmetic-2
+    name: "Arithmetic 2"
+    unit_count: 18
+    units:
+      - {id: u-ta2-01, number: 1, name: "Find connections"}
+      - {id: u-ta2-02, number: 2, name: "Build number sense"}
+      - {id: u-ta2-18, number: 3, name: "Exponents and fractions"}
+      - {id: u-ta2-03, number: 4, name: "Exponents"}
+      - {id: u-ta2-04, number: 5, name: "Find equivalent ratios and fractions"}
+      - {id: u-ta2-05, number: 6, name: "Part-to-whole ratios"}
+      - {id: u-ta2-06, number: 7, name: "Fractions, decimals, and percents"}
+      - {id: u-ta2-07, number: 8, name: "Round and compare numbers"}
+      - {id: u-ta2-08, number: 9, name: "Exponent operations"}
+      - {id: u-ta2-09, number: 10, name: "Exponents and place value"}
+      - {id: u-ta2-10, number: 11, name: "Negative number operations"}
+      - {id: u-ta2-11, number: 12, name: "Negative and positive decimals"}
+      - {id: u-ta2-12, number: 13, name: "Magnitude"}
+      - {id: u-ta2-13, number: 14, name: "Compare decimals"}
+      - {id: u-ta2-14, number: 15, name: "Rational numbers"}
+      - {id: u-ta2-15, number: 16, name: "Rational number operations"}
+      - {id: u-ta2-16, number: 17, name: "Round decimals"}
+      - {id: u-ta2-17, number: 18, name: "Round fractions and decimals"}
+
+  - id: geometry
+    name: "Geometry"
+    unit_count: 26
+    units:
+      - {id: u-tgeo-02, number: 1, name: "Polygon area"}
+      - {id: u-tgeo-05, number: 2, name: "Rectangular surface area"}
+      - {id: u-tgeo-06, number: 3, name: "Volume"}
+      - {id: u-tgeo-07, number: 4, name: "Cylinders"}
+      - {id: u-tgeo-08, number: 5, name: "Cones and spheres"}
+      - {id: u-tgeo-09, number: 6, name: "Coordinate grid"}
+      - {id: u-tgeo-11, number: 7, name: "Absolute value and distance"}
+      - {id: u-tgeo-12, number: 8, name: "Circles"}
+      - {id: u-tgeo-13, number: 9, name: "Angle relationships"}
+      - {id: u-tgeo-14, number: 10, name: "Angles with parallel lines"}
+      - {id: u-tgeo-15, number: 11, name: "Translations"}
+      - {id: u-tgeo-16, number: 12, name: "Reflections"}
+      - {id: u-tgeo-17, number: 13, name: "Rotations"}
+      - {id: u-tgeo-18, number: 14, name: "Congruence"}
+      - {id: u-tgeo-19, number: 15, name: "Dilations and similarity"}
+      - {id: u-tgeo-20, number: 16, name: "Symmetry"}
+      - {id: u-tgeo-21, number: 17, name: "Triangles"}
+      - {id: u-tgeo-22, number: 18, name: "Similar triangles and angles"}
+      - {id: u-tgeo-23, number: 19, name: "The Pythagorean theorem"}
+      - {id: u-tgeo-24, number: 20, name: "Sine ratio"}
+      - {id: u-tgeo-25, number: 21, name: "Cosine ratio"}
+      - {id: u-tgeo-26, number: 22, name: "Tangent ratio"}
+      - {id: u-tgeo-27, number: 23, name: "Sine function"}
+      - {id: u-tgeo-28, number: 24, name: "Cosine function"}
+      - {id: u-tgeo-29, number: 25, name: "Tangent function"}
+      - {id: u-tgeo-30, number: 26, name: "Graph sine and cosine"}
+
+  - id: algebra
+    name: "Algebra"
+    unit_count: 23
+    units:
+      - {id: u-talg-01, number: 1, name: "Operations in equations"}
+      - {id: u-talg-02, number: 2, name: "Algebraic equations"}
+      - {id: u-talg-03, number: 3, name: "Equations using all operations"}
+      - {id: u-talg-04, number: 4, name: "Equations with coefficients"}
+      - {id: u-talg-05, number: 5, name: "Equations with fractions and decimals"}
+      - {id: u-talg-06, number: 6, name: "Distributive property and equivalency"}
+      - {id: u-talg-07, number: 7, name: "One-variable equations"}
+      - {id: u-talg-08, number: 8, name: "Rewrite and evaluate expressions"}
+      - {id: u-talg-09, number: 9, name: "Two-step equations"}
+      - {id: u-talg-10, number: 10, name: "Solve linear equations"}
+      - {id: u-talg-11, number: 11, name: "Number of solutions"}
+      - {id: u-talg-12, number: 12, name: "Inequalities"}
+      - {id: u-talg-13, number: 13, name: "Two-step inequalities"}
+      - {id: u-talg-14, number: 14, name: "Rewrite polynomial expressions"}
+      - {id: u-talg-15, number: 15, name: "Factor quadratic expressions"}
+      - {id: u-talg-16, number: 16, name: "Radical equations"}
+      - {id: u-talg-17, number: 17, name: "Geometric sequences"}
+      - {id: u-talg-18, number: 18, name: "Logarithms"}
+      - {id: u-talg-19, number: 19, name: "Product and quotient rules"}
+      - {id: u-talg-20, number: 20, name: "Properties of logarithms"}
+      - {id: u-talg-21, number: 21, name: "Solve logarithmic and exponential equations"}
+      - {id: u-talg-22, number: 22, name: "Rational expression arithmetic"}
+      - {id: u-talg-23, number: 23, name: "Rational equations"}
+
+  - id: algebraic-graphing
+    name: "Algebraic Graphing"
+    unit_count: 37
+    units:
+      - {id: u-tagr-01, number: 1, name: "Graphing relationships"}
+      - {id: u-tagr-02, number: 2, name: "Graphs of proportional relationships"}
+      - {id: u-tagr-03, number: 3, name: "Slope"}
+      - {id: u-tagr-04, number: 4, name: "Slope-intercept lines"}
+      - {id: u-tagr-05, number: 5, name: "Slope of lines"}
+      - {id: u-tagr-06, number: 6, name: "Intro to functions"}
+      - {id: u-tagr-07, number: 7, name: "Rate of change"}
+      - {id: u-tagr-37, number: 8, name: "Linear functions"}
+      - {id: u-tagr-08, number: 9, name: "Function notation"}
+      - {id: u-tagr-09, number: 10, name: "Piecewise-defined functions"}
+      - {id: u-tagr-10, number: 11, name: "Step and absolute value functions"}
+      - {id: u-tagr-11, number: 12, name: "Intro to quadratic functions"}
+      - {id: u-tagr-12, number: 13, name: "Quadratic graphs and equations"}
+      - {id: u-tagr-13, number: 14, name: "Factored form of quadratics"}
+      - {id: u-tagr-14, number: 15, name: "Vertex form of quadratics"}
+      - {id: u-tagr-15, number: 16, name: "Intro to exponential functions"}
+      - {id: u-tagr-16, number: 17, name: "Exponential graphs and equations"}
+      - {id: u-tagr-17, number: 18, name: "Exponential rate of change"}
+      - {id: u-tagr-18, number: 19, name: "Exponential growth and decay"}
+      - {id: u-tagr-19, number: 20, name: "The natural base, e"}
+      - {id: u-tagr-20, number: 21, name: "Logarithmic functions"}
+      - {id: u-tagr-21, number: 22, name: "Logarithmic function graphs"}
+      - {id: u-tagr-22, number: 23, name: "Natural logarithmic function"}
+      - {id: u-tagr-23, number: 24, name: "Inverse linear functions"}
+      - {id: u-tagr-24, number: 25, name: "Function translations"}
+      - {id: u-tagr-25, number: 26, name: "Vertical function scaling"}
+      - {id: u-tagr-26, number: 27, name: "Horizontal function scaling"}
+      - {id: u-tagr-27, number: 28, name: "Reflections of functions"}
+      - {id: u-tagr-28, number: 29, name: "Two-variable linear inequalities"}
+      - {id: u-tagr-29, number: 30, name: "Systems of equations with quadratics"}
+      - {id: u-tagr-30, number: 31, name: "Polynomial function equations"}
+      - {id: u-tagr-31, number: 32, name: "Polynomial function graphs"}
+      - {id: u-tagr-32, number: 33, name: "Polynomial graphs and roots"}
+      - {id: u-tagr-33, number: 34, name: "Rational function equations and graphs"}
+      - {id: u-tagr-34, number: 35, name: "Rewrite and graph rational functions"}
+      - {id: u-tagr-35, number: 36, name: "Rational function asymptotes"}
+      - {id: u-tagr-36, number: 37, name: "Holes and slant asymptotes"}
+
+  - id: statistics
+    name: "Statistics"
+    unit_count: 17
+    units:
+      - {id: u-tsta-01, number: 1, name: "Visualize data"}
+      - {id: u-tsta-02, number: 2, name: "Measures of center"}
+      - {id: u-tsta-03, number: 3, name: "Variability in data"}
+      - {id: u-tsta-04, number: 4, name: "Median, IQR, and box plots"}
+      - {id: u-tsta-05, number: 5, name: "Data distributions"}
+      - {id: u-tsta-06, number: 6, name: "Box plots"}
+      - {id: u-tsta-07, number: 7, name: "Intro to probability"}
+      - {id: u-tsta-08, number: 8, name: "Probability models"}
+      - {id: u-tsta-09, number: 9, name: "Compound events"}
+      - {id: u-tsta-10, number: 10, name: "Probability events"}
+      - {id: u-tsta-11, number: 11, name: "Independent events"}
+      - {id: u-tsta-12, number: 12, name: "Dependent events"}
+      - {id: u-tsta-13, number: 13, name: "Intro to scatter plots"}
+      - {id: u-tsta-14, number: 14, name: "Scatter plots and trend lines"}
+      - {id: u-tsta-15, number: 15, name: "Linear models"}
+      - {id: u-tsta-16, number: 16, name: "Linear model fitness"}
+      - {id: u-tsta-17, number: 17, name: "Bivariate categorical data"}
+
+  - id: calculus
+    name: "Calculus"
+    unit_count: 10
+    units:
+      - {id: u-tcal-01, number: 1, name: "Limits"}
+      - {id: u-tcal-02, number: 2, name: "Continuity"}
+      - {id: u-tcal-03, number: 3, name: "Instantaneous rate of change"}
+      - {id: u-tcal-04, number: 4, name: "Definition of the derivative"}
+      - {id: u-tcal-05, number: 5, name: "Intro to derivative rules"}
+      - {id: u-tcal-06, number: 6, name: "Derivatives of more functions"}
+      - {id: u-tcal-07, number: 7, name: "Product and quotient rules"}
+      - {id: u-tcal-08, number: 8, name: "Chain rule"}
+      - {id: u-tcal-09, number: 9, name: "Intro to Riemann sums"}
+      - {id: u-tcal-10, number: 10, name: "Antiderivatives"}
+
+# Units the app no longer shows. Their ids stay reserved and must not be reused or referenced.
+retired:
+  - {id: u-g2-05, name: "Tell time", from: "Grade 2", last_seen: 2026-10-07}
+  - {id: u-g2-06, name: "Measure with rulers", from: "Grade 2", last_seen: 2026-10-07}
+  - {id: u-g3-12, name: "Intro to rounding", from: "Grade 3", last_seen: 2026-10-07}
+  - {id: u-g3-15, name: "Tell time on clocks", from: "Grade 3", last_seen: 2026-10-07}
+  - {id: u-g3-16, name: "Intro to area and perimeter", from: "Grade 3", last_seen: 2026-10-07}
+  - {id: u-g3-17, name: "Area and perimeter of rectangles", from: "Grade 3", last_seen: 2026-10-07}
+  - {id: u-g3-18, name: "Area and perimeter of shapes", from: "Grade 3", last_seen: 2026-10-07}
+  - {id: u-g4-45, name: "Unit conversions", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-46, name: "Time", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-47, name: "Area of rectangles", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-48, name: "Find unknown side lengths", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-49, name: "Parallel and perpendicular lines", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-50, name: "Intro to angles", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-51, name: "Angle measures", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-54, name: "Shapes with equivalent sides", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-55, name: "Shapes with parallel lines", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-g4-56, name: "Shapes with right angles", from: "Grade 4", last_seen: 2026-10-07}
+  - {id: u-ta1-05, name: "Add and subtract large numbers", from: "Arithmetic 1", last_seen: 2026-10-07}
+  - {id: u-ta1-07, name: "Multiplication properties", from: "Arithmetic 1", last_seen: 2026-10-07}
+  - {id: u-tgeo-01, name: "Visual relationships", from: "Geometry", last_seen: 2026-10-07}
+  - {id: u-tgeo-03, name: "Composite area and side lengths", from: "Geometry", last_seen: 2026-10-07}
+  - {id: u-tgeo-04, name: "Area and perimeter of polygons", from: "Geometry", last_seen: 2026-10-07}
+  - {id: u-tgeo-10, name: "Polygons on the coordinate grid", from: "Geometry", last_seen: 2026-10-07}
+  - {id: u-tmea-01, name: "Clocks and angles", from: "Measurement", last_seen: 2026-10-07}
+  - {id: u-tmea-02, name: "Measurement", from: "Measurement", last_seen: 2026-10-07}
+  - {id: u-tmea-03, name: "Rulers, angles, and time", from: "Measurement", last_seen: 2026-10-07}
+  - {id: u-tmea-04, name: "Area and perimeter", from: "Measurement", last_seen: 2026-10-07}
+  - {id: u-tmea-05, name: "Convert units", from: "Measurement", last_seen: 2026-10-07}
