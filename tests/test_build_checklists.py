@@ -77,6 +77,10 @@ class ChecklistTexTest(unittest.TestCase):
     source = render_chapter(self.book, self.course, self.mapping, "3")
     first = compile_tex(source, "chapter-3")
     self.assertEqual(first, compile_tex(source, "chapter-3"))
+    try:
+      import pypdf  # noqa: F401
+    except ImportError:
+      self.skipTest("pypdf not installed")
     text = pdf_text(first)
     self.assertIn("Chapter 3 Checklist", text)
     self.assertIn("Logistic growth models", text)

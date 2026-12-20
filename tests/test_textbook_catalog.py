@@ -43,6 +43,13 @@ class TextbookCatalogTest(unittest.TestCase):
   def test_validator_passes_on_real_data(self):
     self.assertEqual(validate_textbook(self.book), [])
 
+  def test_validator_rejects_ids_unsafe_in_file_names(self):
+    import dataclasses
+    bad = [dataclasses.replace(self.book.chapters[0], id="../x"), dataclasses.replace(self.book.chapters[-1], id="B/../..")]
+    errors = validate_textbook(dataclasses.replace(self.book, chapters=tuple(bad) + self.book.chapters[1:-1]))
+    self.assertIn("textbook: chapter id '../x' is not a chapter number", errors)
+    self.assertIn("textbook: appendix id 'B/../..' is not a capital letter", errors)
+
   def test_citation(self):
     self.assertIn("Precalculus with Limits", self.book.citation())
     self.assertIn("2nd ed.", self.book.citation())

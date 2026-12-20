@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import datetime as _dt
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -28,6 +29,10 @@ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".heic", ".bmp", ".t
 
 def validate_textbook(book: Textbook) -> list[str]:
   errors: list[str] = []
+  for ch in book.chapters:  # ids name output files such as chapter-<id>.tex
+    if not re.fullmatch(r"[A-Z]" if ch.is_appendix else r"[1-9][0-9]?", ch.id):
+      kind = "appendix" if ch.is_appendix else "chapter"
+      errors.append(f"textbook: {kind} id {ch.id!r} is not a {'capital letter' if ch.is_appendix else 'chapter number'}")
   ids = [s.id for s in book.sections()]
   for sid, n in Counter(ids).items():
     if n > 1:
